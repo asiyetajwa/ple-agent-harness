@@ -24,6 +24,9 @@ on:
       label:
         description: "Short name for this run in results/"
         default: "run"
+      batch:
+        description: "Tasks per job; each batch runs as its own job and commits its own results"
+        default: "4"
 
 permissions:
   contents: write
@@ -33,12 +36,42 @@ concurrency:
   group: ple-dev-01
   cancel-in-progress: false
 
+env:
+  KIT_REV: 5cf736f
+
 jobs:
+  # Splits the task list into batches. One 72-hour job on all 29 tasks lost everything when the runner dropped out
+  # (run 45938831792: no log, no results); a batch job saves its own results and has its own log.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      batches: ${{ steps.b.outputs.batches }}
+      stamp: ${{ steps.b.outputs.stamp }}
+    steps:
+      - id: b
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/google-research/ple kit && git -C kit checkout -q "$KIT_REV"
+          python3 - "${{ inputs.tasks }}" "${{ inputs.batch }}" <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re, sys
+          ids = re.findall(r"^- id: (\S+)", open("kit/eval/dev_set.yaml").read(), re.M)
+          want = ids if sys.argv[1] == "all" else [t.strip() for t in sys.argv[1].split(",") if t.strip()]
+          n = max(1, int(sys.argv[2]))
+          print("batches=" + json.dumps([{"n": i // n + 1, "tasks": ",".join(want[i:i + n])} for i in range(0, len(want), n)]))
+          PY
+          echo "stamp=$(date -u +%Y%m%d-%H%M)-${{ inputs.label }}" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
   run:
+    needs: plan
     runs-on: [self-hosted, ple-dev]
-    timeout-minutes: 4320
-    env:
-      KIT_REV: 5cf736f
+    # up to 4 tasks at the kit's 6-hour cap each
+    timeout-minutes: 1500
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        batch: ${{ fromJSON(needs.plan.outputs.batches) }}
     steps:
       - uses: actions/checkout@v5
       - id: auth
@@ -102,9 +135,9 @@ jobs:
           set -uo pipefail
           export PATH="$HOME/.local/bin:$PATH"
           cd "$RUNNER_TEMP/ple"
-          OUT="$RUNNER_TEMP/out-${{ github.run_id }}"; rm -rf "$OUT"
+          OUT="$RUNNER_TEMP/out-${{ github.run_id }}-${{ matrix.batch.n }}"; rm -rf "$OUT"
           echo "OUT=$OUT" >> "$GITHUB_ENV"
-          T=""; [ "${{ inputs.tasks }}" != "all" ] && T="--tasks ${{ inputs.tasks }}"
+          T="--tasks ${{ matrix.batch.tasks }}"
           X="--no-export"; [ "${{ inputs.export }}" = "true" ] && X=""
           uv run python eval/run.py "$ENTRY" $T --trials "${{ inputs.trials }}" --out "$OUT" $X 2>&1 | tee "$RUNNER_TEMP/eval.log"
       - name: Commit the results
@@ -112,7 +145,7 @@ jobs:
         run: |
           set -o pipefail
           OUT="${OUT:-$RUNNER_TEMP/none}"
-          D="results/$(date -u +%Y%m%d-%H%M)-${{ inputs.label }}"; mkdir -p "$D"
+          D="results/${{ needs.plan.outputs.stamp }}/batch-${{ matrix.batch.n }}"; mkdir -p "$D"
           cp "$OUT/results.json" "$D/" 2>/dev/null || echo "no results.json" > "$D/MISSING.txt"
           # Harbor's own log from the last attempt, for evaluator errors
           last=$(ls -d "$OUT"/attempt* 2>/dev/null | sort -V | tail -1 || true)
@@ -124,7 +157,7 @@ jobs:
           find "$OUT"/attempt*/jobs -type f -size -3M \( -path '*/agent/*' -o -path '*/verifier/reward*' \) \( -name '*.log' -o -name '*.txt' -o -name '*.json' -o -name '*.md' \) ! -name 'trajectory.json' 2>/dev/null | while read -r f; do rel="${f#$OUT/}"; mkdir -p "$D/$(dirname "$rel")"; cp "$f" "$D/$rel"; done || true
           if [ "${{ inputs.export }}" = "true" ] && [ -d "$ENTRY/artifacts" ]; then rm -rf artifacts && cp -r "$ENTRY/artifacts" artifacts; fi
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results; if [ -d artifacts ]; then git add artifacts; fi; git commit -qm "Dev run ${{ inputs.label }}: ${{ inputs.entry }} on ${{ inputs.tasks }}" || exit 0
+          git add results; if [ -d artifacts ]; then git add artifacts; fi; git commit -qm "Dev run ${{ inputs.label }} batch ${{ matrix.batch.n }}: ${{ inputs.entry }} on ${{ matrix.batch.tasks }}" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: Stop the model proxy
         if: always()
