@@ -1,0 +1,18 @@
+Using CPython 3.11.18
+Creating virtual environment at: .venv
+Installed 17 packages in 26ms
+rubric and checks-judge tasks are judged by claude-opus-5-5 at http://localhost:4783/v1 (JUDGE_* to change)
+building reference ...
+attempt 1: 4 task(s), 1 at a time; Harbor writes /home/main/ple-out/46356303099-1/attempt1/harbor.log (tail -f it to follow)
+
+task                          score  status
+data-hall-mep-routing         0.000  ok (7355 s)
+fire-test-validation-memo     0.587  ok (973 s)
+data-hall-mep-routing-offset  0.000  ok (8754 s)
+eor-review-corrections        0.178  ok (2337 s)
+
+reference (google-cloud/gemini-3.8-flash): 0.191 over 4 task(s)
+results: /home/main/ple-out/46356303099-1/results.json
+
+artifacts: 4 task(s) in /home/main/ple-out/46356303099-1/artifacts
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /home/main/ple-out/46356303099-1`
