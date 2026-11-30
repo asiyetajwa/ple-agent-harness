@@ -79,6 +79,17 @@ jobs:
         with:
           workload_identity_provider: projects/828511809896/locations/global/workloadIdentityPools/github-pool/providers/github-provider
           service_account: ple-harness-dev@dribble360.iam.gserviceaccount.com
+      - name: Clear what an earlier job left running
+        run: |
+          # Jobs on ple-dev-01 never overlap (one concurrency group), so an eval or model proxy still running now was
+          # orphaned by an earlier job that lost the runner (run 45938831792). Stop exactly those two, and say so.
+          for pat in 'eval/run.py .*--out /home/main/ple-out/' 'eval/run.py .*--out /home/main/actions-runner/_work/_temp/out-' 'litellm --config .*/kit/model_proxy/config.yaml'; do
+            for p in $(pgrep -f -- "$pat" || true); do
+              echo "stopping leftover $p: $(ps -o etime=,args= -p "$p" | cut -c1-200)"; kill "$p" 2>/dev/null || true
+            done
+          done
+          sleep 5
+          docker ps --format '{{.Names}} {{.RunningFor}}' | head -20
       - name: Kit and Harbor
         run: |
           set -euo pipefail
@@ -109,13 +120,15 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.local/bin:$PATH"
           key=$(openssl rand -hex 24); echo "::add-mask::$key"
+          # a port of its own, so a proxy left by an earlier job can never answer for this one
+          port=$((4100 + RANDOM % 800))
           echo "MODEL_PROXY_KEY=$key" >> "$GITHUB_ENV"
-          echo "MODEL_PROXY_URL=http://localhost:4000" >> "$GITHUB_ENV"
+          echo "MODEL_PROXY_URL=http://localhost:$port" >> "$GITHUB_ENV"
           # its own session and process group, so stopping it can never touch the runner
-          MODEL_PROXY_KEY=$key setsid nohup "$RUNNER_TEMP/ple/kit/model_proxy/start.sh" > "$RUNNER_TEMP/proxy.log" 2>&1 < /dev/null &
+          MODEL_PROXY_KEY=$key MODEL_PROXY_PORT=$port setsid nohup "$RUNNER_TEMP/ple/kit/model_proxy/start.sh" > "$RUNNER_TEMP/proxy.log" 2>&1 < /dev/null &
           echo $! > "$RUNNER_TEMP/proxy.pid"
-          for i in $(seq 1 90); do curl -sf -o /dev/null -H "Authorization: Bearer $key" http://localhost:4000/v1/models && break; sleep 2; done
-          curl -s -H "Authorization: Bearer $key" http://localhost:4000/v1/models | python3 -c "import json,sys; print([m['id'] for m in json.load(sys.stdin)['data']])"
+          for i in $(seq 1 90); do curl -sf -o /dev/null -H "Authorization: Bearer $key" "http://localhost:$port/v1/models" && break; sleep 2; done
+          curl -s -H "Authorization: Bearer $key" "http://localhost:$port/v1/models" | python3 -c "import json,sys; print([m['id'] for m in json.load(sys.stdin)['data']])"
       - name: Prepare the entry
         run: |
           set -euo pipefail
@@ -135,7 +148,8 @@ jobs:
           set -uo pipefail
           export PATH="$HOME/.local/bin:$PATH"
           cd "$RUNNER_TEMP/ple"
-          OUT="$RUNNER_TEMP/out-${{ github.run_id }}-${{ matrix.batch.n }}"; rm -rf "$OUT"
+          # outside the runner's temp folder, which is wiped at every job start: an orphaned job's results survive
+          OUT="$HOME/ple-out/${{ github.run_id }}-${{ matrix.batch.n }}"; rm -rf "$OUT"; mkdir -p "$HOME/ple-out"
           echo "OUT=$OUT" >> "$GITHUB_ENV"
           T="--tasks ${{ matrix.batch.tasks }}"
           X="--no-export"; [ "${{ inputs.export }}" = "true" ] && X=""
