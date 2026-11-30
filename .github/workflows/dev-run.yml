@@ -27,13 +27,17 @@ on:
       batch:
         description: "Tasks per job; each batch runs as its own job and commits its own results"
         default: "4"
+      runner:
+        description: "Machine label: ple-dev (ple-dev-01) or ple-dev-2 (ple-dev-02)"
+        default: "ple-dev"
 
 permissions:
   contents: write
   id-token: write
 
 concurrency:
-  group: ple-dev-01
+  # one run at a time per machine
+  group: runner-${{ inputs.runner }}
   cancel-in-progress: false
 
 env:
@@ -64,7 +68,7 @@ jobs:
 
   run:
     needs: plan
-    runs-on: [self-hosted, ple-dev]
+    runs-on: [self-hosted, "${{ inputs.runner }}"]
     # up to 4 tasks at the kit's 6-hour cap each
     timeout-minutes: 1500
     strategy:
@@ -81,9 +85,9 @@ jobs:
           service_account: ple-harness-dev@dribble360.iam.gserviceaccount.com
       - name: Clear what an earlier job left running
         run: |
-          # Jobs on ple-dev-01 never overlap (one concurrency group), so an eval or model proxy still running now was
+          # Jobs on one machine never overlap (one concurrency group per runner label), so an eval or model proxy still running now was
           # orphaned by an earlier job that lost the runner (run 45938831792). Stop exactly those two, and say so.
-          for pat in 'eval/run.py .*--out /home/main/ple-out/' 'eval/run.py .*--out /home/main/actions-runner/_work/_temp/out-' 'litellm --config .*/kit/model_proxy/config.yaml'; do
+          for pat in "eval/run.py .*--out $HOME/ple-out/" "eval/run.py .*--out $RUNNER_TEMP/out-" 'litellm --config .*/kit/model_proxy/config.yaml'; do
             for p in $(pgrep -f -- "$pat" || true); do
               echo "stopping leftover $p: $(ps -o etime=,args= -p "$p" | cut -c1-200)"; kill "$p" 2>/dev/null || true
             done
