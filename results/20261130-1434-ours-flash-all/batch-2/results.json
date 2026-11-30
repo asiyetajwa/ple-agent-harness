@@ -1,0 +1,88 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-3.8-flash",
+  "score": 0.565557,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-11-30T23:34:05Z",
+  "submission_dir": "/home/main/actions-runner/_work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "foundation-strategy",
+      "score": 0.309375,
+      "reward": 0.309375,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3390,
+      "trial": "attempt1/jobs/dev/foundation-strategy__vsg9jh3",
+      "tokens": {
+        "input": 27635516,
+        "cache": 25359417,
+        "output": 400811
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "landscape-sheet-revision",
+      "score": 0.844156,
+      "reward": 0.844156,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 1318,
+      "trial": "attempt1/jobs/dev/landscape-sheet-revision__8vjPGwa",
+      "tokens": {
+        "input": 9866868,
+        "cache": 8988712,
+        "output": 166362
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "data-center-site-model",
+      "score": 1.0,
+      "reward": 1.0,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 1657,
+      "trial": "attempt1/jobs/dev/data-center-site-model__ujNkncU",
+      "tokens": {
+        "input": 11001958,
+        "cache": 9828308,
+        "output": 252989
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "engineers-estimate-check",
+      "score": 0.108696,
+      "reward": 0.108696,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 1802,
+      "trial": "attempt1/jobs/dev/engineers-estimate-check__PStread",
+      "tokens": {
+        "input": 12291501,
+        "cache": 11184618,
+        "output": 245021
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
