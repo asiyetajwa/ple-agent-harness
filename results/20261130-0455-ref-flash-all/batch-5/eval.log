@@ -1,0 +1,50 @@
+Using CPython 3.11.18
+Creating virtual environment at: .venv
+Installed 17 packages in 13ms
+building reference ...
+attempt 1: 4 task(s), 1 at a time; Harbor writes /home/main/ple-out/46356303099-5/attempt1/harbor.log (tail -f it to follow)
+
+task                            score  status
+division-26-specifications      0.181  ok (4163 s)
+heat-rejection-life-cycle-cost  0.314  ok (4559 s)
+cooling-water-flush-plan        0.167  ok (4113 s)
+wind-diaphragm-shear            0.000  ok (2292 s)
+
+reference (google-cloud/gemini-3.8-flash): 0.165 over 4 task(s)
+results: /home/main/ple-out/46356303099-5/results.json
+
+artifacts: 4 task(s) in /home/main/ple-out/46356303099-5/artifacts
+artifacts/: 3 of 29 dev tasks usable, 1 empty, 25 missing
+  warning  25 of 29 dev tasks have no folder and count 0: data-hall-mep-routing, fire-test-validation-memo, data-hall-mep-routing-offset, eor-review-corrections, foundation-strategy and 20 more
+  missing  data-hall-mep-routing
+  missing  fire-test-validation-memo
+  missing  data-hall-mep-routing-offset
+  missing  eor-review-corrections
+  missing  foundation-strategy
+  missing  landscape-sheet-revision
+  missing  data-center-site-model
+  missing  engineers-estimate-check
+  missing  footing-settlement-verification
+  missing  solar-supplemental-review
+  missing  solar-witness-test-package
+  missing  frame-extension-method
+  missing  fire-solve-convergence
+  missing  les-mesh-resolution
+  missing  mv-conveyance-study
+  missing  data-hall-device-takeoff
+  ok       division-26-specifications  (1 file(s), 1.7 MiB)
+  ok       heat-rejection-life-cycle-cost  (1 file(s), 1.9 MiB)
+  ok       cooling-water-flush-plan  (1 file(s), 2.6 MiB)
+  empty    wind-diaphragm-shear  (0 file(s), 0.9 MiB)
+           refused: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  missing  seismic-diaphragm-shear
+  missing  roof-deck-design
+  missing  fill-compaction-acceptance
+  missing  shoring-design-verification
+  missing  emergency-spillway-check
+  missing  pre-application-capacity-response
+  missing  permission-to-operate-memo
+  missing  backfeed-energization-reply
+  missing  lv-cable-sizing
+wind-diaphragm-shear would count 0 on the server (see above)
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /home/main/ple-out/46356303099-5`
