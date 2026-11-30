@@ -158,6 +158,17 @@ jobs:
           T="--tasks ${{ matrix.batch.tasks }}"
           X="--no-export"; [ "${{ inputs.export }}" = "true" ] && X=""
           uv run python eval/run.py "$ENTRY" $T --trials "${{ inputs.trials }}" --out "$OUT" $X 2>&1 | tee "$RUNNER_TEMP/eval.log"
+          # The kit exits 1 when the artifacts folder lacks the other dev tasks, which a batch never has.
+          # A batch succeeded when every one of its tasks has a measured result.
+          python3 - "$OUT/results.json" <<'PY'
+          import json, sys
+          try:
+              d = json.load(open(sys.argv[1]))
+          except OSError:
+              sys.exit("no results.json")
+          bad = [t["id"] for t in d["tasks"] if not t.get("measured", True)]
+          sys.exit(f"no measurement for {bad}" if bad else 0)
+          PY
       - name: Commit the results
         if: always()
         run: |
