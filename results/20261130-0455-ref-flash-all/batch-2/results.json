@@ -1,0 +1,88 @@
+{
+  "submission": "reference",
+  "model": "google-cloud/gemini-3.8-flash",
+  "score": 0.498244,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-11-30T12:28:45Z",
+  "submission_dir": "/home/main/actions-runner/_work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "foundation-strategy",
+      "score": 0.278125,
+      "reward": 0.278125,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 1725,
+      "trial": "attempt1/jobs/dev/foundation-strategy__fC6phwe",
+      "tokens": {
+        "input": 12850058,
+        "cache": 11691270,
+        "output": 221791
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "landscape-sheet-revision",
+      "score": 0.584416,
+      "reward": 0.584416,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 753,
+      "trial": "attempt1/jobs/dev/landscape-sheet-revision__X69dJNU",
+      "tokens": {
+        "input": 4297470,
+        "cache": 3899499,
+        "output": 94302
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "data-center-site-model",
+      "score": 1.0,
+      "reward": 1.0,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 1355,
+      "trial": "attempt1/jobs/dev/data-center-site-model__QzskR36",
+      "tokens": {
+        "input": 8154057,
+        "cache": 7247641,
+        "output": 210893
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "engineers-estimate-check",
+      "score": 0.130435,
+      "reward": 0.130435,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 801,
+      "trial": "attempt2/jobs/dev/engineers-estimate-check__UrcYwDf",
+      "tokens": {
+        "input": 5665652,
+        "cache": 5105844,
+        "output": 124118
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
