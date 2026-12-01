@@ -1,0 +1,26 @@
+  4/4 Mean: 0.225 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3:59:25 0:00:00
+adhoc • plebench-serve • gemini-3.8-flash
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      4 │          0 │ 0.225 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Reward              ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ 0.32558139534883723 │     1 │
+│ 0.10975609756097561 │     1 │
+│ 0.2752330428192497  │     1 │
+│ 0.191304            │     1 │
+└─────────────────────┴───────┘
+
+Job Info
+Total runtime: 3h 59m 28s
+Results written to 
+/home/main/ple-out/46642991661-2/attempt1/jobs/dev/result.json
+Inspect results by running `harbor view 
+/home/main/ple-out/46642991661-2/attempt1/jobs`
+Share results by running `harbor upload 
+/home/main/ple-out/46642991661-2/attempt1/jobs/dev`
+
