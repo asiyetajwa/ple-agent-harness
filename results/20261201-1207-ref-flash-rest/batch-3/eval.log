@@ -1,0 +1,20 @@
+Using CPython 3.11.18
+Creating virtual environment at: .venv
+Installed 17 packages in 24ms
+rubric and checks-judge tasks are judged by claude-opus-5-5 at http://localhost:4667/v1 (JUDGE_* to change)
+building reference ...
+building fill-compaction-acceptance's image, which its verifier starts from (up to 60 min) ...
+building shoring-design-verification's image, which its verifier starts from (up to 60 min) ...
+attempt 1: 4 task(s), 1 at a time; Harbor writes /home/main/ple-out/46642991661-3/attempt1/harbor.log (tail -f it to follow)
+
+task                         score  status
+seismic-diaphragm-shear      0.269  ok (2422 s)
+roof-deck-design             0.238  ok (2113 s)
+fill-compaction-acceptance   0.139  ok (1382 s)
+shoring-design-verification  0.311  ok (1848 s)
+
+reference (google-cloud/gemini-3.8-flash): 0.239 over 4 task(s)
+results: /home/main/ple-out/46642991661-3/results.json
+
+artifacts: 4 task(s) in /home/main/ple-out/46642991661-3/artifacts
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /home/main/ple-out/46642991661-3`
