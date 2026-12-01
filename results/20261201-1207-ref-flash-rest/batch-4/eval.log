@@ -1,0 +1,22 @@
+Using CPython 3.11.18
+Creating virtual environment at: .venv
+Installed 17 packages in 19ms
+rubric and checks-judge tasks are judged by claude-opus-5-5 at http://localhost:4620/v1 (JUDGE_* to change)
+building reference ...
+building emergency-spillway-check's image, which its verifier starts from (up to 60 min) ...
+building pre-application-capacity-response's image, which its verifier starts from (up to 60 min) ...
+building permission-to-operate-memo's image, which its verifier starts from (up to 60 min) ...
+building backfeed-energization-reply's image, which its verifier starts from (up to 60 min) ...
+attempt 1: 4 task(s), 1 at a time; Harbor writes /home/main/ple-out/46642991661-4/attempt1/harbor.log (tail -f it to follow)
+
+task                               score  status
+emergency-spillway-check           0.270  ok (1266 s)
+pre-application-capacity-response  0.154  ok (907 s)
+permission-to-operate-memo         0.068  ok (654 s)
+backfeed-energization-reply        0.164  ok (596 s)
+
+reference (google-cloud/gemini-3.8-flash): 0.164 over 4 task(s)
+results: /home/main/ple-out/46642991661-4/results.json
+
+artifacts: 4 task(s) in /home/main/ple-out/46642991661-4/artifacts
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /home/main/ple-out/46642991661-4`
