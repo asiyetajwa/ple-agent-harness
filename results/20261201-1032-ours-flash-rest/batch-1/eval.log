@@ -1,0 +1,26 @@
+Using CPython 3.11.18
+Creating virtual environment at: .venv
+Installed 17 packages in 17ms
+rubric and checks-judge tasks are judged by claude-opus-5-5 at http://localhost:4638/v1 (JUDGE_* to change)
+building ple-agent-harness ...
+building footing-settlement-verification's image, which its verifier starts from (up to 60 min) ...
+building solar-supplemental-review's image, which its verifier starts from (up to 60 min) ...
+building solar-witness-test-package's image, which its verifier starts from (up to 60 min) ...
+note: solar-supplemental-review: its image did not build within 3600 s; it is not run
+note: solar-witness-test-package: its image did not build within 3600 s; it is not run
+attempt 1: 2 task(s), 1 at a time; Harbor writes /home/main/ple-out/46627594477-1/attempt1/harbor.log (tail -f it to follow)
+
+task                             score  status
+footing-settlement-verification  0.306  ok (2559 s)
+solar-supplemental-review        0.000  its image did not build within 3600 s; rerun to build it again
+solar-witness-test-package       0.000  its image did not build within 3600 s; rerun to build it again
+frame-extension-method           0.357  ok (2052 s)
+
+ple-agent-harness (google-cloud/gemini-3.8-flash): 0.166 over 4 task(s)
+warning: 2 task(s) have no measurement: solar-supplemental-review (its image did not build within 3600 s; rerun to build it again), solar-witness-test-package (its image did not build within 3600 s; rerun to build it again). They count 0 above, as on the leaderboard once its attempts are used up. 
+results: /home/main/ple-out/46627594477-1/results.json
+
+artifacts: 2 task(s) in /home/main/ple-out/46627594477-1/artifacts
+  solar-supplemental-review: not exported, it has no measured result in this run
+  solar-witness-test-package: not exported, it has no measured result in this run
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /home/main/ple-out/46627594477-1`
