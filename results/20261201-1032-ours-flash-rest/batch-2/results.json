@@ -1,0 +1,88 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-3.8-flash",
+  "score": 0.227074,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-01T21:27:53Z",
+  "submission_dir": "/home/main/actions-runner/_work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "fire-solve-convergence",
+      "score": 0.387597,
+      "reward": 0.387597,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2808,
+      "trial": "attempt1/jobs/dev/fire-solve-convergence__4gzUUYe",
+      "tokens": {
+        "input": 18356707,
+        "cache": 16566488,
+        "output": 271071
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "les-mesh-resolution",
+      "score": 0.109756,
+      "reward": 0.109756,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 1362,
+      "trial": "attempt1/jobs/dev/les-mesh-resolution__9Cx5fVe",
+      "tokens": {
+        "input": 6972206,
+        "cache": 6205393,
+        "output": 146224
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "mv-conveyance-study",
+      "score": 0.237029,
+      "reward": 0.237029,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3979,
+      "trial": "attempt1/jobs/dev/mv-conveyance-study__9ScBnWL",
+      "tokens": {
+        "input": 35685760,
+        "cache": 32845216,
+        "output": 438164
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "data-hall-device-takeoff",
+      "score": 0.173913,
+      "reward": 0.173913,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 10018,
+      "trial": "attempt1/jobs/dev/data-hall-device-takeoff__ZQczHAV",
+      "tokens": {
+        "input": 89989823,
+        "cache": 83832319,
+        "output": 798201
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
