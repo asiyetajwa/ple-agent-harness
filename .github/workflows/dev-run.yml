@@ -66,8 +66,32 @@ jobs:
           echo "stamp=$(date -u +%Y%m%d-%H%M)-${{ inputs.label }}" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
-  run:
+  # A short job of its own, so its log (the host's state and recent journal) can be read at once, not hours later.
+  health:
     needs: plan
+    runs-on: [self-hosted, "${{ inputs.runner }}"]
+    timeout-minutes: 5
+    steps:
+      - name: Machine health, and why an earlier job dropped out
+        run: |
+          # Runners died mid-job on 2026-11-30 and 2026-12-01 with no log of their own (a full disk on ple-dev-01;
+          # shutdown signals on ple-dev-02 at 06:40 UTC). Each job prints the host's state and the last hours of its
+          # journal, so the cause of the previous drop-out is on record in the next job's log.
+          uptime; free -g | head -2; df -h / | tail -1
+          sudo -n journalctl --since '-4h' --no-pager 2>/dev/null \
+            | grep -iE 'unattended|needrestart|apt-daily|No space|out of memory|oom|killed process|actions\.runner|runsvc|Stopping|Stopped|Started|shutdown' \
+            | grep -vE 'veth|containerd|docker-[0-9a-f]|session-|user@' | tail -60 || echo "(journal not readable)"
+          # Ubuntu's security updates restart the services they touch (needrestart), which can kill a running job.
+          # Updates still install; services are left for a person to restart.
+          if [ -d /etc/needrestart/conf.d ] && [ ! -f /etc/needrestart/conf.d/50-no-auto-restart.conf ]; then
+            echo "\$nrconf{restart} = 'l';" | sudo -n tee /etc/needrestart/conf.d/50-no-auto-restart.conf || true
+          fi
+          if [ ! -f /etc/apt/apt.conf.d/52-no-auto-reboot ]; then
+            echo 'Unattended-Upgrade::Automatic-Reboot "false";' | sudo -n tee /etc/apt/apt.conf.d/52-no-auto-reboot || true
+          fi
+
+  run:
+    needs: [plan, health]
     runs-on: [self-hosted, "${{ inputs.runner }}"]
     # up to 4 tasks at the kit's 6-hour cap each
     timeout-minutes: 1500
@@ -94,23 +118,6 @@ jobs:
           done
           sleep 5
           docker ps --format '{{.Names}} {{.RunningFor}}' | head -20
-      - name: Machine health, and why an earlier job dropped out
-        run: |
-          # Runners died mid-job on 2026-11-30 and 2026-12-01 with no log of their own (a full disk on ple-dev-01;
-          # shutdown signals on ple-dev-02 at 06:40 UTC). Each job prints the host's state and the last hours of its
-          # journal, so the cause of the previous drop-out is on record in the next job's log.
-          uptime; free -g | head -2; df -h / | tail -1
-          sudo -n journalctl --since '-4h' --no-pager 2>/dev/null \
-            | grep -iE 'unattended|needrestart|apt-daily|No space|out of memory|oom|killed process|actions\.runner|runsvc|Stopping|Stopped|Started|shutdown' \
-            | grep -vE 'veth|containerd|docker-[0-9a-f]|session-|user@' | tail -60 || echo "(journal not readable)"
-          # Ubuntu's security updates restart the services they touch (needrestart), which can kill a running job.
-          # Updates still install; services are left for a person to restart.
-          if [ -d /etc/needrestart/conf.d ] && [ ! -f /etc/needrestart/conf.d/50-no-auto-restart.conf ]; then
-            echo "\$nrconf{restart} = 'l';" | sudo -n tee /etc/needrestart/conf.d/50-no-auto-restart.conf || true
-          fi
-          if [ ! -f /etc/apt/apt.conf.d/52-no-auto-reboot ]; then
-            echo 'Unattended-Upgrade::Automatic-Reboot "false";' | sudo -n tee /etc/apt/apt.conf.d/52-no-auto-reboot || true
-          fi
       - name: Free disk space
         run: |
           # ple-dev-01's 96 GB disk filled mid-run twice on 2026-11-30 (12:57 and 17:37 UTC): the job's worker died on
