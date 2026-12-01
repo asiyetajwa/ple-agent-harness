@@ -125,10 +125,17 @@ jobs:
           df -h / | tail -1
           # outputs of earlier jobs: their results are already committed to the repo
           find "$HOME/ple-out" -mindepth 1 -maxdepth 1 -type d -mmin +30 -exec rm -rf {} + 2>/dev/null || true
-          # Docker: stopped containers, build cache, and images no container has used for 6 hours
           docker container prune -f >/dev/null || true
-          docker builder prune -af >/dev/null || true
-          docker image prune -af --filter "until=6h" >/dev/null || true
+          # Docker: prune only when space is short. Pruning the whole build cache every batch made each task image
+          # rebuild from scratch, and two large images then missed the kit's 60-minute build limit (2026-12-01).
+          free=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
+          if [ "$free" -lt 60 ]; then
+            docker builder prune -af --filter "until=24h" >/dev/null || true
+            docker image prune -af --filter "until=24h" >/dev/null || true
+          fi
+          if [ "$(df --output=avail -BG / | tail -1 | tr -dc 0-9)" -lt 40 ]; then
+            docker builder prune -af >/dev/null || true
+          fi
           free=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
           echo "free after cleanup: ${free} GB"
           if [ "$free" -lt 30 ]; then echo "::warning::only ${free} GB free on $(hostname); a large task may fill the disk"; fi
