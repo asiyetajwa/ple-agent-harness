@@ -1,0 +1,65 @@
+name: Kit check
+
+# Runs the kit's own `kit check` on this repository as committed: submission.yaml, files, build in the builder image,
+# model through the egress proxy, listen within 120 s, smoke, MCP, cancel, and artifacts/. Runs on GitHub's hosted
+# runner (Docker, 4 CPUs), which holds the 2-CPU, 4 GB serve container the check uses.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["serve.py", "engine.py", "taskbridge.py", "requirements.txt", "submission.yaml"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: kit-check
+  cancel-in-progress: true
+
+env:
+  KIT_REV: 5cf736f
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          path: entry
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/828511809896/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: ple-harness-dev@dribble360.iam.gserviceaccount.com
+      - uses: astral-sh/setup-uv@v6
+      - name: Start the model proxy
+        env:
+          VERTEXAI_PROJECT: ${{ secrets.VERTEXAI_PROJECT }}
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/google-research/ple "$RUNNER_TEMP/ple" && git -C "$RUNNER_TEMP/ple" checkout -q "$KIT_REV"
+          key=$(openssl rand -hex 24); echo "::add-mask::$key"
+          echo "MODEL_PROXY_KEY=$key" >> "$GITHUB_ENV"; echo "MODEL_PROXY_URL=http://localhost:4000" >> "$GITHUB_ENV"
+          MODEL_PROXY_KEY=$key setsid nohup "$RUNNER_TEMP/ple/kit/model_proxy/start.sh" > "$RUNNER_TEMP/proxy.log" 2>&1 < /dev/null &
+          for i in $(seq 1 120); do curl -sf -o /dev/null -H "Authorization: Bearer $key" http://localhost:4000/v1/models && break; sleep 2; done
+      - name: kit check
+        run: |
+          set -uo pipefail
+          cd "$RUNNER_TEMP/ple"
+          uv run python -m kit check "$GITHUB_WORKSPACE/entry" --cancel-test --work "$RUNNER_TEMP/work" 2>&1 | tee "$RUNNER_TEMP/check.txt"
+          code=${PIPESTATUS[0]}
+          echo "exit $code"; tail -5 "$RUNNER_TEMP/check.txt"
+          exit $code
+      - name: Keep the check's report
+        if: always()
+        run: |
+          mkdir -p report; cp "$RUNNER_TEMP/check.txt" report/ 2>/dev/null || true
+          find "$RUNNER_TEMP/work" -maxdepth 2 -name 'check.json' -exec cp {} report/ \; 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kit-check
+          path: report/
+          retention-days: 30
