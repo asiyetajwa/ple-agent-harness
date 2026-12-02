@@ -191,6 +191,33 @@ jobs:
           git -C "$E" init -q && git -C "$E" add -A && git -C "$E" -c user.name=run -c user.email=run@localhost commit -qm entry
           grep -E '^(name|model_api):' "$E/submission.yaml"
           echo "ENTRY=$E" >> "$GITHUB_ENV"
+      - name: Build the large task images ahead of the run
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -uo pipefail
+          export PATH="$HOME/.local/bin:$PATH"
+          cd "$RUNNER_TEMP/ple"
+          # The solar tasks' images missed the kit's 60-minute build limit on every run (2026-12-01 and 12-02), so they were
+          # never measured. The kit reuses an image whose content-hash tag already exists, so build each one first through the
+          # kit's own task_image with a longer limit: the same Dockerfile, the same tag, no change to what is run or graded.
+          timeout 15000 uv run python - "${{ matrix.batch.tasks }}" <<'PY' || echo "::warning::pre-build did not finish; the run builds what is missing"
+          import os, sys, time
+          sys.path.insert(0, "eval")
+          import run as kit_run
+          ids = [t for t in sys.argv[1].split(",") if t]
+          found = kit_run.resolve_tasks(ids, None, dict(os.environ))
+          kit_run.LOCAL_BUILD_SEC = 4 * 3600
+          for t, path in found.items():
+              if (kit_run.task_toml(path).get("metadata") or {}).get("verifier_image") != "task":
+                  continue
+              t0 = time.time()
+              try:
+                  print(f"{t}: {kit_run.task_image(path)} ready after {time.time() - t0:.0f} s", flush=True)
+              except kit_run.ImageNotBuilt as e:
+                  print(f"::warning::{t}: {e.reason}", flush=True)
+          PY
+          df -h / | tail -1
       - name: Run the dev tasks
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
