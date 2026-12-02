@@ -70,7 +70,7 @@ def scripted(session, checker_rounds):
         session.files[serve.CLAIMS] = json.dumps({"R1": "calc.txt line 3", "R2": "header"})
         return "Wrote /app/out/calc.txt"
       if self.label.startswith("repair"):
-        return "fixed R1"
+        return "fixed R1: the moment now uses the rev B span of 6.2 m, 41.2 kNm"
       if self.label == "derive":
         session.files[serve.DERIVED] = json.dumps({"values": [{"id": "R1", "value": 41.2, "unit": "kNm"}],
                                                    "answers": [], "findings": []})

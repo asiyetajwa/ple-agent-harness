@@ -602,7 +602,7 @@ class Run:
     # The final message is the engineer's own summary: it may be graded, so the harness's bookkeeping stays in the
     # run record. Corrections made after the check are added so the summary does not contradict the deliverables.
     lines = [summary.strip()]
-    fixes = [r.get("summary", "") for r in self.record["repairs"] if r.get("summary")]
+    fixes = [r["summary"] for r in self.record["repairs"] if len(str(r.get("summary") or "").strip()) > 40]
     if fixes:
       lines += ["", "Corrections made after the independent check:"] + [f"- {f.strip()[:400]}" for f in fixes]
     text = "\n".join(lines)
