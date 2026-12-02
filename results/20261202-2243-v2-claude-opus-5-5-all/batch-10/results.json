@@ -1,0 +1,32 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/claude-opus-5-5",
+  "score": 0.0,
+  "complete": false,
+  "unmeasured": [
+    "solar-supplemental-review"
+  ],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-02T23:30:06Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "solar-supplemental-review",
+      "score": 0.0,
+      "reward": null,
+      "measured": false,
+      "status": "its image did not build: TOKEN\" ]; then git config --global url.\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\".insteadOf \"https://github.com/\"; fi \\\n 238 | >>>  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh ) \\\n 239 | >>>  && rm -f ~/.gitconfig\n 240 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c export UV_GITHUB_TOKEN=$(cat /run/secrets/github_token 2>/dev/null) && if [ -n \\\"$UV_GITHUB_TOKEN\\\" ]; then git config --global url.\\\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\\\".insteadOf \\\"https://github.com/\\\"; fi  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh )  && rm -f ~/.gitconfig\" did not complete successfully: exit code: 4\n; rerun to build it again",
+      "kind": "image",
+      "seconds": null,
+      "trial": "",
+      "tokens": null,
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
