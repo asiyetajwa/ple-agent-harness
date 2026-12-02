@@ -1,0 +1,49 @@
+name: Task briefs
+
+# The dev tasks' instructions and the names of their environment files, as a run artifact (not committed), for reading
+# what each deliverable must be. Fair play: only the instruction and the file listing of environment/ are fetched;
+# tests/, solution/ and anything else a grader uses are never downloaded.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  briefs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - name: Fetch instructions and environment listings
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          uv run --no-project --python 3.11 --with 'huggingface_hub>=0.26' python - <<'PY'
+          import json, os, pathlib, re
+          from huggingface_hub import HfApi, hf_hub_download
+          repo, rev = "google/physical-engineerings-last-exam", "9ca4de831267dd81750f958c6c6c58df6407104b"
+          ids = open("results/dev_set_ids.txt").read().split()
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          files = api.list_repo_files(repo, repo_type="dataset", revision=rev)
+          out = pathlib.Path("briefs"); out.mkdir()
+          listing = {}
+          for t in ids:
+              mine = [f for f in files if f.startswith(f"tasks/{t}/")]
+              listing[t] = [f.split("/", 2)[2] for f in mine if f.split("/")[2] == "environment"]
+              for name in ("instruction.md",):
+                  path = f"tasks/{t}/{name}"
+                  if path in mine:
+                      p = hf_hub_download(repo, path, repo_type="dataset", revision=rev, token=os.environ["HF_TOKEN"])
+                      (out / f"{t}.md").write_text(open(p).read())
+              top = sorted({f.split("/")[2] for f in mine})
+              print(t, "top-level:", top, "environment files:", len(listing[t]))
+          (out / "environment-files.json").write_text(json.dumps(listing, indent=1))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: task-briefs
+          path: briefs/
+          retention-days: 30
