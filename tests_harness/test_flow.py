@@ -199,3 +199,17 @@ def test_unaccounted_ignores_known_outputs_and_data():
   ledger = {"documents": {"current": ["specs/spec_rev_B.pdf"]}, "requirements": [{"source": "memo_02.eml p1"}]}
   files = ["./specs/spec_rev_B.pdf", "./mail/memo_02.eml", "./output/x.xlsx", "./raw/run.bin", "./dwg/A-101.png"]
   assert serve.unaccounted(files, ledger) == ["dwg/A-101.png"]
+
+
+def test_derivation_cannot_open_the_deliverables():
+  s = FakeSession()
+  s.files["/app/out/calc.txt"] = "M = 45.0 kNm"
+  box = serve.Boxed(s, time.monotonic() + 60, False, [], deny=("calc.txt", serve.CLAIMS))
+  r = asyncio.run(box.exec("python3 -c \"print(open('out/calc.txt').read())\""))
+  assert r["exit_code"] == 126 and "blocked" in r["output"]
+  try:
+    asyncio.run(box.read_file("/app/out/calc.txt"))
+    raise AssertionError("read was not blocked")
+  except serve.taskbridge.TaskError:
+    pass
+  assert asyncio.run(box.exec("ls /app/inputs"))["exit_code"] == 0

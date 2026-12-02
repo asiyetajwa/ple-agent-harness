@@ -305,20 +305,30 @@ class Boxed:
   """A session whose time ends at `until` (monotonic seconds) or at the task's end, whichever is first."""
 
   def __init__(self, session: taskbridge.Session, until: float, keep_final: bool,
-               capture: list[tuple[str, str]] | None = None):
+               capture: list[tuple[str, str]] | None = None, deny: tuple[str, ...] = ()):
     object.__setattr__(self, "_s", session)
+    object.__setattr__(self, "_deny", tuple(d for d in deny if d))
     object.__setattr__(self, "_until", until)
     object.__setattr__(self, "_keep", keep_final)
     object.__setattr__(self, "_final", "")
     object.__setattr__(self, "_capture", capture)
 
+  def _denied(self, text: str) -> str | None:
+    return next((d for d in self._deny if d in text), None)
+
   async def exec(self, command: str, timeout_sec: int = 120) -> dict[str, Any]:
+    hit = self._denied(command)
+    if hit:
+      return {"exit_code": 126, "output": f"blocked: this phase works without the deliverables and may not touch {hit}"}
     result = await self._s.exec(command, timeout_sec)
     if self._capture is not None:
       self._capture.append((command, str(result.get("output") or "")))
     return result
 
   async def read_file(self, path: str) -> bytes:
+    hit = self._denied(path)
+    if hit:
+      raise taskbridge.TaskError(f"blocked: this phase works without the deliverables and may not read {hit}")
     data = await self._s.read_file(path)
     if self._capture is not None:
       self._capture.append((f"read_file {path}", data[:2_000_000].decode("utf-8", "replace")))
@@ -373,8 +383,9 @@ class Run:
     await self.s.log("harness " + json.dumps(entry)[:4000])
 
   async def agent(self, label: str, until: float, keep_final: bool = False,
-                  capture: list[tuple[str, str]] | None = None, **kw: Any) -> tuple[engine.Agent, str]:
-    a = engine.Agent(Boxed(self.s, until, keep_final, capture), label=label, shared=self.shared, **kw)
+                  capture: list[tuple[str, str]] | None = None, deny: tuple[str, ...] = (),
+                  **kw: Any) -> tuple[engine.Agent, str]:
+    a = engine.Agent(Boxed(self.s, until, keep_final, capture, deny), label=label, shared=self.shared, **kw)
     text = await a.run()
     if self.shared is None:
       self.shared = a
@@ -456,8 +467,11 @@ class Run:
     await self.s.exec(f"rm -f {DERIVED}; mkdir -p {HARNESS_DIR}/check/derive", timeout_sec=30)
     capture: list[tuple[str, str]] = []
     until = min(self.end() - self.total * CHECK_SHARE, time.monotonic() + self.total * DERIVE_SHARE)
+    # the deliverables by file name (any path or folder that reaches them), and the engineer's claims and ledger
+    blind = tuple({posix_base(p.rstrip("/")) for p in paths if posix_base(p.rstrip("/")) not in ("", ".", "output")}
+                  | {CLAIMS, LEDGER, SWEEP})
     await self.agent("derive", until, system=system, prompt=prompt, capture=capture, effort=CHECKER_EFFORT,
-                     allow={"bash", "read_file"})
+                     allow={"bash", "read_file"}, deny=blind)
     derived = await self.read_json(DERIVED)
     if not isinstance(derived, dict):
       await self.note("derive", values=0, answers=0, findings=0)
