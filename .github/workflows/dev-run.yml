@@ -129,11 +129,12 @@ jobs:
           # Docker: prune only when space is short. Pruning the whole build cache every batch made each task image
           # rebuild from scratch, and two large images then missed the kit's 60-minute build limit (2026-12-01).
           free=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
-          if [ "$free" -lt 60 ]; then
+          # The solar tasks' images are very large: a job started with 69 GB free and dropped out while building them.
+          if [ "$free" -lt 120 ]; then
             docker builder prune -af --filter "until=24h" >/dev/null || true
             docker image prune -af --filter "until=24h" >/dev/null || true
           fi
-          if [ "$(df --output=avail -BG / | tail -1 | tr -dc 0-9)" -lt 40 ]; then
+          if [ "$(df --output=avail -BG / | tail -1 | tr -dc 0-9)" -lt 90 ]; then
             docker builder prune -af >/dev/null || true
           fi
           free=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
