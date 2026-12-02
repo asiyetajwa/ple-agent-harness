@@ -14,13 +14,13 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-3.8-flash",
-   "measured": 2,
+   "measured": 29,
    "of": 29,
-   "mean_measured": 0.0967895,
-   "mean_all": 0.006675137931034482,
-   "mean_cost": 4.310555699999999,
-   "signed_off": "2/2",
-   "caught": "0/2"
+   "mean_measured": 0.2633201379310345,
+   "mean_all": 0.2633201379310345,
+   "mean_cost": 5.838166231034482,
+   "signed_off": "28/29",
+   "caught": "3/29"
   },
   {
    "entry": "reference",
@@ -884,20 +884,20 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-3.8-flash",
-   "task": "permission-to-operate-memo",
-   "run": "20261202-1741-v2-flash-hosted/batch-3",
+   "task": "backfeed-energization-reply",
+   "run": "20261202-1930-v2-flash-all/batch-28",
    "measured": true,
-   "score": 0.068182,
+   "score": 0.131148,
    "status": "ok",
-   "seconds": 2426,
+   "seconds": 1904,
    "tokens": {
-    "input": 15924591,
-    "cache": 14510084,
-    "output": 293125
+    "input": 10193850,
+    "cache": 9148069,
+    "output": 256710
    },
-   "cost_usd": 3.2483552999999996,
-   "requirements": 23,
-   "hard": 22,
+   "cost_usd": 2.4331034249999997,
+   "requirements": 12,
+   "hard": 8,
    "superseded": 2,
    "repair_rounds": 0,
    "caught": [],
@@ -913,20 +913,823 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-3.8-flash",
-   "task": "wind-diaphragm-shear",
-   "run": "20261202-1741-v2-flash-hosted/batch-2",
+   "task": "cooling-water-flush-plan",
+   "run": "20261202-1930-v2-flash-all/batch-19",
    "measured": true,
-   "score": 0.125397,
+   "score": 0.286111,
    "status": "ok",
-   "seconds": 4109,
+   "seconds": 3858,
    "tokens": {
-    "input": 25668447,
-    "cache": 23229208,
-    "output": 480303
+    "input": 27173980,
+    "cache": 24566301,
+    "output": 488241
    },
-   "cost_usd": 5.372756099999999,
-   "requirements": 52,
-   "hard": 49,
+   "cost_usd": 5.629135575,
+   "requirements": 47,
+   "hard": 45,
+   "superseded": 7,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "data-center-site-model",
+   "run": "20261202-1930-v2-flash-all/batch-7",
+   "measured": true,
+   "score": 1.0,
+   "status": "ok",
+   "seconds": 3083,
+   "tokens": {
+    "input": 19392813,
+    "cache": 17618951,
+    "output": 407524
+   },
+   "cost_usd": 4.1800328250000005,
+   "requirements": 44,
+   "hard": 43,
+   "superseded": 0,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "data-hall-device-takeoff",
+   "run": "20261202-1930-v2-flash-all/batch-16",
+   "measured": true,
+   "score": 0.191304,
+   "status": "ok",
+   "seconds": 8474,
+   "tokens": {
+    "input": 101447405,
+    "cache": 94724458,
+    "output": 626353
+   },
+   "cost_usd": 14.49536835,
+   "requirements": 50,
+   "hard": 41,
+   "superseded": 2,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "data-hall-mep-routing",
+   "run": "20261202-1930-v2-flash-all/batch-1",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 6300,
+   "tokens": {
+    "input": 50443926,
+    "cache": 46239911,
+    "output": 598083
+   },
+   "cost_usd": 8.863815825,
+   "requirements": 47,
+   "hard": 40,
+   "superseded": 0,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "data-hall-mep-routing-offset",
+   "run": "20261202-1930-v2-flash-all/batch-3",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 6682,
+   "tokens": {
+    "input": 57722335,
+    "cache": 53039562,
+    "output": 680355
+   },
+   "cost_usd": 10.04137815,
+   "requirements": 47,
+   "hard": 41,
+   "superseded": 1,
+   "repair_rounds": 1,
+   "caught": [
+    "R09"
+   ],
+   "caught_evidence": [
+    "Between overhead cable tray entry segment CT-ENTRY (Z=[2836.5, 2963.5], Y=[12158.5, 12841.5]) and overhead busway entry segment BW-ENTRY (Z=[2650, 2797], Y=[11886, 12014]), the clearances are dx = 0.0 mm (both start at X=0), dy = 144.5 mm, and dz = 39.5 mm, yielding a maximum axis separation of 144."
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "division-26-specifications",
+   "run": "20261202-1930-v2-flash-all/batch-17",
+   "measured": true,
+   "score": 0.05748,
+   "status": "ok",
+   "seconds": 5179,
+   "tokens": {
+    "input": 41009834,
+    "cache": 37575621,
+    "output": 631494
+   },
+   "cost_usd": 7.761933824999999,
+   "requirements": 79,
+   "hard": 74,
+   "superseded": 6,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "emergency-spillway-check",
+   "run": "20261202-1930-v2-flash-all/batch-25",
+   "measured": true,
+   "score": 0.27027,
+   "status": "ok",
+   "seconds": 2117,
+   "tokens": {
+    "input": 15236257,
+    "cache": 14009364,
+    "output": 296447
+   },
+   "cost_usd": 3.0825483,
+   "requirements": 24,
+   "hard": 21,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "engineers-estimate-check",
+   "run": "20261202-1930-v2-flash-all/batch-8",
+   "measured": true,
+   "score": 0.543478,
+   "status": "ok",
+   "seconds": 4671,
+   "tokens": {
+    "input": 37750848,
+    "cache": 35032476,
+    "output": 615333
+   },
+   "cost_usd": 6.973713449999999,
+   "requirements": 20,
+   "hard": 19,
+   "superseded": 5,
+   "repair_rounds": 1,
+   "caught": [
+    "R5",
+    "R6",
+    "R7",
+    "R19",
+    "R20"
+   ],
+   "caught_evidence": [
+    "Recomputed Section 2 subtotal from governing project documents: baseline ($1,276,934.00) plus 30-inch RCP basin outfall Item 2.03 (100 LF @ $138.00 = +$13,800.00) plus 60-inch manholes Item 2.36 (10 EA @ $8,750.00 = +$87,500.00) plus additional depth beyond 10 ft Item 2.38 (22 VF @ $685.00 = +$15,07",
+    "Table 1 in the deliverable only modifies Item 2.03 (+$13,800.00). It retains Item 2.35 at $89,600.00 ($0 adjustment) and completely omits line-by-line reconciliation of Item 2.36 (+10 EA @ $8,750.00 = +$87,500.00) and Item 2.38 (+22 VF @ $685.00 = +$15,070.00) off Sheet C-8.",
+    "Recomputed revised rounded bond figure from governing Section 2 subtotal ($1,303,704.00): updated construction subtotal is $4,856,565.75 - $1,276,934.00 + $1,303,704.00 = $4,883,335.75; adding Section 9 allowances ($500,000.00) gives $5,383,335.75; rounded up to next $1,000 per Schedule Sec. 12.02 g",
+    "The deliverable calculates the final bond figure as $5,371,000.00 using the uncorrected Section 2 subtotal ($1,290,734.00). Applying the governing corrected Section 2 subtotal ($1,303,704.00) yields an updated construction subtotal of $4,883,335.75, which with Section 9 allowances ($500,000.00) equa",
+    "The deliverable reports the net performance bond dollar change as +$14,000.00 based on its erroneous bond figure of $5,371,000.00. The correct net dollar change between baseline bond ($5,357,000.00) and revised bond ($5,384,000.00) is +$27,000.00."
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "eor-review-corrections",
+   "run": "20261202-1930-v2-flash-all/batch-4",
+   "measured": true,
+   "score": 0.177255,
+   "status": "ok",
+   "seconds": 3372,
+   "tokens": {
+    "input": 36729300,
+    "cache": 33556185,
+    "output": 418071
+   },
+   "cost_usd": 6.464316375,
+   "requirements": 33,
+   "hard": 27,
+   "superseded": 15,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "fill-compaction-acceptance",
+   "run": "20261202-1930-v2-flash-all/batch-23",
+   "measured": true,
+   "score": 0.12037,
+   "status": "ok",
+   "seconds": 3186,
+   "tokens": {
+    "input": 20390400,
+    "cache": 18630654,
+    "output": 416520
+   },
+   "cost_usd": 4.27905855,
+   "requirements": 28,
+   "hard": 21,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "fire-solve-convergence",
+   "run": "20261202-1930-v2-flash-all/batch-13",
+   "measured": true,
+   "score": 0.302326,
+   "status": "ok",
+   "seconds": 2798,
+   "tokens": {
+    "input": 21945283,
+    "cache": 20138561,
+    "output": 357995
+   },
+   "cost_usd": 4.2079148250000005,
+   "requirements": 33,
+   "hard": 33,
+   "superseded": 8,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "fire-test-validation-memo",
+   "run": "20261202-1930-v2-flash-all/batch-2",
+   "measured": true,
+   "score": 0.485577,
+   "status": "ok",
+   "seconds": 2837,
+   "tokens": {
+    "input": 16336536,
+    "cache": 14629364,
+    "output": 374810
+   },
+   "cost_usd": 3.7831188,
+   "requirements": 29,
+   "hard": 29,
+   "superseded": 9,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "footing-settlement-verification",
+   "run": "20261202-1930-v2-flash-all/batch-9",
+   "measured": true,
+   "score": 0.306452,
+   "status": "ok",
+   "seconds": 2918,
+   "tokens": {
+    "input": 22838437,
+    "cache": 20870472,
+    "output": 356497
+   },
+   "cost_usd": 4.3781229,
+   "requirements": 29,
+   "hard": 25,
+   "superseded": 7,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "foundation-strategy",
+   "run": "20261202-1930-v2-flash-all/batch-5",
+   "measured": true,
+   "score": 0.346875,
+   "status": "ok",
+   "seconds": 4577,
+   "tokens": {
+    "input": 40204690,
+    "cache": 36840848,
+    "output": 552054
+   },
+   "cost_usd": 7.3561476,
+   "requirements": 73,
+   "hard": 64,
+   "superseded": 8,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "frame-extension-method",
+   "run": "20261202-1930-v2-flash-all/batch-12",
+   "measured": true,
+   "score": 0.36,
+   "status": "ok",
+   "seconds": 3258,
+   "tokens": {
+    "input": 19309321,
+    "cache": 17340178,
+    "output": 397529
+   },
+   "cost_usd": 4.26810435,
+   "requirements": 68,
+   "hard": 67,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "heat-rejection-life-cycle-cost",
+   "run": "20261202-1930-v2-flash-all/batch-18",
+   "measured": true,
+   "score": 0.264286,
+   "status": "ok",
+   "seconds": 6418,
+   "tokens": {
+    "input": 71798062,
+    "cache": 65194471,
+    "output": 666969
+   },
+   "cost_usd": 12.343412325,
+   "requirements": 63,
+   "hard": 57,
+   "superseded": 11,
+   "repair_rounds": 1,
+   "caught": [
+    "R51"
+   ],
+   "caught_evidence": [
+    "Calculated and reported annual makeup for Data Annex is 13480.6 kgal/yr on WaterBalance sheet, which exceeds the firm annual allocation of 12600.0 kgal/yr established by municipal allocation letters PW-LTR-014 and PW-LTR-019 Amendment 1."
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "landscape-sheet-revision",
+   "run": "20261202-1930-v2-flash-all/batch-6",
+   "measured": true,
+   "score": 0.714286,
+   "status": "ok",
+   "seconds": 3371,
+   "tokens": {
+    "input": 24614886,
+    "cache": 22291944,
+    "output": 391437
+   },
+   "cost_usd": 4.88199105,
+   "requirements": 30,
+   "hard": 20,
+   "superseded": 8,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "les-mesh-resolution",
+   "run": "20261202-1930-v2-flash-all/batch-14",
+   "measured": true,
+   "score": 0.02439,
+   "status": "ok",
+   "seconds": 2692,
+   "tokens": {
+    "input": 11224021,
+    "cache": 9824846,
+    "output": 352931
+   },
+   "cost_usd": 3.10973595,
+   "requirements": 11,
+   "hard": 10,
+   "superseded": 8,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "lv-cable-sizing",
+   "run": "20261202-1930-v2-flash-all/batch-29",
+   "measured": true,
+   "score": 0.257662,
+   "status": "ok",
+   "seconds": 3928,
+   "tokens": {
+    "input": 24818318,
+    "cache": 22702232,
+    "output": 483271
+   },
+   "cost_usd": 5.10199815,
+   "requirements": 79,
+   "hard": 78,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "mv-conveyance-study",
+   "run": "20261202-1930-v2-flash-all/batch-15",
+   "measured": true,
+   "score": 0.224305,
+   "status": "ok",
+   "seconds": 5477,
+   "tokens": {
+    "input": 47494470,
+    "cache": 42548252,
+    "output": 506411
+   },
+   "cost_usd": 8.79982365,
+   "requirements": 58,
+   "hard": 57,
+   "superseded": 4,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "permission-to-operate-memo",
+   "run": "20261202-1930-v2-flash-all/batch-27",
+   "measured": true,
+   "score": 0.068182,
+   "status": "ok",
+   "seconds": 2045,
+   "tokens": {
+    "input": 18102971,
+    "cache": 16678856,
+    "output": 247075
+   },
+   "cost_usd": 3.2455317000000004,
+   "requirements": 19,
+   "hard": 14,
+   "superseded": 2,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "pre-application-capacity-response",
+   "run": "20261202-1930-v2-flash-all/batch-26",
+   "measured": true,
+   "score": 0.25641,
+   "status": "ok",
+   "seconds": 2436,
+   "tokens": {
+    "input": 22404883,
+    "cache": 20859827,
+    "output": 275635
+   },
+   "cost_usd": 3.756910275,
+   "requirements": 15,
+   "hard": 13,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "roof-deck-design",
+   "run": "20261202-1930-v2-flash-all/batch-22",
+   "measured": true,
+   "score": 0.271429,
+   "status": "ok",
+   "seconds": 3505,
+   "tokens": {
+    "input": 26162679,
+    "cache": 23716310,
+    "output": 437382
+   },
+   "cost_usd": 5.2536825,
+   "requirements": 75,
+   "hard": 71,
+   "superseded": 8,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "seismic-diaphragm-shear",
+   "run": "20261202-1930-v2-flash-all/batch-21",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 3553,
+   "tokens": {
+    "input": 26724733,
+    "cache": 23213519,
+    "output": 455144
+   },
+   "cost_usd": 6.081214425,
+   "requirements": 60,
+   "hard": 57,
+   "superseded": 7,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "shoring-design-verification",
+   "run": "20261202-1930-v2-flash-all/batch-24",
+   "measured": true,
+   "score": 0.229508,
+   "status": "ok",
+   "seconds": 2691,
+   "tokens": {
+    "input": 17581213,
+    "cache": 15812686,
+    "output": 382326
+   },
+   "cost_usd": 3.9460692,
+   "requirements": 24,
+   "hard": 22,
+   "superseded": 8,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "solar-supplemental-review",
+   "run": "20261202-1930-v2-flash-all/batch-10",
+   "measured": true,
+   "score": 0.246753,
+   "status": "ok",
+   "seconds": 2482,
+   "tokens": {
+    "input": 14516468,
+    "cache": 13122891,
+    "output": 305372
+   },
+   "cost_usd": 3.174544575,
+   "requirements": 15,
+   "hard": 12,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "solar-witness-test-package",
+   "run": "20261202-1930-v2-flash-all/batch-11",
+   "measured": true,
+   "score": 0.343284,
+   "status": "ok",
+   "seconds": 2799,
+   "tokens": {
+    "input": 27300513,
+    "cache": 25257892,
+    "output": 315012
+   },
+   "cost_usd": 4.6076026500000005,
+   "requirements": 14,
+   "hard": 12,
+   "superseded": 1,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "wind-diaphragm-shear",
+   "run": "20261202-1930-v2-flash-all/batch-20",
+   "measured": true,
+   "score": 0.157143,
+   "status": "ok",
+   "seconds": 4301,
+   "tokens": {
+    "input": 34371443,
+    "cache": 31085735,
+    "output": 536208
+   },
+   "cost_usd": 6.806491125,
+   "requirements": 57,
+   "hard": 57,
    "superseded": 5,
    "repair_rounds": 0,
    "caught": [],
