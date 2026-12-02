@@ -202,7 +202,7 @@ jobs:
           echo "OUT=$OUT" >> "$GITHUB_ENV"
           T="--tasks ${{ matrix.batch.tasks }}"
           X="--no-export"; [ "${{ inputs.export }}" = "true" ] && X=""
-          uv run python eval/run.py "$ENTRY" $T --trials "${{ inputs.trials }}" --out "$OUT" $X 2>&1 | tee "$RUNNER_TEMP/eval.log"
+          uv run python eval/run.py "$ENTRY" $T --trials "${{ inputs.trials }}" --out "$OUT" $X 2>&1 | tee "$RUNNER_TEMP/eval.log" || true
           # The kit exits 1 when the artifacts folder lacks the other dev tasks, which a batch never has.
           # A batch succeeded when every one of its tasks has a measured result.
           python3 - "$OUT/results.json" <<'PY'
