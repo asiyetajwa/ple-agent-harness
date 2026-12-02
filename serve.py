@@ -85,7 +85,9 @@ where one exists. Mark it "hard" if breaking it makes the deliverable wrong, uns
 "exec" when a script can verify it against the deliverable (recalculation, a limit check, a file exists and opens, \
 geometry, a test passes), else "review".
 4. Copy the instruction's own pass/fail conditions into the ledger word for word, each as a hard requirement: every gate, every "must", every condition that "fails the task" or scores zero, every scoring or acceptance rule, every stated count ("all 12 sheets", "every row", "each of the 4 cases"), every required file name, section, column, unit and format. These are what the deliverable is graded on: none may be missing or paraphrased away.
-5. If the instruction asks questions or asks for a determination (approve or not, what governs, what must be settled, which items are wrong), each question is a hard requirement of its own: "the deliverable answers <question> correctly, from the governing documents".
+5. If the instruction asks questions or asks for a determination (approve or not, what governs, what must be settled, which items are wrong), each question is a hard requirement of its own: "the deliverable answers <question> correctly, from the governing documents". Never write an answer into the ledger: not "the memo concludes X can \
+proceed", but "the memo decides whether X can proceed and states every condition that stands in the way". The ledger \
+is written before the work, and a requirement that already holds the answer turns the check into a formality.
 6. List every deliverable with its exact path and format.
 
 Write the ledger with write_file to {ledger} as JSON in exactly this shape:
