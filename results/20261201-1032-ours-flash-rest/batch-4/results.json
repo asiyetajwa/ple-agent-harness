@@ -1,0 +1,88 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-3.8-flash",
+  "score": 0.233296,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-02T07:26:49Z",
+  "submission_dir": "/home/main/actions-runner/_work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "seismic-diaphragm-shear",
+      "score": 0.270588,
+      "reward": 0.270588,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3371,
+      "trial": "attempt1/jobs/dev/seismic-diaphragm-shear__R7ynRhU",
+      "tokens": {
+        "input": 26127876,
+        "cache": 24011987,
+        "output": 359743
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "roof-deck-design",
+      "score": 0.271429,
+      "reward": 0.271429,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 4142,
+      "trial": "attempt1/jobs/dev/roof-deck-design__5DfKfgo",
+      "tokens": {
+        "input": 28673818,
+        "cache": 26191619,
+        "output": 499247
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "fill-compaction-acceptance",
+      "score": 0.194444,
+      "reward": 0.194444,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2359,
+      "trial": "attempt1/jobs/dev/fill-compaction-acceptance__RTgDcCm",
+      "tokens": {
+        "input": 14316318,
+        "cache": 12823274,
+        "output": 280936
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "shoring-design-verification",
+      "score": 0.196721,
+      "reward": 0.196721,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2914,
+      "trial": "attempt1/jobs/dev/shoring-design-verification__FEQEs4f",
+      "tokens": {
+        "input": 16391890,
+        "cache": 14640136,
+        "output": 301755
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
