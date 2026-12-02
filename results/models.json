@@ -1,0 +1,262 @@
+{
+ "answers": {
+  "gemini-4-argon": {
+   "ok": true,
+   "reply": "",
+   "seconds": 5.2,
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 38,
+    "total_tokens": 102,
+    "completion_tokens_details": {
+     "reasoning_tokens": 61,
+     "text_tokens": 3
+    },
+    "prompt_tokens_details": {
+     "text_tokens": 38
+    }
+   }
+  },
+  "gemini-4-carbon": {
+   "ok": true,
+   "reply": "",
+   "seconds": 5.5,
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 38,
+    "total_tokens": 102,
+    "completion_tokens_details": {
+     "reasoning_tokens": 61,
+     "text_tokens": 3
+    },
+    "prompt_tokens_details": {
+     "text_tokens": 38
+    }
+   }
+  },
+  "gemini-4-neon": {
+   "ok": true,
+   "reply": "",
+   "seconds": 2.9,
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 41,
+    "total_tokens": 105,
+    "completion_tokens_details": {
+     "reasoning_tokens": 63,
+     "text_tokens": 1
+    },
+    "prompt_tokens_details": {
+     "text_tokens": 41
+    }
+   }
+  },
+  "gemini-4-hydrogen": {
+   "ok": true,
+   "reply": "ready",
+   "seconds": 1.8,
+   "usage": {
+    "completion_tokens": 37,
+    "prompt_tokens": 38,
+    "total_tokens": 75,
+    "completion_tokens_details": {
+     "reasoning_tokens": 32,
+     "text_tokens": 5
+    },
+    "prompt_tokens_details": {
+     "text_tokens": 38
+    }
+   }
+  },
+  "gemini-3.8-flash": {
+   "ok": true,
+   "reply": "ready",
+   "seconds": 2.7,
+   "usage": {
+    "completion_tokens": 59,
+    "prompt_tokens": 7,
+    "total_tokens": 66,
+    "completion_tokens_details": {
+     "reasoning_tokens": 58,
+     "text_tokens": 1
+    },
+    "prompt_tokens_details": {
+     "text_tokens": 7
+    }
+   }
+  },
+  "gemini-3.1-pro-preview": {
+   "ok": true,
+   "reply": "",
+   "seconds": 2.7,
+   "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 7,
+    "total_tokens": 68,
+    "completion_tokens_details": {
+     "reasoning_tokens": 61,
+     "text_tokens": 0
+    },
+    "prompt_tokens_details": {
+     "text_tokens": 7
+    }
+   }
+  },
+  "claude-opus-5-5": {
+   "ok": true,
+   "reply": "",
+   "seconds": 7.6,
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 18,
+    "total_tokens": 82,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "text_tokens": 64
+    },
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "text_tokens": 18,
+     "cache_creation_tokens": 0,
+     "cache_creation_token_details": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     }
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   }
+  },
+  "gpt-oss-120b": {
+   "ok": true,
+   "reply": "",
+   "seconds": 0.5,
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 74,
+    "total_tokens": 138,
+    "extra_properties": {
+     "google": {
+      "traffic_type": "ON_DEMAND"
+     }
+    }
+   }
+  },
+  "glm-5.2": {
+   "ok": true,
+   "reply": "",
+   "seconds": 1.0,
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 19,
+    "total_tokens": 83,
+    "extra_properties": {
+     "google": {
+      "traffic_type": "ON_DEMAND"
+     }
+    }
+   }
+  },
+  "gemma-4-26b": {
+   "ok": true,
+   "reply": "ready",
+   "seconds": 0.3,
+   "usage": {
+    "completion_tokens": 2,
+    "prompt_tokens": 20,
+    "total_tokens": 22,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    },
+    "extra_properties": {
+     "google": {
+      "traffic_type": "ON_DEMAND"
+     }
+    }
+   }
+  },
+  "llama-4-maverick": {
+   "ok": false,
+   "error": "{\"error\":{\"message\":\"litellm.NotFoundError: Vertex_aiException - [{\\n  \\\"error\\\": {\\n    \\\"code\\\": 404,\\n    \\\"message\\\": \\\"Publisher model `projects/828511809896/locations/us-east5/publishers/meta/models/llama-4-maverick-17b-128e-instruct-maas` was not found or your project does not have access to "
+  }
+ },
+ "prices": {
+  "gemini-4-argon": {
+   "litellm_model": "vertex_ai/gemini-4-argon",
+   "input_per_mtok": 4.0,
+   "output_per_mtok": 20.0,
+   "cached_read_per_mtok": 0.2,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "gemini-4-carbon": {
+   "litellm_model": "vertex_ai/gemini-4-carbon",
+   "input_per_mtok": 4.0,
+   "output_per_mtok": 20.0,
+   "cached_read_per_mtok": 0.2,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "gemini-4-neon": {
+   "litellm_model": "vertex_ai/gemini-4-neon",
+   "input_per_mtok": 3.0,
+   "output_per_mtok": 15.0,
+   "cached_read_per_mtok": 0.15,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "gemini-4-hydrogen": {
+   "litellm_model": "vertex_ai/gemini-4-hydrogen",
+   "input_per_mtok": 1.5,
+   "output_per_mtok": 7.5,
+   "cached_read_per_mtok": 0.075,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "gemini-3.8-flash": {
+   "litellm_model": "vertex_ai/gemini-3.8-flash",
+   "input_per_mtok": 0.75,
+   "output_per_mtok": 3.75,
+   "cached_read_per_mtok": 0.075,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "gemini-3.1-pro-preview": {
+   "litellm_model": "vertex_ai/gemini-3.1-pro-preview",
+   "input_per_mtok": 2.0,
+   "output_per_mtok": 12.0,
+   "cached_read_per_mtok": 0.2,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "claude-opus-5-5": {
+   "litellm_model": "vertex_ai/claude-opus-5-5",
+   "input_per_mtok": 4.0,
+   "output_per_mtok": 20.0,
+   "cached_read_per_mtok": 0.2,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "gpt-oss-120b": {
+   "litellm_model": "vertex_ai/openai/gpt-oss-120b-maas",
+   "input_per_mtok": 0.09,
+   "output_per_mtok": 0.36,
+   "cached_read_per_mtok": null,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "glm-5.2": {
+   "litellm_model": "vertex_ai/zai-org/glm-5.2-maas",
+   "input_per_mtok": 1.4,
+   "output_per_mtok": 4.4,
+   "cached_read_per_mtok": 0.14,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "gemma-4-26b": {
+   "litellm_model": "vertex_ai/google/gemma-4-26b-a4b-it-maas",
+   "input_per_mtok": 0.15,
+   "output_per_mtok": 0.6,
+   "cached_read_per_mtok": 0.015,
+   "source": "litellm 1.90.0 model_cost"
+  },
+  "llama-4-maverick": {
+   "litellm_model": "vertex_ai/meta/llama-4-maverick-17b-128e-instruct-maas",
+   "input_per_mtok": 0.35,
+   "output_per_mtok": 1.15,
+   "cached_read_per_mtok": null,
+   "source": "litellm 1.90.0 model_cost"
+  }
+ }
+}
