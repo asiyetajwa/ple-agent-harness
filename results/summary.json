@@ -12,6 +12,17 @@
    "caught": "5/26"
   },
   {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "measured": 2,
+   "of": 29,
+   "mean_measured": 0.0967895,
+   "mean_all": 0.006675137931034482,
+   "mean_cost": 4.310555699999999,
+   "signed_off": "2/2",
+   "caught": "0/2"
+  },
+  {
    "entry": "reference",
    "model": "gemini-3.8-flash",
    "measured": 25,
@@ -858,6 +869,64 @@
    "cost_usd": 4.4100903,
    "requirements": 42,
    "hard": 37,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "permission-to-operate-memo",
+   "run": "20261202-1741-v2-flash-hosted/batch-3",
+   "measured": true,
+   "score": 0.068182,
+   "status": "ok",
+   "seconds": 2426,
+   "tokens": {
+    "input": 15924591,
+    "cache": 14510084,
+    "output": 293125
+   },
+   "cost_usd": 3.2483552999999996,
+   "requirements": 23,
+   "hard": 22,
+   "superseded": 2,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-3.8-flash",
+   "task": "wind-diaphragm-shear",
+   "run": "20261202-1741-v2-flash-hosted/batch-2",
+   "measured": true,
+   "score": 0.125397,
+   "status": "ok",
+   "seconds": 4109,
+   "tokens": {
+    "input": 25668447,
+    "cache": 23229208,
+    "output": 480303
+   },
+   "cost_usd": 5.372756099999999,
+   "requirements": 52,
+   "hard": 49,
    "superseded": 5,
    "repair_rounds": 0,
    "caught": [],

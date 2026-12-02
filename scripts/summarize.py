@@ -85,10 +85,13 @@ def collect(since: str) -> dict:
       continue
     d = json.loads(rj.read_text())
     model = d["model"].removeprefix("google-cloud/")
+    # harness versions are kept apart by the run's label (results/<stamp>-<label>): "v2-..." is version 2
+    ver = re.match(r"\d{8}-\d{4}-(v\d+)-", run)
+    entry = d["submission"] + (f" {ver.group(1)}" if ver else "")
     for t in d["tasks"]:
-      key = (d["submission"], model, t["id"])
+      key = (entry, model, t["id"])
       row = {
-          "entry": d["submission"], "model": model, "task": t["id"], "run": f"{run}/{rj.parent.name}",
+          "entry": entry, "model": model, "task": t["id"], "run": f"{run}/{rj.parent.name}",
           "measured": bool(t.get("measured")), "score": t.get("score") if t.get("measured") else None,
           "status": t.get("status"), "seconds": t.get("seconds"), "tokens": t.get("tokens"),
           "cost_usd": cost(model, t.get("tokens"), table) if t.get("measured") else None,
@@ -145,18 +148,20 @@ def main() -> None:
   # head to head on tasks both sides measured, per model
   md += ["", "## Head to head on tasks both entries measured", ""]
   for model in sorted({c[1] for c in combos}):
-    ours, ref = by.get(("ple-agent-harness", model), {}), by.get(("reference", model), {})
-    common = [t for t in ids if t in ours and t in ref and ours[t]["measured"] and ref[t]["measured"]]
-    if not common:
-      continue
-    a = statistics.mean(ours[t]["score"] for t in common)
-    b = statistics.mean(ref[t]["score"] for t in common)
-    wins = sum(ours[t]["score"] > ref[t]["score"] for t in common)
-    ties = sum(ours[t]["score"] == ref[t]["score"] for t in common)
-    ca = [ours[t]["cost_usd"] for t in common if ours[t]["cost_usd"] is not None]
-    cb = [ref[t]["cost_usd"] for t in common if ref[t]["cost_usd"] is not None]
-    md.append(f"- **{model}**: {len(common)} tasks. Ours {a:.3f}, reference {b:.3f} ({a - b:+.3f}); ours higher on {wins}, equal on {ties}, lower on {len(common) - wins - ties}."
-              + (f" Mean cost per task: ours ${statistics.mean(ca):.2f}, reference ${statistics.mean(cb):.2f}." if ca and cb else ""))
+    ref = by.get(("reference", model), {})
+    for name in sorted({c[0] for c in combos if c[0].startswith("ple-agent-harness") and c[1] == model}):
+      ours = by[(name, model)]
+      common = [t for t in ids if t in ours and t in ref and ours[t]["measured"] and ref[t]["measured"]]
+      if not common:
+        continue
+      a = statistics.mean(ours[t]["score"] for t in common)
+      b = statistics.mean(ref[t]["score"] for t in common)
+      wins = sum(ours[t]["score"] > ref[t]["score"] for t in common)
+      ties = sum(ours[t]["score"] == ref[t]["score"] for t in common)
+      ca = [ours[t]["cost_usd"] for t in common if ours[t]["cost_usd"] is not None]
+      cb = [ref[t]["cost_usd"] for t in common if ref[t]["cost_usd"] is not None]
+      md.append(f"- **{name} on {model}**: {len(common)} tasks. Ours {a:.3f}, reference {b:.3f} ({a - b:+.3f}); ours higher on {wins}, equal on {ties}, lower on {len(common) - wins - ties}."
+                + (f" Mean cost per task: ours ${statistics.mean(ca):.2f}, reference ${statistics.mean(cb):.2f}." if ca and cb else ""))
 
   # per task
   md += ["", "## Per task", ""]
