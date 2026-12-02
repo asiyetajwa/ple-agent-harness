@@ -1,0 +1,32 @@
+rubric and checks-judge tasks are judged by claude-opus-5-5 at http://localhost:4815/v1 (JUDGE_* to change)
+building ple-agent-harness ...
+building solar-witness-test-package's image, which its verifier starts from (up to 60 min) ...
+note: solar-witness-test-package: its image did not build: TOKEN" ]; then git config --global url."https://x-access-token:${UV_GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"; fi \
+ 238 | >>>  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh ) \
+ 239 | >>>  && rm -f ~/.gitconfig
+ 240 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c export UV_GITHUB_TOKEN=$(cat /run/secrets/github_token 2>/dev/null) && if [ -n \"$UV_GITHUB_TOKEN\" ]; then git config --global url.\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\".insteadOf \"https://github.com/\"; fi  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh )  && rm -f ~/.gitconfig" did not complete successfully: exit code: 4
+; it is not run
+
+task                        score  status
+solar-witness-test-package  0.000  its image did not build: TOKEN" ]; then git config --global url."https://x-access-token:${UV_GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"; fi \
+ 238 | >>>  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh ) \
+ 239 | >>>  && rm -f ~/.gitconfig
+ 240 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c export UV_GITHUB_TOKEN=$(cat /run/secrets/github_token 2>/dev/null) && if [ -n \"$UV_GITHUB_TOKEN\" ]; then git config --global url.\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\".insteadOf \"https://github.com/\"; fi  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh )  && rm -f ~/.gitconfig" did not complete successfully: exit code: 4
+; rerun to build it again
+
+ple-agent-harness (google-cloud/claude-opus-5-5): 0.000 over 1 task(s)
+warning: 1 task(s) have no measurement: solar-witness-test-package (its image did not build: TOKEN" ]; then git config --global url."https://x-access-token:${UV_GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"; fi \
+ 238 | >>>  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh ) \
+ 239 | >>>  && rm -f ~/.gitconfig
+ 240 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c export UV_GITHUB_TOKEN=$(cat /run/secrets/github_token 2>/dev/null) && if [ -n \"$UV_GITHUB_TOKEN\" ]; then git config --global url.\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\".insteadOf \"https://github.com/\"; fi  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh )  && rm -f ~/.gitconfig" did not complete successfully: exit code: 4
+; rerun to build it again). They count 0 above, as on the leaderboard once its attempts are used up. 
+results: /mnt/ple-out/46987823880-11/results.json
+
+artifacts: none
+  solar-witness-test-package: not exported, it has no measured result in this run
