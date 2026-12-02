@@ -4,13 +4,19 @@ One task runs through five phases, each an isolated agent on the declared model 
 entry, so independence comes from isolation and execution, not from a second model):
 
 1. Ledger   compiles the instruction and the project files into a list of checkable requirements, each tagged hard
-            or scored with its source, and decides which documents are current and which are superseded.
+            or scored with its source (the instruction's gates, counts and questions word for word), and decides
+            which documents are current and which are superseded. A sweep then opens every project file the ledger
+            never accounted for.
 2. Solver   builds the deliverables against the ledger and records, per requirement, where it is satisfied.
-3. Checker  a fresh agent that never sees the solver's reasoning verifies every requirement against the deliverables
-            and the sources, executing a check wherever one can be executed, and returns pass or fail with evidence.
-4. Repair   each failed requirement goes back, with its evidence, to a focused repair agent; only those items are
-            re-checked. Repeats until the ledger is green or the governor stops it.
-5. Governor plans time per phase from the task's limit, tracks tokens per phase, and stops repairing when a round
+3. Derive   a fresh agent that never sees the deliverables works out the deciding values, answers and findings from
+            the documents: the checking engineer's independent calculation.
+4. Checker  a fresh agent that never sees the solver's reasoning verifies every requirement against the deliverables
+            and the sources, executing a check wherever one can be executed, compares with the independent
+            calculation, and returns pass or fail with evidence.
+5. Repair   each failed requirement goes back, with its evidence, to a focused repair agent that may not change the
+            inputs; the failed items and every hard executable requirement are re-checked. Repeats until the ledger
+            is green or the governor stops it.
+6. Governor plans time per phase from the task's limit, tracks tokens per phase, and stops repairing when a round
             no longer reduces the failures or the time or token budget is spent.
 
 The harness keeps its own working files in HARNESS_DIR inside the task container, away from the deliverables, and
@@ -34,6 +40,8 @@ HARNESS_DIR = "/tmp/.harness"
 LEDGER = f"{HARNESS_DIR}/ledger.json"
 CLAIMS = f"{HARNESS_DIR}/claims.json"
 SIGNOFF = f"{HARNESS_DIR}/signoff.json"
+DERIVED = f"{HARNESS_DIR}/derived.json"
+SWEEP = f"{HARNESS_DIR}/ledger_more.json"
 
 # Reasoning effort per phase: the solver thinks hardest; ledger and checking are cheaper.
 SOLVER_EFFORT = os.environ.get("SOLVER_EFFORT") or None  # None keeps the engine's default (the model's highest)
@@ -45,7 +53,9 @@ TOKEN_BUDGET = int(os.environ.get("TOKEN_BUDGET", "0"))
 
 # Shares of the task's time, measured from the start.
 LEDGER_UNTIL = 0.10
-SOLVER_UNTIL = 0.62
+SWEEP_SHARE = 0.04
+SOLVER_UNTIL = 0.55
+DERIVE_SHARE = 0.10
 CHECK_SHARE = 0.10  # each check pass
 FINAL_MARGIN_SEC = 240
 
@@ -74,7 +84,9 @@ where one exists. Mark it "hard" if breaking it makes the deliverable wrong, uns
 (limits, code checks, required content, required file, path or format), else "scored". Say how it can be checked: \
 "exec" when a script can verify it against the deliverable (recalculation, a limit check, a file exists and opens, \
 geometry, a test passes), else "review".
-4. List every deliverable with its exact path and format.
+4. Copy the instruction's own pass/fail conditions into the ledger word for word, each as a hard requirement: every gate, every "must", every condition that "fails the task" or scores zero, every scoring or acceptance rule, every stated count ("all 12 sheets", "every row", "each of the 4 cases"), every required file name, section, column, unit and format. These are what the deliverable is graded on: none may be missing or paraphrased away.
+5. If the instruction asks questions or asks for a determination (approve or not, what governs, what must be settled, which items are wrong), each question is a hard requirement of its own: "the deliverable answers <question> correctly, from the governing documents".
+6. List every deliverable with its exact path and format.
 
 Write the ledger with write_file to {ledger} as JSON in exactly this shape:
 {{"deliverables": [{{"path": "...", "format": "...", "what": "..."}}],
@@ -162,12 +174,94 @@ REPAIR_PROMPT = """{instruction}
 {failures}
 
 The deliverables already exist and passed every other requirement. Fix only what failed: change the smallest part \
-of the deliverables that makes each failed requirement true, without breaking anything that passed. Recompute with \
-code where numbers are involved. Then update {claims} for the items you fixed, and answer with a short summary of \
+of the deliverables that makes each failed requirement true, without breaking anything that passed. Never change \
+the project's input files or the given data (drawn positions, measured or specified values, the documents): if a \
+requirement cannot be met without changing them, say so instead. Recompute with code where numbers are involved. Then update {claims} for the items you fixed, and answer with a short summary of \
 what you changed."""
 
 
+SWEEP_SYSTEM = """You are the lead engineer finishing a job's requirement ledger. The ledger below was compiled from \
+the instruction and the documents its author opened. These project files were not accounted for in it. You work in a \
+Linux container (bash starts in {workdir}; no internet).{mcp}
+
+""" + FAIR_PLAY + """
+
+Open each file that could carry a requirement (skim data files: their headers and notes are enough) and add only \
+what the ledger does not already hold: a requirement it imposes, a value that overrides an input, or a sign that a \
+document is superseded. Do not repeat requirements already in the ledger. Write with write_file to {sweep} JSON: \
+{{"requirements": [{{"id": "S1", "text": "...", "type": "hard|scored", "source": "...", "check": "exec|review", \
+"how": "..."}}], "superseded": [{{"file": "...", "by": "...", "why": "..."}}]}} (empty lists when nothing is new). \
+Then answer with one line: how many you added."""
+
+DERIVE_SYSTEM = """You are the checking engineer's independent calculation. Before anyone looks at the engineer's \
+deliverables, you work the job out yourself from the project documents, as a checker does with an independent check \
+calculation. You work in a Linux container (bash starts in {workdir}; no internet).{mcp}
+
+""" + FAIR_PLAY + """
+
+Rules:
+- Do NOT open, list or read the deliverables or anything the engineer wrote: {deliverables}, and nothing under \
+/tmp/.harness except your own scratch directory /tmp/.harness/check/derive/. Your value is that you never saw them.
+- Use only the current documents; superseded ones are listed below and must not be used.
+- For every requirement marked "exec", compute the deciding value yourself with a script from the governing inputs \
+(quantities, totals, capacities, ratios, limits, counts, dates), with units.
+- For every question or determination the instruction asks for, give your own answer with the source that decides it.
+- For a review or audit task, list every issue you find in the documents yourself, each with its source.
+Write with bash to {derived} JSON: {{"values": [{{"id": "R1", "value": "number or text", "unit": "...", "how": \
+"method and inputs", "source": "file, page or clause"}}], "answers": [{{"question": "...", "answer": "...", \
+"source": "..."}}], "findings": [{{"issue": "...", "source": "..."}}]}}. Then answer with one line: how many values, \
+answers and findings."""
+
+DERIVE_PROMPT = """The task:
+{instruction}
+
+The requirements (derive a value for each "exec" one):
+{requirements}
+
+Current documents: {current}
+Superseded documents (must not be used): {superseded}"""
+
+REFERENCE_NOTE = """
+
+Independent check calculation (made from the project documents by an engineer who never saw the deliverables; it can \
+be wrong too):
+{derived}
+
+Compare the deliverables with it. Where a value differs beyond rounding, or an answer or determination differs, or a \
+finding is not dealt with in the deliverables, find out from the governing source with a command who is right. If the \
+deliverable is wrong, that requirement fails, with the source in the evidence. Agreement with this calculation is \
+not proof by itself: quote the source or your own recomputation."""
+
+
 VERDICT_WORDS = re.compile(r"\b(pass(ed)?|fail(ed)?|ok|verified|true|false|yes|no)\b", re.I)
+
+
+def braces(text: str) -> str:
+  """Text placed in a system prompt, which the engine fills with str.format."""
+  return text.replace("{", "{{").replace("}", "}}")
+
+
+DOC_EXT = (".pdf", ".docx", ".doc", ".xlsx", ".xlsm", ".xls", ".csv", ".md", ".txt", ".eml", ".msg", ".png", ".jpg",
+           ".jpeg", ".tif", ".tiff", ".dxf", ".dwg", ".ifc", ".json", ".yaml", ".yml", ".html", ".rtf", ".pptx")
+
+
+def unaccounted(files: list[str], ledger: dict[str, Any]) -> list[str]:
+  """Document-like project files the ledger neither lists as current or superseded nor cites as a source."""
+  docs = ledger.get("documents") or {}
+  known = " ".join([json.dumps(docs), json.dumps(ledger.get("requirements") or []),
+                    json.dumps(ledger.get("deliverables") or []), str(ledger.get("notes") or "")])
+  out = []
+  for f in files:
+    f = f.removeprefix("./")
+    if not f.lower().endswith(DOC_EXT) or "/output/" in f"/{f}" or f.startswith("."):
+      continue
+    if posix_base(f) not in known:
+      out.append(f)
+  return out
+
+
+def posix_base(path: str) -> str:
+  return path.rsplit("/", 1)[-1]
 
 
 def squash(text: str) -> str:
@@ -309,6 +403,70 @@ class Run:
                     superseded=len((ledger.get("documents") or {}).get("superseded") or []), summary=text[:300])
     return ledger
 
+  async def sweep(self, ledger: dict[str, Any]) -> dict[str, Any]:
+    """A second ledger pass over the project files the first one never accounted for."""
+    r = await self.s.exec("find . -type f -not -path '*/.git/*' 2>/dev/null | sort | head -5000", timeout_sec=60)
+    files = [l for l in str(r.get("output", "")).splitlines() if l.startswith("./")]
+    missed = unaccounted(files, ledger)
+    if not missed:
+      await self.note("sweep", unaccounted=0, added=0)
+      return ledger
+    listing = "\n".join(missed[:250]) + (f"\n... and {len(missed) - 250} more" if len(missed) > 250 else "")
+    slim = {"documents": ledger.get("documents"), "requirements": [
+        {k: r_.get(k) for k in ("id", "text", "type")} for r_ in ledger["requirements"]]}
+    await self.s.exec(f"rm -f {SWEEP}", timeout_sec=30)
+    await self.agent("sweep", min(self.at(LEDGER_UNTIL + SWEEP_SHARE), self.end()),
+                     system=SWEEP_SYSTEM.replace("{sweep}", SWEEP),
+                     prompt=f"{self.s.instruction}\n\n--- Ledger so far ---\n{json.dumps(slim, indent=1)[:40000]}"
+                            f"\n\n--- Project files not accounted for ---\n{listing}",
+                     effort=LEDGER_EFFORT)
+    more = await self.read_json(SWEEP)
+    added = 0
+    if isinstance(more, dict):
+      taken = {r_["id"] for r_ in ledger["requirements"]}
+      for n, r_ in enumerate(more.get("requirements") or [], 1):
+        if isinstance(r_, dict) and r_.get("text"):
+          rid = f"S{n}"
+          while rid in taken:
+            rid += "x"
+          ledger["requirements"].append({**r_, "id": rid})
+          taken.add(rid)
+          added += 1
+      docs = ledger.setdefault("documents", {})
+      docs.setdefault("superseded", [])
+      docs["superseded"] += [d for d in more.get("superseded") or [] if isinstance(d, dict)]
+      try:
+        await self.s.write_file(LEDGER, json.dumps(ledger, indent=1))
+      except taskbridge.TaskError:
+        pass
+    await self.note("sweep", unaccounted=len(missed), added=added)
+    return ledger
+
+  async def derive(self, ledger: dict[str, Any]) -> str:
+    """The independent check calculation: values and answers worked out from the inputs, blind to the deliverables."""
+    docs = ledger.get("documents") or {}
+    paths = [d.get("path") for d in ledger.get("deliverables") or [] if isinstance(d, dict) and d.get("path")]
+    system = DERIVE_SYSTEM.replace("{derived}", DERIVED).replace(
+        "{deliverables}", braces(", ".join(paths + [CLAIMS, LEDGER]) or "the output folder"))
+    prompt = DERIVE_PROMPT.format(
+        instruction=self.s.instruction,
+        requirements=json.dumps([{k: r.get(k) for k in ("id", "text", "type", "check", "source")}
+                                 for r in ledger["requirements"]], indent=1)[:40000],
+        current=json.dumps(docs.get("current") or [])[:4000], superseded=json.dumps(docs.get("superseded") or [])[:4000])
+    await self.s.exec(f"rm -f {DERIVED}; mkdir -p {HARNESS_DIR}/check/derive", timeout_sec=30)
+    capture: list[tuple[str, str]] = []
+    until = min(self.end() - self.total * CHECK_SHARE, time.monotonic() + self.total * DERIVE_SHARE)
+    await self.agent("derive", until, system=system, prompt=prompt, capture=capture, effort=CHECKER_EFFORT,
+                     allow={"bash", "read_file"})
+    derived = await self.read_json(DERIVED)
+    if not isinstance(derived, dict):
+      await self.note("derive", values=0, answers=0, findings=0)
+      return ""
+    peeked = sum(any(p and p in cmd for p in paths + [CLAIMS]) for cmd, _ in capture)
+    await self.note("derive", values=len(derived.get("values") or []), answers=len(derived.get("answers") or []),
+                    findings=len(derived.get("findings") or []), peeked=peeked)
+    return json.dumps(derived, indent=1)[:30000]
+
   async def solve(self, ledger: dict[str, Any]) -> str:
     system = engine.SYSTEM + SOLVER_ADDENDUM.replace("{claims}", CLAIMS)
     prompt = SOLVER_PROMPT.format(instruction=self.s.instruction, ledger=json.dumps(ledger, indent=1)[:60000])
@@ -317,7 +475,8 @@ class Run:
     await self.note("solver", summary=text[:300])
     return text
 
-  async def check(self, ledger: dict[str, Any], items: list[dict[str, Any]], label: str) -> dict[str, dict[str, Any]]:
+  async def check(self, ledger: dict[str, Any], items: list[dict[str, Any]], label: str,
+                  derived: str = "") -> dict[str, dict[str, Any]]:
     claims = await self.read_json(CLAIMS) or {}
     wanted = {r["id"] for r in items}
     claims_text = json.dumps({k: v for k, v in claims.items() if k in wanted}, indent=1)[:20000] if isinstance(claims, dict) else ""
@@ -329,6 +488,8 @@ class Run:
         claims=claims_text,
         current=json.dumps(docs.get("current") or [])[:4000],
         superseded=json.dumps(docs.get("superseded") or [])[:4000])
+    if derived:
+      prompt += REFERENCE_NOTE.format(derived=derived)
     results: dict[str, dict[str, Any]] = {}
     todo, attempt = items, 0
     while todo:
@@ -372,6 +533,9 @@ class Run:
 
   async def run(self) -> str:
     ledger = await self.ledger()
+    ledger = await self.sweep(ledger)
+    await self.s.log("harness " + json.dumps({"phase": "ledger-items", "requirements": [
+        {k: r.get(k) for k in ("id", "text", "type", "check")} for r in ledger["requirements"]]})[:20000])
     summary = await self.solve(ledger)
     reqs = ledger["requirements"]
     if not reqs:
@@ -380,7 +544,8 @@ class Run:
     if self.left() < self.total * CHECK_SHARE * 0.5:
       await self.note("signoff", skipped="no time left to check")
       return summary
-    verdicts = await self.check(ledger, reqs, "checker")
+    derived = await self.derive(ledger) if self.left() > self.total * (DERIVE_SHARE + 2 * CHECK_SHARE) else ""
+    verdicts = await self.check(ledger, reqs, "checker", derived)
     rounds, previous = 0, None
     while True:
       failing = [v for v in verdicts.values() if v.get("verdict") != "pass"]
@@ -411,7 +576,9 @@ class Run:
       rounds += 1
       previous = len(to_fix)
       await self.repair(ledger, [{**by_id[v["id"]], **v} for v in to_fix], rounds)
-      verdicts.update(await self.check(ledger, [by_id[v["id"]] for v in to_fix], f"recheck{rounds}"))
+      # re-check what was fixed and every hard executable requirement: a repair must not break what passed
+      again = {v["id"] for v in to_fix} | {r["id"] for r in reqs if r.get("type") == "hard" and r.get("check") == "exec"}
+      verdicts.update(await self.check(ledger, [r for r in reqs if r["id"] in again], f"recheck{rounds}", derived))
     return await self.closing(ledger, verdicts, summary)
 
   def left(self) -> float:
@@ -430,14 +597,14 @@ class Run:
                                                                         "verdicts": verdicts}, indent=1))
     except taskbridge.TaskError:
       pass
-    lines = [summary.strip(), "", "Independent check of the deliverables against the requirement ledger:",
-             f"{passed} of {len(reqs)} requirements verified, {len(hard) - len(open_hard)} of {len(hard)} hard requirements."]
-    superseded = (ledger.get("documents") or {}).get("superseded") or []
-    if superseded:
-      lines.append("Superseded documents set aside: " + "; ".join(
-          f"{d.get('file')} (replaced by {d.get('by')})" for d in superseded if isinstance(d, dict))[:1500])
-    if open_hard:
-      lines.append("Hard requirements still open: " + ", ".join(open_hard))
+    await self.s.log("harness " + json.dumps({"phase": "verdicts", "rows": [
+        {"id": k, "verdict": v.get("verdict"), "evidence": str(v.get("evidence", ""))[:240]} for k, v in verdicts.items()]})[:30000])
+    # The final message is the engineer's own summary: it may be graded, so the harness's bookkeeping stays in the
+    # run record. Corrections made after the check are added so the summary does not contradict the deliverables.
+    lines = [summary.strip()]
+    fixes = [r.get("summary", "") for r in self.record["repairs"] if r.get("summary")]
+    if fixes:
+      lines += ["", "Corrections made after the independent check:"] + [f"- {f.strip()[:400]}" for f in fixes]
     text = "\n".join(lines)
     self.s.final_message = text
     return text

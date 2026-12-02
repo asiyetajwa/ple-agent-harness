@@ -38,6 +38,7 @@ import asyncio
 import json
 import os
 import posixpath
+import shlex
 import re
 import sys
 import types
@@ -243,6 +244,28 @@ TOOLS = [
     ),
 ]
 CORE_TOOLS = {"bash", "read_file", "write_file", "edit_file"}
+# Models that take images in Chat Completions. Others never see the view_image tool.
+VISION = os.environ.get("VISION") == "1" or (
+    os.environ.get("VISION") != "0"
+    and any(m in MODEL.lower() for m in ("gemini", "claude", "gemma", "llama-4"))
+    and not MODEL.lower().startswith(RESPONSES_MODELS)
+)
+IMAGE_MAX_PX = 1568  # longest edge sent to the model
+if VISION:
+  TOOLS.append(
+      tool(
+          "view_image",
+          "Look at an image file (PNG, JPEG, ...) or one page of a PDF, as a"
+          " picture: drawings, plans, sections, schedules, scans, charts. Use"
+          " box to zoom into part of it, as fractions of width and height:"
+          " [left, top, right, bottom], e.g. [0.5, 0, 1, 0.5] is the top right"
+          " quarter. Write down what you read: the picture is shown once.",
+          ["path"],
+          path={"type": "string"},
+          page={"type": "integer", "description": "PDF page, from 1 (default 1)."},
+          box={"type": "array", "items": {"type": "number"}, "description": "[left, top, right, bottom] fractions."},
+      )
+  )
 # Token usage per agent label, read by the budget governor.
 USAGE: dict[str, dict[str, int]] = {}
 MCP_TOOLS = [
@@ -829,6 +852,7 @@ class Agent:
     self.mcp: dict[str, tuple[MCPServer, dict[str, Any]]] = {}
     self.mcp_prompt = ""
     self.messages: list[dict[str, Any]] = []
+    self.images: list[tuple[str, str]] = []  # (caption, data url) shown after the next tool results
     self.prompt_tokens = 0
     # Each call asks for output_limit(): output_ceiling (MAX_OUTPUT_TOKENS,
     # lowered by shrink_output when the endpoint refuses that many), or less
@@ -945,6 +969,7 @@ class Agent:
       left = self.session.time_left()
       if left is not None:
         self.messages[-1]["content"] += f"\n[{int(left // 60)} minutes left]"
+      self.show_images()
       if self.prompt_tokens > self.compact_at():
         await self.compact()
 
@@ -1336,6 +1361,8 @@ class Agent:
     return (
         sum(
             len(json.dumps({k: v for k, v in m.items() if k != "output_items"}))
+            if isinstance(m.get("content"), str) or "content" not in m
+            else 4 * 1600  # an image message: about 1,600 tokens
             for m in self.messages
         )
         // 4
@@ -1562,6 +1589,7 @@ class Agent:
           "read_file": self.read_file,
           "write_file": self.write_file,
           "edit_file": self.edit_file,
+          "view_image": self.view_image,
       }.get(name)
       return (
           clip(await handler(**args))
@@ -1617,6 +1645,76 @@ class Agent:
         "exit code"
         f" {result['exit_code']}{note}\n{result['output'] or '(no output)'}"
     )
+
+  def show_images(self) -> None:
+    """Shows images that view_image prepared, once: earlier image messages become a short text note."""
+    for m in self.messages:
+      if m.get("role") == "user" and isinstance(m.get("content"), list):
+        m["content"] = " ".join(p.get("text", "") for p in m["content"] if p.get("type") == "text") + (
+            " [the picture was shown here once; rely on your notes or view it again]")
+    if not self.images:
+      return
+    parts: list[dict[str, Any]] = []
+    for caption, url in self.images:
+      parts.append({"type": "text", "text": caption})
+      parts.append({"type": "image_url", "image_url": {"url": url}})
+    self.images = []
+    self.messages.append({"role": "user", "content": parts})
+
+  async def view_image(self, path: str, page: int = 1, box: list[float] | None = None) -> str:
+    """Prepares an image (or a rendered PDF page) to be shown to the model after this turn's tool results.
+
+    Args:
+      path: Image or PDF path inside the task container.
+      page: PDF page number, from 1.
+      box: Optional [left, top, right, bottom] fractions to crop to.
+
+    Returns:
+      A note saying the picture follows, or why it cannot be shown.
+    """
+    import base64
+    import io
+    try:
+      from PIL import Image  # pylint: disable=g-import-not-at-top
+    except ImportError:
+      return "error: images cannot be shown here; inspect the file with bash"
+    full = self.path(path)
+    if full.lower().endswith(".pdf"):
+      out = f"/tmp/.harness/view/p{int(page)}"
+      cmd = (
+          f"mkdir -p /tmp/.harness/view && rm -f {out}*.png && "
+          f"(pdftoppm -f {int(page)} -l {int(page)} -r 150 -png {shlex.quote(full)} {out} 2>/dev/null"
+          f" || python3 -c 'import fitz,sys; d=fitz.open(sys.argv[1]); d[int(sys.argv[2])-1].get_pixmap(dpi=150)"
+          f".save(sys.argv[3])' {shlex.quote(full)} {int(page)} {out}-1.png) && ls {out}*.png | head -1"
+      )
+      r = await self.session.exec(cmd, 120)
+      lines = [l for l in str(r.get("output", "")).splitlines() if l.strip().endswith(".png")]
+      if r.get("exit_code") != 0 or not lines:
+        return ("error: this PDF page could not be rendered (no pdftoppm or PyMuPDF in the container); extract its"
+                " text or images with bash")
+      data = await self.session.read_file(lines[-1].strip())
+    else:
+      data = await self.session.read_file(full)
+    try:
+      img = Image.open(io.BytesIO(data))
+      img.load()
+    except Exception as exc:  # pylint: disable=broad-except
+      return f"error: {path} is not an image Pillow can open ({type(exc).__name__})"
+    if img.mode not in ("RGB", "L"):
+      img = img.convert("RGB")
+    w, h = img.size
+    if box and len(box) == 4:
+      l, t, r_, b = (max(0.0, min(1.0, float(v))) for v in box)
+      if r_ > l and b > t:
+        img = img.crop((int(l * w), int(t * h), int(r_ * w), int(b * h)))
+    img.thumbnail((IMAGE_MAX_PX, IMAGE_MAX_PX))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG", optimize=True)
+    url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    caption = f"view_image {path}" + (f" page {page}" if full.lower().endswith(".pdf") else "") + (
+        f" box {box}" if box else "") + f" (original {w}x{h} px, shown at {img.size[0]}x{img.size[1]})"
+    self.images.append((caption, url))
+    return f"{caption}: the picture follows this turn's tool results."
 
   async def read_file(self, path: str) -> str:
     """Reads a UTF-8 text file from `path` in the task container.

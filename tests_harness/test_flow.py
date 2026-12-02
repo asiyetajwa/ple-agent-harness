@@ -49,6 +49,7 @@ class FakeSession:
 def scripted(session, checker_rounds):
   """Builds a fake Agent class whose behaviour depends on its label."""
   calls = []
+  session.prompts = []
 
   class FakeAgent:
     def __init__(self, s, label="agent", shared=None, system=None, prompt=None, effort=None, allow=None):
@@ -70,6 +71,15 @@ def scripted(session, checker_rounds):
         return "Wrote /app/out/calc.txt"
       if self.label.startswith("repair"):
         return "fixed R1"
+      if self.label == "derive":
+        session.files[serve.DERIVED] = json.dumps({"values": [{"id": "R1", "value": 41.2, "unit": "kNm"}],
+                                                   "answers": [], "findings": []})
+        return "1 value"
+      if self.label == "sweep":
+        session.files[serve.SWEEP] = json.dumps({"requirements": [{"text": "deflection L/360", "type": "hard",
+                                                                   "check": "exec"}], "superseded": []})
+        return "1 added"
+      session.prompts.append(self.prompt)
       verdicts = checker_rounds.pop(0)
       # the fake checker "measures": one command whose output holds every excerpt it will quote, unless told to echo
       shown = [v.get("shows", v.get("observed", "")) for v in verdicts]
@@ -82,9 +92,10 @@ def scripted(session, checker_rounds):
   return FakeAgent, calls
 
 
-def run_case(checker_rounds):
+def run_case(checker_rounds, files_listed=""):
   engine.USAGE.clear()
   s = FakeSession()
+  s.outputs["find . -type f -not -path '*/.git/*' 2>/dev/null | sort | head -5000"] = files_listed
   fake, calls = scripted(s, checker_rounds)
   serve.engine.Agent = fake
   out = asyncio.run(serve.Run(s).run())
@@ -98,12 +109,13 @@ def test_catch_repair_and_sign_off():
       [{"id": "R1", "verdict": "pass", "evidence": "41.2 kNm", "observed": "M_max = 41.2 kNm"}],
   ])
   labels = [c[0] for c in calls]
-  assert labels == ["ledger", "solver", "checker", "repair1", "recheck1"]
-  assert calls[2][1] == {"bash", "read_file"}  # the checker cannot write files
-  assert "2 of 2 requirements verified, 1 of 1 hard" in out
-  assert "spec_rev_A.pdf (replaced by spec_rev_B.pdf)" in out
-  assert "still open" not in out
+  assert labels == ["ledger", "solver", "derive", "checker", "repair1", "recheck1"]
+  assert calls[2][1] == calls[3][1] == {"bash", "read_file"}  # neither the derivation nor the checker can write
+  assert "41.2" in s.prompts[0] and "never saw the deliverables" in s.prompts[0]  # the checker gets the reference
+  # the final message is the engineer's summary plus the correction, not the harness's bookkeeping
+  assert out.startswith("Wrote /app/out/calc.txt") and "fixed R1" in out and "verified" not in out
   record = json.loads(s.files["/tmp/.harness/record.json"])
+  assert record["record"]["signoff"]["open_hard"] == []
   assert record["record"]["repairs"][0]["items"] == ["R1"]
 
 
@@ -112,16 +124,16 @@ def test_governor_stops_when_repair_does_not_help():
       [{"id": "R1", "verdict": "fail", "evidence": "x", "fix": "y"}, {"id": "R2", "verdict": "pass", "observed": "Units: kNm, m"}],
       [{"id": "R1", "verdict": "fail", "evidence": "still x", "fix": "y"}],
   ])
-  assert [c[0] for c in calls] == ["ledger", "solver", "checker", "repair1", "recheck1"]
-  assert "Hard requirements still open: R1" in out
+  assert [c[0] for c in calls] == ["ledger", "solver", "derive", "checker", "repair1", "recheck1"]
+  assert json.loads(s.files["/tmp/.harness/record.json"])["record"]["signoff"]["open_hard"] == ["R1"]
   assert any('"stop": "the last repair did not reduce the failures"' in l for l in s.logs)
 
 
 def test_unreached_items_are_not_signed_off():
   # R1 is never reached: it is not signed off, and nothing is rewritten for it
   s, out, calls = run_case([[{"id": "R2", "verdict": "pass", "observed": "Units: kNm, m"}]])
-  assert [c[0] for c in calls] == ["ledger", "solver", "checker"]
-  assert "1 of 2" in out and "still open: R1" in out
+  assert [c[0] for c in calls] == ["ledger", "solver", "derive", "checker"]
+  assert json.loads(s.files["/tmp/.harness/record.json"])["record"]["signoff"]["open_hard"] == ["R1"]
 
 
 def test_phase_time_boxes():
@@ -130,7 +142,7 @@ def test_phase_time_boxes():
   ledger_box, solver_box = calls[0][2], calls[1][2]
   assert ledger_box <= 6 * 3600 * serve.LEDGER_UNTIL + 1
   assert solver_box <= 6 * 3600 * serve.SOLVER_UNTIL + 1
-  assert [c[0] for c in calls] == ["ledger", "solver", "checker"]
+  assert [c[0] for c in calls] == ["ledger", "solver", "derive", "checker"]
 
 
 def test_a_pass_without_evidence_is_not_signed_off():
@@ -139,8 +151,9 @@ def test_a_pass_without_evidence_is_not_signed_off():
       [{"id": "R1", "verdict": "pass"}, {"id": "R2", "verdict": "pass", "observed": "PASS"}],
       [{"id": "R1", "verdict": "pass"}, {"id": "R2", "verdict": "pass", "observed": "Units: kNm, m"}],
   ])
-  assert [c[0] for c in calls] == ["ledger", "solver", "checker", "checker-evidence"]
-  assert "1 of 2 requirements verified" in out and "still open: R1" in out
+  assert [c[0] for c in calls] == ["ledger", "solver", "derive", "checker", "checker-evidence"]
+  rec = json.loads(s.files["/tmp/.harness/record.json"])["record"]["signoff"]
+  assert rec["passed"] == 1 and rec["open_hard"] == ["R1"]
   assert any("nothing shown to be wrong" in l for l in s.logs)
 
 
@@ -169,3 +182,20 @@ def test_a_quoted_line_found_by_search_counts():
              ("python3 -c \"print('S 131 min, D 118 min, E +13 min')\"", "S 131 min, D 118 min, E +13 min")]
   serve.bind_evidence(rows, [{"id": "R1", "check": "review"}], capture)
   assert rows["R1"]["verdict"] == "pass"
+
+
+def test_sweep_adds_what_unread_files_impose():
+  s, out, calls = run_case([[{"id": "R1", "verdict": "pass", "observed": "M_max = 41.2 kNm"},
+                             {"id": "R2", "verdict": "pass", "observed": "Units: kNm, m"},
+                             {"id": "S1", "verdict": "pass", "observed": "delta = L/410"}]],
+                           files_listed="./spec_rev_B.pdf\n./notes/site_memo.eml\n./output/calc.txt\n./data.bin")
+  assert [c[0] for c in calls] == ["ledger", "sweep", "solver", "derive", "checker"]
+  ledger = json.loads(s.files[serve.LEDGER])
+  assert [r["id"] for r in ledger["requirements"]] == ["R1", "R2", "S1"]
+  assert any('"phase": "sweep", "t": 0, "unaccounted": 1, "added": 1' in l for l in s.logs)
+
+
+def test_unaccounted_ignores_known_outputs_and_data():
+  ledger = {"documents": {"current": ["specs/spec_rev_B.pdf"]}, "requirements": [{"source": "memo_02.eml p1"}]}
+  files = ["./specs/spec_rev_B.pdf", "./mail/memo_02.eml", "./output/x.xlsx", "./raw/run.bin", "./dwg/A-101.png"]
+  assert serve.unaccounted(files, ledger) == ["dwg/A-101.png"]
