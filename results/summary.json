@@ -1,0 +1,1274 @@
+{
+ "summary": [
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "measured": 26,
+   "of": 29,
+   "mean_measured": 0.2777520769230769,
+   "mean_all": 0.24901910344827588,
+   "mean_cost": 5.119690733653846,
+   "signed_off": "26/26",
+   "caught": "5/26"
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "measured": 25,
+   "of": 29,
+   "mean_measured": 0.23739648,
+   "mean_all": 0.20465213793103448,
+   "mean_cost": 3.569173389,
+   "signed_off": "-",
+   "caught": "-"
+  }
+ ],
+ "rows": [
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "backfeed-energization-reply",
+   "run": "20261201-1032-ours-flash-rest/batch-5",
+   "measured": true,
+   "score": 0.163934,
+   "status": "ok",
+   "seconds": 1916,
+   "tokens": {
+    "input": 12091314,
+    "cache": 11173735,
+    "output": 157778
+   },
+   "cost_usd": 2.117881875,
+   "requirements": 20,
+   "hard": 14,
+   "superseded": 2,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "cooling-water-flush-plan",
+   "run": "20261201-1032-ours-flash-rest/batch-3",
+   "measured": true,
+   "score": 0.244444,
+   "status": "ok",
+   "seconds": 4311,
+   "tokens": {
+    "input": 37996659,
+    "cache": 34815426,
+    "output": 508311
+   },
+   "cost_usd": 6.903247949999999,
+   "requirements": 47,
+   "hard": 45,
+   "superseded": 7,
+   "repair_rounds": 1,
+   "caught": [
+    "R43"
+   ],
+   "caught_evidence": [
+    "In resources.json, MO-500 is assigned order_by_day = -17 with a 21-day lead time. In schedule.csv, C7-PASS starts at hour 46.0 (Day 1). To satisfy the 21-day lead time prior to C7 stage start, the order must be placed by Day 1 - 21 = Day -20 (or earlier). An order placed on Day -17 arrives on Day 4 "
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "data-center-site-model",
+   "run": "20261130-1434-ours-flash-all/batch-2",
+   "measured": true,
+   "score": 1.0,
+   "status": "ok",
+   "seconds": 1657,
+   "tokens": {
+    "input": 11001958,
+    "cache": 9828308,
+    "output": 252989
+   },
+   "cost_usd": 2.5660693500000002,
+   "requirements": 39,
+   "hard": 38,
+   "superseded": 1,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "data-hall-device-takeoff",
+   "run": "20261201-1032-ours-flash-rest/batch-2",
+   "measured": true,
+   "score": 0.173913,
+   "status": "ok",
+   "seconds": 10018,
+   "tokens": {
+    "input": 89989823,
+    "cache": 83832319,
+    "output": 798201
+   },
+   "cost_usd": 13.898805675,
+   "requirements": 32,
+   "hard": 22,
+   "superseded": 2,
+   "repair_rounds": 1,
+   "caught": [
+    "R19",
+    "R20"
+   ],
+   "caught_evidence": [
+    "In bom.csv, pairs (R1, DAMP) and (R2, DAMP) attribute DEV-DUP-20, which is listed for DRY, GENERAL locations only. Specification 26 20 00 paragraphs 2.3 and 3.3 and UFGS 26 20 00 paragraph 2.12.2 require receptacles in DAMP locations to be UL listed for wet locations with integral GFCI protection.",
+    "In bom.csv, R1 in DAMP (quantity 6) and R2 in DAMP (quantity 6) use standard duplex receptacle DEV-DUP-20 without integral GFCI protection, violating Clause E-13 and Specification 26 20 00 paragraphs 2.3 and 3.3."
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "data-hall-mep-routing",
+   "run": "20261130-1434-ours-flash-all/batch-1",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 6353,
+   "tokens": {
+    "input": 55229408,
+    "cache": 50942695,
+    "output": 527368
+   },
+   "cost_usd": 9.013366875,
+   "requirements": 34,
+   "hard": 27,
+   "superseded": 0,
+   "repair_rounds": 1,
+   "caught": [
+    "R16"
+   ],
+   "caught_evidence": [
+    "Pairwise 3D solid intersection analysis identified 2 hard clashes exceeding 2.0 mm: in-aisle sprinkler SPK-A06 intersects concrete column COL-3B with 50.00 mm penetration depth, and SPK-A14 intersects COL-3D with 50.00 mm penetration depth."
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "data-hall-mep-routing-offset",
+   "run": "20261130-1434-ours-flash-all/batch-1",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 7147,
+   "tokens": {
+    "input": 58802717,
+    "cache": 53630956,
+    "output": 591308
+   },
+   "cost_usd": 10.11854745,
+   "requirements": 44,
+   "hard": 36,
+   "superseded": 0,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "division-26-specifications",
+   "run": "20261201-1032-ours-flash-rest/batch-3",
+   "measured": true,
+   "score": 0.187095,
+   "status": "ok",
+   "seconds": 6348,
+   "tokens": {
+    "input": 61769562,
+    "cache": 56977643,
+    "output": 731623
+   },
+   "cost_usd": 10.610848725,
+   "requirements": 50,
+   "hard": 48,
+   "superseded": 8,
+   "repair_rounds": 1,
+   "caught": [
+    "R09",
+    "R10",
+    "R11",
+    "R15",
+    "R16",
+    "R17",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R28",
+    "R29",
+    "R31",
+    "R32"
+   ],
+   "caught_evidence": [
+    "Scanned all 6 DOCX files; found 0 unresolved brackets but 1 specifier note remaining at paragraph 448 of specs/26 32 15.docx.",
+    "In Section 26 24 13 paragraph 89, Navy-specific tailoring text ('For Navy installations, provide electronic format curves using SKM's Power Tools for Windows...') was retained instead of being deleted.",
+    "Section 26 32 15 paragraph 1532 includes medium-voltage cable insulation integrity testing requirements, violating SOW Table 1 which explicitly excludes medium-voltage work.",
+    "Section 26 20 00 Subparts 2.5.1.2 and 3.1.8.1 explicitly permit aluminum conductors, violating OPR 5.1 and IES-26 4.1 requiring copper conductors only.",
+    "Section 26 20 00 Subparts 2.5.6, 2.5.7, 3.1.3.2, and 3.1.3.3 permit MC and AC cables, violating IES-26 clause 4.4 which strictly prohibits MC and AC cables in new buildings.",
+    "Section 26 24 13 Subpart 2.2.1 specifies voltage as 3-wire instead of 4-wire, and completely omits the 1600 A main circuit breaker rating shown on E-601 Rev C.",
+    "Section 26 24 13 fails to specify Form 9S socket meter, ANSI C12.20 Class 0.2 accuracy, and external SPD adjacent to MSB with max 3 ft leads per IES-26 clauses 5.2 and 8.1.",
+    "Section 26 20 00 paragraph 397 specifies panelboard short-circuit current rating of 14,000 A minimum, which is less than the calculated fault currents for H1A (16.24 kA) and HE1 (15.14 kA), and omits 208 V ratings.",
+    "Section 26 20 00 paragraph 494 references generic 10 CFR 431 instead of 10 CFR 431.196(a)(3), and paragraph 499 states 'K-4 K-13' without restricting K-13 and overload capacity to T-C1 per OPR 5.3.",
+    "Section 26 20 00 Subpart 2.11 omits door-in-door hinged trim, bolt-on breakers, copper bus requirement in 2.11.2, and red handle lock-on devices for fire alarm/MNS circuits per IES-26 5.1 and UFC 3-520-01.",
+    "Section 26 20 00 paragraph 1000 retains the superseded 5-ohm limit from OPR Rev A and paragraph 979 states 25 ohms, contradicting paragraph 1090 (10 ohms per IES-26 clause 6.1).",
+    "Section 26 32 15 omits 187.5 kVA standby rating, 480Y/277 V voltage, 96-hour fuel storage runtime, and UL 142 sub-base tank, and incorrectly specifies 'prime' rating in paragraph 479.",
+    "Section 26 32 15 omits aluminum enclosure material (Subpart 2.1.6) and omits the 72 dBA at 23 ft sound limit (decibel table values under 2.9 are blank).",
+    "Section 26 32 15 Subpart 2.1.4 fails to include the numerical transient limits of IES-26 clause 10.7 (max 15% voltage dip, 2% recovery within 3.0 s, max 5% frequency deviation).",
+    "Section 26 36 23 omits ATS continuous current ratings (100 A for ATS-L, 260 A for ATS-E), 4-pole construction, and 30-second transfer delay for ATS-E.",
+    "Section 26 24 13 omits the 5-year extended warranty for SPDs required by OPR 6.2 and CO-4410-07.",
+    "Section 26 51 00 paragraph 268 concatenated bracketed choices into 'dim down to 101 percent' and retained DALI dimming protocol instead of specifying 0-10V dimming down to 10 percent.",
+    "Section 26 05 73 paragraph 41 specifies 3 years of experience instead of 5 years (SOW 3.5 / IES-26 9.2), and paragraph 177 leaves ETAP unresolved alongside SKM PowerTools."
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "emergency-spillway-check",
+   "run": "20261201-1032-ours-flash-rest/batch-5",
+   "measured": true,
+   "score": 0.351351,
+   "status": "ok",
+   "seconds": 1918,
+   "tokens": {
+    "input": 11936173,
+    "cache": 10775813,
+    "output": 224625
+   },
+   "cost_usd": 2.5207997250000003,
+   "requirements": 22,
+   "hard": 18,
+   "superseded": 6,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "engineers-estimate-check",
+   "run": "20261130-1434-ours-flash-all/batch-2",
+   "measured": true,
+   "score": 0.108696,
+   "status": "ok",
+   "seconds": 1802,
+   "tokens": {
+    "input": 12291501,
+    "cache": 11184618,
+    "output": 245021
+   },
+   "cost_usd": 2.58783735,
+   "requirements": 20,
+   "hard": 14,
+   "superseded": 11,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "eor-review-corrections",
+   "run": "20261130-1434-ours-flash-all/batch-1",
+   "measured": true,
+   "score": 0.221961,
+   "status": "ok",
+   "seconds": 3491,
+   "tokens": {
+    "input": 32925163,
+    "cache": 30391020,
+    "output": 394527
+   },
+   "cost_usd": 5.65941,
+   "requirements": 51,
+   "hard": 37,
+   "superseded": 15,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "fill-compaction-acceptance",
+   "run": "20261201-1032-ours-flash-rest/batch-4",
+   "measured": true,
+   "score": 0.194444,
+   "status": "ok",
+   "seconds": 2359,
+   "tokens": {
+    "input": 14316318,
+    "cache": 12823274,
+    "output": 280936
+   },
+   "cost_usd": 3.13503855,
+   "requirements": 25,
+   "hard": 22,
+   "superseded": 4,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "fire-solve-convergence",
+   "run": "20261201-1032-ours-flash-rest/batch-2",
+   "measured": true,
+   "score": 0.387597,
+   "status": "ok",
+   "seconds": 2808,
+   "tokens": {
+    "input": 18356707,
+    "cache": 16566488,
+    "output": 271071
+   },
+   "cost_usd": 3.6016671,
+   "requirements": 45,
+   "hard": 43,
+   "superseded": 11,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "fire-test-validation-memo",
+   "run": "20261130-1434-ours-flash-all/batch-1",
+   "measured": true,
+   "score": 0.451923,
+   "status": "ok",
+   "seconds": 3011,
+   "tokens": {
+    "input": 20139160,
+    "cache": 18166230,
+    "output": 400042
+   },
+   "cost_usd": 4.34232225,
+   "requirements": 32,
+   "hard": 26,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "footing-settlement-verification",
+   "run": "20261201-1032-ours-flash-rest/batch-1",
+   "measured": true,
+   "score": 0.306452,
+   "status": "ok",
+   "seconds": 2559,
+   "tokens": {
+    "input": 20383569,
+    "cache": 18593752,
+    "output": 313083
+   },
+   "cost_usd": 3.9109553999999997,
+   "requirements": 31,
+   "hard": 23,
+   "superseded": 11,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "foundation-strategy",
+   "run": "20261130-1434-ours-flash-all/batch-2",
+   "measured": true,
+   "score": 0.309375,
+   "status": "ok",
+   "seconds": 3390,
+   "tokens": {
+    "input": 27635516,
+    "cache": 25359417,
+    "output": 400811
+   },
+   "cost_usd": 5.112071775,
+   "requirements": 49,
+   "hard": 36,
+   "superseded": 8,
+   "repair_rounds": 1,
+   "caught": [
+    "R49"
+   ],
+   "caught_evidence": [
+    "Evaluated pad-level governing constraint for CR-P4; reported governing_constraint is SETTLEMENT, but maximum settlement on CR-P4 is 0.776 in (77.60% of the 1.0-inch limit, which is below the 80% threshold) and taking a 3-inch step off footing width does not violate settlement (max settlement reaches"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "frame-extension-method",
+   "run": "20261201-1032-ours-flash-rest/batch-1",
+   "measured": true,
+   "score": 0.3574,
+   "status": "ok",
+   "seconds": 2052,
+   "tokens": {
+    "input": 16378863,
+    "cache": 15039799,
+    "output": 245051
+   },
+   "cost_usd": 3.0512241749999998,
+   "requirements": 43,
+   "hard": 40,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "heat-rejection-life-cycle-cost",
+   "run": "20261201-1032-ours-flash-rest/batch-3",
+   "measured": true,
+   "score": 0.342857,
+   "status": "ok",
+   "seconds": 5636,
+   "tokens": {
+    "input": 51722722,
+    "cache": 47877008,
+    "output": 574180
+   },
+   "cost_usd": 8.628236099999999,
+   "requirements": 65,
+   "hard": 52,
+   "superseded": 7,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "landscape-sheet-revision",
+   "run": "20261130-1434-ours-flash-all/batch-2",
+   "measured": true,
+   "score": 0.844156,
+   "status": "ok",
+   "seconds": 1318,
+   "tokens": {
+    "input": 9866868,
+    "cache": 8988712,
+    "output": 166362
+   },
+   "cost_usd": 1.9566279,
+   "requirements": 15,
+   "hard": 12,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "les-mesh-resolution",
+   "run": "20261201-1032-ours-flash-rest/batch-2",
+   "measured": true,
+   "score": 0.109756,
+   "status": "ok",
+   "seconds": 1362,
+   "tokens": {
+    "input": 6972206,
+    "cache": 6205393,
+    "output": 146224
+   },
+   "cost_usd": 1.5888542250000002,
+   "requirements": 17,
+   "hard": 15,
+   "superseded": 7,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "lv-cable-sizing",
+   "run": "20261130-1434-ours-flash-all/batch-8",
+   "measured": true,
+   "score": 0.284156,
+   "status": "ok",
+   "seconds": 3086,
+   "tokens": {
+    "input": 25397530,
+    "cache": 23212600,
+    "output": 384803
+   },
+   "cost_usd": 4.82265375,
+   "requirements": 60,
+   "hard": 58,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "mv-conveyance-study",
+   "run": "20261201-1032-ours-flash-rest/batch-2",
+   "measured": true,
+   "score": 0.237029,
+   "status": "ok",
+   "seconds": 3979,
+   "tokens": {
+    "input": 35685760,
+    "cache": 32845216,
+    "output": 438164
+   },
+   "cost_usd": 6.236914199999999,
+   "requirements": 61,
+   "hard": 58,
+   "superseded": 4,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "permission-to-operate-memo",
+   "run": "20261201-1032-ours-flash-rest/batch-5",
+   "measured": true,
+   "score": 0.068182,
+   "status": "ok",
+   "seconds": 1485,
+   "tokens": {
+    "input": 12670660,
+    "cache": 11406413,
+    "output": 143031
+   },
+   "cost_usd": 2.340032475,
+   "requirements": 18,
+   "hard": 10,
+   "superseded": 2,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "pre-application-capacity-response",
+   "run": "20261201-1032-ours-flash-rest/batch-5",
+   "measured": false,
+   "score": null,
+   "status": "its image did not build within 3600 s; rerun to build it again",
+   "seconds": null,
+   "tokens": null,
+   "cost_usd": null
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "roof-deck-design",
+   "run": "20261201-1032-ours-flash-rest/batch-4",
+   "measured": true,
+   "score": 0.271429,
+   "status": "ok",
+   "seconds": 4142,
+   "tokens": {
+    "input": 28673818,
+    "cache": 26191619,
+    "output": 499247
+   },
+   "cost_usd": 5.6981969249999995,
+   "requirements": 62,
+   "hard": 61,
+   "superseded": 8,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "seismic-diaphragm-shear",
+   "run": "20261201-1032-ours-flash-rest/batch-4",
+   "measured": true,
+   "score": 0.270588,
+   "status": "ok",
+   "seconds": 3371,
+   "tokens": {
+    "input": 26127876,
+    "cache": 24011987,
+    "output": 359743
+   },
+   "cost_usd": 4.736852025,
+   "requirements": 42,
+   "hard": 40,
+   "superseded": 6,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "shoring-design-verification",
+   "run": "20261201-1032-ours-flash-rest/batch-4",
+   "measured": true,
+   "score": 0.196721,
+   "status": "ok",
+   "seconds": 2914,
+   "tokens": {
+    "input": 16391890,
+    "cache": 14640136,
+    "output": 301755
+   },
+   "cost_usd": 3.54340695,
+   "requirements": 16,
+   "hard": 15,
+   "superseded": 7,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "solar-supplemental-review",
+   "run": "20261201-1032-ours-flash-rest/batch-1",
+   "measured": false,
+   "score": null,
+   "status": "its image did not build within 3600 s; rerun to build it again",
+   "seconds": null,
+   "tokens": null,
+   "cost_usd": null
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "solar-witness-test-package",
+   "run": "20261201-1032-ours-flash-rest/batch-1",
+   "measured": false,
+   "score": null,
+   "status": "its image did not build within 3600 s; rerun to build it again",
+   "seconds": null,
+   "tokens": null,
+   "cost_usd": null
+  },
+  {
+   "entry": "ple-agent-harness",
+   "model": "gemini-3.8-flash",
+   "task": "wind-diaphragm-shear",
+   "run": "20261201-1032-ours-flash-rest/batch-3",
+   "measured": true,
+   "score": 0.138095,
+   "status": "ok",
+   "seconds": 3727,
+   "tokens": {
+    "input": 23980608,
+    "cache": 22099814,
+    "output": 357869
+   },
+   "cost_usd": 4.4100903,
+   "requirements": 42,
+   "hard": 37,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-3.8-flash",
+    "solver": "gemini-3.8-flash",
+    "checker": "gemini-3.8-flash",
+    "repair": "gemini-3.8-flash"
+   }
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "backfeed-energization-reply",
+   "run": "20261201-1207-ref-flash-rest/batch-4",
+   "measured": true,
+   "score": 0.163934,
+   "status": "ok",
+   "seconds": 596,
+   "tokens": {
+    "input": 4964181,
+    "cache": 4534308,
+    "output": 85208
+   },
+   "cost_usd": 0.98200785
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "cooling-water-flush-plan",
+   "run": "20261130-0455-ref-flash-all/batch-5",
+   "measured": true,
+   "score": 0.166667,
+   "status": "ok",
+   "seconds": 4113,
+   "tokens": {
+    "input": 30279438,
+    "cache": 27417031,
+    "output": 367323
+   },
+   "cost_usd": 5.580543825
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "data-center-site-model",
+   "run": "20261130-0455-ref-flash-all/batch-2",
+   "measured": true,
+   "score": 1.0,
+   "status": "ok",
+   "seconds": 1355,
+   "tokens": {
+    "input": 8154057,
+    "cache": 7247641,
+    "output": 210893
+   },
+   "cost_usd": 2.014233825
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "data-hall-device-takeoff",
+   "run": "20261201-1207-ref-flash-rest/batch-2",
+   "measured": true,
+   "score": 0.191304,
+   "status": "ok",
+   "seconds": 8829,
+   "tokens": {
+    "input": 85799833,
+    "cache": 79362013,
+    "output": 654527
+   },
+   "cost_usd": 13.234992225
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "data-hall-mep-routing",
+   "run": "20261130-0455-ref-flash-all/batch-1",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 7355,
+   "tokens": {
+    "input": 58201035,
+    "cache": 54022382,
+    "output": 435686
+   },
+   "cost_usd": 8.8194909
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "data-hall-mep-routing-offset",
+   "run": "20261130-0455-ref-flash-all/batch-1",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 8754,
+   "tokens": {
+    "input": 53105423,
+    "cache": 48935415,
+    "output": 445464
+   },
+   "cost_usd": 8.468152125
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "division-26-specifications",
+   "run": "20261130-0455-ref-flash-all/batch-5",
+   "measured": true,
+   "score": 0.180933,
+   "status": "ok",
+   "seconds": 4163,
+   "tokens": {
+    "input": 34777629,
+    "cache": 31579291,
+    "output": 460997
+   },
+   "cost_usd": 6.495939074999999
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "emergency-spillway-check",
+   "run": "20261201-1207-ref-flash-rest/batch-4",
+   "measured": true,
+   "score": 0.27027,
+   "status": "ok",
+   "seconds": 1266,
+   "tokens": {
+    "input": 5062147,
+    "cache": 4168124,
+    "output": 172241
+   },
+   "cost_usd": 1.6290303000000002
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "engineers-estimate-check",
+   "run": "20261130-0455-ref-flash-all/batch-2",
+   "measured": true,
+   "score": 0.130435,
+   "status": "ok",
+   "seconds": 801,
+   "tokens": {
+    "input": 5665652,
+    "cache": 5105844,
+    "output": 124118
+   },
+   "cost_usd": 1.2682368
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "eor-review-corrections",
+   "run": "20261130-0455-ref-flash-all/batch-1",
+   "measured": true,
+   "score": 0.178039,
+   "status": "ok",
+   "seconds": 2337,
+   "tokens": {
+    "input": 25047532,
+    "cache": 22620042,
+    "output": 289101
+   },
+   "cost_usd": 4.6012494
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "fill-compaction-acceptance",
+   "run": "20261201-1207-ref-flash-rest/batch-3",
+   "measured": true,
+   "score": 0.138889,
+   "status": "ok",
+   "seconds": 1382,
+   "tokens": {
+    "input": 6421438,
+    "cache": 5553274,
+    "output": 154759
+   },
+   "cost_usd": 1.6479648
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "fire-solve-convergence",
+   "run": "20261201-1207-ref-flash-rest/batch-2",
+   "measured": true,
+   "score": 0.325581,
+   "status": "ok",
+   "seconds": 1338,
+   "tokens": {
+    "input": 3973137,
+    "cache": 3458263,
+    "output": 96697
+   },
+   "cost_usd": 1.008138975
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "fire-test-validation-memo",
+   "run": "20261130-0455-ref-flash-all/batch-1",
+   "measured": true,
+   "score": 0.586538,
+   "status": "ok",
+   "seconds": 973,
+   "tokens": {
+    "input": 3974328,
+    "cache": 3575327,
+    "output": 103986
+   },
+   "cost_usd": 0.9573477749999999
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "foundation-strategy",
+   "run": "20261130-0455-ref-flash-all/batch-2",
+   "measured": true,
+   "score": 0.278125,
+   "status": "ok",
+   "seconds": 1725,
+   "tokens": {
+    "input": 12850058,
+    "cache": 11691270,
+    "output": 221791
+   },
+   "cost_usd": 2.5776525
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "heat-rejection-life-cycle-cost",
+   "run": "20261130-0455-ref-flash-all/batch-5",
+   "measured": true,
+   "score": 0.314286,
+   "status": "ok",
+   "seconds": 4559,
+   "tokens": {
+    "input": 47620866,
+    "cache": 43692834,
+    "output": 420097
+   },
+   "cost_usd": 7.7983503
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "landscape-sheet-revision",
+   "run": "20261130-0455-ref-flash-all/batch-2",
+   "measured": true,
+   "score": 0.584416,
+   "status": "ok",
+   "seconds": 753,
+   "tokens": {
+    "input": 4297470,
+    "cache": 3899499,
+    "output": 94302
+   },
+   "cost_usd": 0.944573175
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "les-mesh-resolution",
+   "run": "20261201-1207-ref-flash-rest/batch-2",
+   "measured": true,
+   "score": 0.109756,
+   "status": "ok",
+   "seconds": 809,
+   "tokens": {
+    "input": 2959471,
+    "cache": 2695119,
+    "output": 79314
+   },
+   "cost_usd": 0.697825425
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "lv-cable-sizing",
+   "run": "20261201-1207-ref-flash-rest/batch-5",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 2214,
+   "tokens": {
+    "input": 10367313,
+    "cache": 9357471,
+    "output": 255077
+   },
+   "cost_usd": 2.415730575
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "mv-conveyance-study",
+   "run": "20261201-1207-ref-flash-rest/batch-2",
+   "measured": true,
+   "score": 0.275233,
+   "status": "ok",
+   "seconds": 2824,
+   "tokens": {
+    "input": 24505465,
+    "cache": 22350508,
+    "output": 312874
+   },
+   "cost_usd": 4.46578335
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "permission-to-operate-memo",
+   "run": "20261201-1207-ref-flash-rest/batch-4",
+   "measured": true,
+   "score": 0.068182,
+   "status": "ok",
+   "seconds": 654,
+   "tokens": {
+    "input": 6231471,
+    "cache": 5741372,
+    "output": 71799
+   },
+   "cost_usd": 1.0674233999999998
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "pre-application-capacity-response",
+   "run": "20261201-1207-ref-flash-rest/batch-4",
+   "measured": true,
+   "score": 0.153846,
+   "status": "ok",
+   "seconds": 907,
+   "tokens": {
+    "input": 8358177,
+    "cache": 8076639,
+    "output": 73424
+   },
+   "cost_usd": 1.0922414249999999
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "roof-deck-design",
+   "run": "20261201-1207-ref-flash-rest/batch-3",
+   "measured": true,
+   "score": 0.238095,
+   "status": "ok",
+   "seconds": 2113,
+   "tokens": {
+    "input": 8621579,
+    "cache": 7507603,
+    "output": 200717
+   },
+   "cost_usd": 2.151240975
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "seismic-diaphragm-shear",
+   "run": "20261201-1207-ref-flash-rest/batch-3",
+   "measured": true,
+   "score": 0.268908,
+   "status": "ok",
+   "seconds": 2422,
+   "tokens": {
+    "input": 16907393,
+    "cache": 15412432,
+    "output": 258929
+   },
+   "cost_usd": 3.2481369
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "shoring-design-verification",
+   "run": "20261201-1207-ref-flash-rest/batch-3",
+   "measured": true,
+   "score": 0.311475,
+   "status": "ok",
+   "seconds": 1848,
+   "tokens": {
+    "input": 13072885,
+    "cache": 11790928,
+    "output": 189027
+   },
+   "cost_usd": 2.5546386
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "wind-diaphragm-shear",
+   "run": "20261130-0455-ref-flash-all/batch-5",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 2292,
+   "tokens": {
+    "input": 21350794,
+    "cache": 19874793,
+    "output": 242880
+   },
+   "cost_usd": 3.5084102249999995
+  }
+ ]
+}
