@@ -37,7 +37,7 @@ permissions:
 
 concurrency:
   # one run at a time per machine
-  group: runner-${{ inputs.runner }}
+  group: runner-${{ inputs.runner }}${{ inputs.runner == 'hosted' && format('-{0}-{1}', inputs.entry, inputs.model) || '' }}
   cancel-in-progress: false
 
 env:
