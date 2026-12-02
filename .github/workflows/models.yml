@@ -1,0 +1,74 @@
+name: Models
+
+# Which sponsored models answer through the kit's model proxy on our Vertex AI project, and their list prices from the
+# proxy's own price table (the same LiteLLM version the kit pins). Writes results/models.json. Runs on GitHub's
+# hosted runner: it needs no Docker, only the proxy.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+env:
+  KIT_REV: 5cf736f
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/828511809896/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: ple-harness-dev@dribble360.iam.gserviceaccount.com
+      - uses: astral-sh/setup-uv@v6
+      - name: Start the model proxy
+        env:
+          VERTEXAI_PROJECT: ${{ secrets.VERTEXAI_PROJECT }}
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/google-research/ple "$RUNNER_TEMP/ple" && git -C "$RUNNER_TEMP/ple" checkout -q "$KIT_REV"
+          key=$(openssl rand -hex 24); echo "::add-mask::$key"; echo "MODEL_PROXY_KEY=$key" >> "$GITHUB_ENV"
+          MODEL_PROXY_KEY=$key setsid nohup "$RUNNER_TEMP/ple/kit/model_proxy/start.sh" > "$RUNNER_TEMP/proxy.log" 2>&1 < /dev/null &
+          for i in $(seq 1 120); do curl -sf -o /dev/null -H "Authorization: Bearer $key" http://localhost:4000/v1/models && break; sleep 2; done
+      - name: Ask every model one question, and read the price table
+        run: |
+          set -uo pipefail
+          python3 - <<'PY' > answers.json
+          import json, os, time, urllib.request
+          key = os.environ["MODEL_PROXY_KEY"]
+          ids = [m["id"] for m in json.load(urllib.request.urlopen(urllib.request.Request("http://localhost:4000/v1/models", headers={"Authorization": f"Bearer {key}"})))["data"]]
+          out = {}
+          for m in ids:
+              body = json.dumps({"model": m, "max_tokens": 64, "messages": [{"role": "user", "content": "Reply with the single word: ready"}]}).encode()
+              t0 = time.time()
+              try:
+                  r = json.load(urllib.request.urlopen(urllib.request.Request("http://localhost:4000/v1/chat/completions", data=body, headers={"Authorization": f"Bearer {key}", "content-type": "application/json"}), timeout=300))
+                  out[m] = {"ok": True, "reply": (r["choices"][0]["message"].get("content") or "")[:40], "seconds": round(time.time() - t0, 1), "usage": r.get("usage")}
+              except Exception as e:
+                  detail = e.read().decode()[:300] if hasattr(e, "read") else str(e)[:300]
+                  out[m] = {"ok": False, "error": detail}
+          print(json.dumps(out, indent=1))
+          PY
+          cat answers.json
+          uv run --no-project --python 3.11 --with 'litellm==1.90.0' python - <<'PY' > prices.json
+          import json, litellm, yaml
+          cfg = yaml.safe_load(open(__import__("os").environ["RUNNER_TEMP"] + "/ple/kit/model_proxy/config.yaml"))
+          out = {}
+          for e in cfg["model_list"]:
+              name, model = e["model_name"], e["litellm_params"]["model"]
+              p = litellm.model_cost.get(model) or litellm.model_cost.get(model.split("/", 1)[1]) or {}
+              per_m = lambda k: round(p[k] * 1e6, 4) if p.get(k) is not None else None
+              out[name] = {"litellm_model": model, "input_per_mtok": per_m("input_cost_per_token"), "output_per_mtok": per_m("output_cost_per_token"),
+                           "cached_read_per_mtok": per_m("cache_read_input_token_cost"), "source": "litellm 1.90.0 model_cost" if p else "not in the table"}
+          print(json.dumps(out, indent=1))
+          PY
+          cat prices.json
+          mkdir -p results && python3 -c "import json; json.dump({'answers': json.load(open('answers.json')), 'prices': json.load(open('prices.json'))}, open('results/models.json', 'w'), indent=1)"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/models.json && git commit -qm "Models: which sponsored models answer on our project, and their list prices" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
