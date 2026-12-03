@@ -29,6 +29,7 @@ import asyncio
 import json
 import os
 import re
+import shlex
 import sys
 import time
 from typing import Any
@@ -122,7 +123,8 @@ Rules that decide grades, learned from deliverables that passed our own checks a
 - Never accept the record's own status. Before any determination, list every status the decision relies on (complete, passed, approved, accepted, confirmed, issued, compliant, signed off) and trace each to its primary source: the drawing, schedule, calculation, test record or field record. Recompute it from that source. A status the primary data contradicts, or that you cannot confirm from it, stands in the way and is named as such. Projects are built with defects the paperwork hides; finding them is the job.
 - Where a criterion's governing input is missing, out of date, or not for the thing tested (another material, another location, another revision), the answer is "not shown", with the route the governing procedure gives for that case. Never pass a criterion on a proxy, an assumption or a similar case.
 - For every computed quantity, use the input the governing standard or document names (which cell size, which test, which load case, which revision), say why it is that one, and compute the plausible alternative too. If the alternative changes the answer, the stricter governing reading wins unless a document says otherwise.
-- A register, schedule or list that must cover the governing requirements is graded on coverage: every requirement in the governing documents (clause by clause, table by table) has its own row, citing the document and the clause. A hard requirement missing from it counts against every part of the work it governs. Build it from the documents, not from memory or the ledger: walk every current governing document clause by clause and give a row to every clause that states a limit, value, method or choice the work relies on, and to every constant your calculations take from a document. Fill toward the row limit the instruction sets, hard limits first. In each row name exactly one document, as the identifier and revision printed on it (not a file path or a description), and the clause label exactly as the document prints it; every number in the row must appear in that clause. Superseded, rejected or for-information documents never get a row; record them where the instruction says.
+- A register, schedule or list that must cover the governing requirements is graded on coverage: every requirement in the governing documents (clause by clause, table by table) has its own row, citing the document and the clause. A hard requirement missing from it counts against every part of the work it governs. Build it from the documents, not from memory or the ledger: walk every current governing document clause by clause and give a row to every clause that imposes a limit, value, method or choice on the work, and to every constant your calculations take from a document, hard limits first and within any row limit the instruction sets. Do not pad: a row that cites no governing requirement, or whose numbers are not in its clause, lowers the register's precision, and many briefs void a register below a precision threshold. Where the instruction or the template shows how the document and clause cells are written (an example row, a header note, a list of document identifiers), copy that form exactly. Otherwise name exactly one document per row, as the identifier and revision printed on it (not a file path or a description), and the clause label exactly as the document prints it. Every number in the row must appear in that clause; keep numbers out of the other cells unless the template asks for them. Superseded, rejected or for-information documents never get a row; record them where the instruction says.
+- Where grading uses scenarios, load cases or design cases beyond those listed (held out, or all cases the documents define), design for every case the documents define, not only the listed ones, and do not trim a design to a demand/capacity ratio of exactly 1.0 against the listed cases alone.
 - A template is filled exactly as given: the same sheets, columns and headers, in the same order. Extra material goes in the narrative deliverable, not in added sheets."""
 
 SOLVER_ADDENDUM = """
@@ -644,6 +646,21 @@ class Run:
   def left(self) -> float:
     return self.end() - time.monotonic()
 
+  async def snapshot(self, ledger: dict[str, Any]) -> None:
+    """Logs what the deliverables hold (sheets, headers and first rows; the start of documents), so a run's results
+    can be studied afterwards: the tool outputs in the log are clipped, and the deliverables are not kept."""
+    paths = [str(d.get("path") or "") for d in ledger.get("deliverables") or [] if isinstance(d, dict)]
+    paths = [p for p in paths if p][:12]
+    if not paths:
+      return
+    try:
+      await self.s.write_file(f"{HARNESS_DIR}/snapshot.py", SNAPSHOT)
+      r = await self.s.exec(f"cd {shlex.quote(self.s.workdir)} && python3 {HARNESS_DIR}/snapshot.py "
+                            f"{shlex.quote(json.dumps(paths))}", timeout_sec=120)
+      await self.s.log("harness deliverables\n" + str(r.get("output") or "")[:40000])
+    except taskbridge.TaskError:
+      pass
+
   async def closing(self, ledger: dict[str, Any], verdicts: dict[str, dict[str, Any]], summary: str) -> str:
     reqs = ledger["requirements"]
     hard = [r for r in reqs if r.get("type") == "hard"]
@@ -657,6 +674,7 @@ class Run:
                                                                         "verdicts": verdicts}, indent=1))
     except taskbridge.TaskError:
       pass
+    await self.snapshot(ledger)
     await self.s.log("harness " + json.dumps({"phase": "verdicts", "rows": [
         {"id": k, "verdict": v.get("verdict"), "evidence": str(v.get("evidence", ""))[:240]} for k, v in verdicts.items()]})[:30000])
     # The final message is the engineer's own summary: it may be graded, so the harness's bookkeeping stays in the
@@ -668,6 +686,29 @@ class Run:
     text = "\n".join(lines)
     self.s.final_message = text
     return text
+
+SNAPSHOT = r"""
+import json, sys, zipfile, re
+out = []
+for p in json.loads(sys.argv[1]):
+  try:
+    if p.endswith((".xlsx", ".xlsm")):
+      import openpyxl
+      wb = openpyxl.load_workbook(p, read_only=True, data_only=True)
+      for ws in wb.worksheets:
+        rows = [[("" if c is None else str(c))[:60] for c in r] for r in ws.iter_rows(values_only=True)]
+        rows = [r for r in rows if any(r)]
+        out.append(f"== {p} [{ws.title}] {len(rows)} rows")
+        out += [" | ".join(r) for r in rows[:40]]
+    elif p.endswith(".docx"):
+      x = zipfile.ZipFile(p).read("word/document.xml").decode("utf-8", "replace")
+      out.append(f"== {p}"); out.append(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))[:3000])
+    elif p.endswith((".csv", ".md", ".txt", ".json")):
+      out.append(f"== {p}"); out.append(open(p, errors="replace").read()[:3000])
+  except Exception as e:
+    out.append(f"== {p}: {type(e).__name__}: {e}")
+print("\n".join(out)[:40000])
+"""
 
 
 async def solve(session: taskbridge.Session) -> str:
