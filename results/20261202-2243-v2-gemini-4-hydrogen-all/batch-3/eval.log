@@ -1,0 +1,12 @@
+building ple-agent-harness ...
+attempt 1: 1 task(s), 1 at a time; Harbor writes /mnt/ple-out/46987836224-3/attempt1/harbor.log (tail -f it to follow)
+
+task                          score  status
+data-hall-mep-routing-offset  0.952  ok (5916 s)
+
+ple-agent-harness (google-cloud/gemini-4-hydrogen): 0.952 over 1 task(s)
+results: /mnt/ple-out/46987836224-3/results.json
+
+artifacts: 1 task(s) in /mnt/ple-out/46987836224-3/artifacts
+  data-hall-mep-routing-offset: left out: trajectory.json (over 32 MiB)
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /mnt/ple-out/46987836224-3`

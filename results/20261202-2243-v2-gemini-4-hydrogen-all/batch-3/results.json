@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-4-hydrogen",
+  "score": 0.952239,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T02:03:48Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "data-hall-mep-routing-offset",
+      "score": 0.952239,
+      "reward": 0.952239,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 5916,
+      "trial": "attempt1/jobs/dev/data-hall-mep-routing-offset__t8nNCRk",
+      "tokens": {
+        "input": 20967762,
+        "cache": 13739097,
+        "output": 633632
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
