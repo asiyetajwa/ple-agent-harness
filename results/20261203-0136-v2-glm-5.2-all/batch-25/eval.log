@@ -1,0 +1,12 @@
+rubric and checks-judge tasks are judged by claude-opus-5-5 at http://localhost:4120/v1 (JUDGE_* to change)
+building ple-agent-harness ...
+attempt 1: 1 task(s), 1 at a time; Harbor writes /mnt/ple-out/47002445837-25/attempt1/harbor.log (tail -f it to follow)
+
+task                      score  status
+emergency-spillway-check  0.243  ok (2832 s)
+
+ple-agent-harness (google-cloud/glm-5.2): 0.243 over 1 task(s)
+results: /mnt/ple-out/47002445837-25/results.json
+
+artifacts: 1 task(s) in /mnt/ple-out/47002445837-25/artifacts
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /mnt/ple-out/47002445837-25`
