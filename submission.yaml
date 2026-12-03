@@ -1,7 +1,7 @@
 # The harness: requirement ledger, solver, independent sign-off, constraint-directed repair, budget governor.
 # Licence: MIT (engine.py and taskbridge.py derive from the PLE kit under Apache 2.0; see NOTICE).
 name: ple-agent-harness
-model_api: google-cloud/gemini-4-hydrogen
+model_api: google-cloud/gemini-4-neon
 install: >-
   uv venv --python 3.12 /opt/harness/venv
   && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
