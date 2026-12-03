@@ -22,6 +22,11 @@ import statistics
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 DEV_SET_IDS_FILE = RESULTS / "dev_set_ids.txt"
+# what a row's numbers cannot say, from the run logs
+NOTES = {
+    "gpt-oss-120b": "Stopped after 14 tasks, all 0: on this endpoint the model's tool calls come back as plain text in its own "
+                    "chat format (`<|channel|>commentary<|message|>{...}`) or not at all, so no command ran. Not a measure of the model.",
+}
 TARGET = {"score": 0.506, "cost": 17.18}  # SPEC.md: beat 50.6% on the dev set at a fraction of $17.18 per task
 
 
@@ -138,6 +143,7 @@ def cross_model(summary: list[dict], by: dict, ids: list[str]) -> list[str]:
   for i, s in enumerate(rows):
     out.append(f"| {s['entry']} | {s['model']} | {s['measured']}/{s['of']} | {fmt(s['mean_all'])} | {fmt(s['mean_measured'])} | ${s['mean_cost']:.2f} | "
                f"${s['mean_cost'] * s['of']:.0f} | {'yes' if i in front else ''} |")
+  out += [""] + [f"- **{m}**: {n}" for m, n in NOTES.items() if any(r["model"] == m for r in rows)]
   # paired against the first model on the tasks both measured, so a model is not credited for easier tasks
   base = next((s for s in rows if s["entry"] == ours), None)
   if base:

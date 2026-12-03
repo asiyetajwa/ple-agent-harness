@@ -34,6 +34,8 @@ ple-agent-harness v2 and the kit's reference entry on each model, all 29 dev tas
 | ple-agent-harness v2 | gpt-oss-120b | 14/29 | 0.000 | 0.000 | $0.01 | $0 | yes |
 | reference | gemini-3.8-flash | 27/29 | 0.225 | 0.241 | $3.44 | $100 | yes |
 
+- **gpt-oss-120b**: Stopped after 14 tasks, all 0: on this endpoint the model's tool calls come back as plain text in its own chat format (`<|channel|>commentary<|message|>{...}`) or not at all, so no command ran. Not a measure of the model.
+
 Paired with ple-agent-harness v2 on gemini-4-hydrogen, on the tasks both measured:
 
 - ple-agent-harness v2 on claude-opus-5-5: 27 tasks, 0.478 against 0.435 (+0.042, standard error 0.065).
