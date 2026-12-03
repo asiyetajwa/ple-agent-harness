@@ -28,7 +28,7 @@ message. Calls go to the Chat Completions API, or to the Responses API for
 OpenAI's GPT-6 models (`RESPONSES_MODELS`).
 
 Optional environment variables: `MAX_OUTPUT_TOKENS` (default `32000`),
-`COMPACT_AT_TOKENS` (default `150000`), and `REASONING_EFFORT` (default `max`
+`COMPACT_AT_TOKENS` (default `300000` for Claude, `150000` for other models), and `REASONING_EFFORT` (default `max`
 for Claude, GLM, GPT-6 and DeepSeek-V4, `high` for other models).
 """
 
@@ -65,13 +65,21 @@ RESPONSES_ONLY = re.compile(
 # Claude reuses a cached prompt prefix only where a request marks one
 # (marked()); other models cache on their own.
 CACHE_MARK = "claude" in MODEL.lower()
-COMPACT_AT_TOKENS = int(os.environ.get("COMPACT_AT_TOKENS", "150000"))
+# Cutting old tool results edits earlier turns, so for Claude every cut makes
+# the next request write everything after it to the cache again at the full
+# input price. Claude therefore cuts rarely and deeply: at 300k tokens, down to
+# the newest few results, instead of a little at a time near 150k (the
+# claude-opus-5-5 dev run cut 22 to 55 times per task and paid full price for
+# 22% of the solver's input).
+COMPACT_AT_TOKENS = int(
+    os.environ.get("COMPACT_AT_TOKENS", "300000" if CACHE_MARK else "150000")
+)
 TOOL_RESULT_CHARS = 30_000
 # MCP tools are offered as functions up to this many characters of JSON in all
 DIRECT_MCP_CHARS = 40_000
 # functions one request may offer (OpenAI's limit), the built-in four included
 MAX_TOOLS = 128
-KEEP_RECENT_RESULTS = 12
+KEEP_RECENT_RESULTS = 4 if CACHE_MARK else 12
 FINISH_MARGIN_SEC = 180
 RETRY_WAITS = (5, 15, 30, 60, 120)
 # How endpoints word an error saying the conversation no longer fits (xAI's:
@@ -909,6 +917,12 @@ class Agent:
       left = self.session.time_left()
       if left is not None and left < self.finish_margin:
         return await self.finish("Time is almost up.")
+      # a session may carry a cost budget (serve.Boxed); the engine alone has none
+      spent = getattr(self.session, "out_of_budget", None)
+      if spent is not None and spent():
+        return await self.finish(
+            "The cost budget for this step is spent; stop working."
+        )
       try:
         reply = await self.complete(head=head)
       except OutOfTime:

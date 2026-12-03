@@ -50,6 +50,19 @@ CHECKER_EFFORT = os.environ.get("CHECKER_EFFORT", "high")
 MAX_REPAIRS = int(os.environ.get("MAX_REPAIRS", "2"))
 # Token budget for the whole task (input + output, cached reads counted at a tenth). 0 means no token cap.
 TOKEN_BUDGET = int(os.environ.get("TOKEN_BUDGET", "0"))
+# Dollar budget for the whole task, 0 for none. The solver may spend SOLVER_BUDGET_SHARE of it; checking and repair
+# use the rest. A step that reaches its limit writes its final summary and stops, keeping what it has written.
+TASK_BUDGET_USD = float(os.environ.get("TASK_BUDGET_USD", "0") or 0)
+SOLVER_BUDGET_SHARE = float(os.environ.get("SOLVER_BUDGET_SHARE", "0.7"))
+# Prices per million tokens: input not read from the cache (cache writes included), cached input, output.
+PRICES_PER_MTOK = tuple(float(p) for p in os.environ.get("PRICES_PER_MTOK", "5,0.2,20").split(","))
+
+
+def spent_usd() -> float:
+  """What the task's model calls have cost so far, from the engine's usage counts and PRICES_PER_MTOK."""
+  fresh, cached, out = PRICES_PER_MTOK
+  return sum(((u["input"] - u["cached"]) * fresh + u["cached"] * cached + u["output"] * out) / 1e6
+             for u in engine.USAGE.values())
 
 # Shares of the task's time, measured from the start.
 LEDGER_UNTIL = 0.10
@@ -307,8 +320,9 @@ class Boxed:
   """A session whose time ends at `until` (monotonic seconds) or at the task's end, whichever is first."""
 
   def __init__(self, session: taskbridge.Session, until: float, keep_final: bool,
-               capture: list[tuple[str, str]] | None = None, deny: tuple[str, ...] = ()):
+               capture: list[tuple[str, str]] | None = None, deny: tuple[str, ...] = (), limit_usd: float = 0.0):
     object.__setattr__(self, "_s", session)
+    object.__setattr__(self, "_limit", limit_usd)
     object.__setattr__(self, "_deny", tuple(d for d in deny if d))
     object.__setattr__(self, "_until", until)
     object.__setattr__(self, "_keep", keep_final)
@@ -350,6 +364,9 @@ class Boxed:
       return
     setattr(self._s, name, value)
 
+  def out_of_budget(self) -> bool:
+    return bool(self._limit) and spent_usd() >= self._limit
+
   def time_left(self) -> float | None:
     box = self._until - time.monotonic()
     real = self._s.time_left()
@@ -377,7 +394,8 @@ class Run:
     return sum(u["input"] - u["cached"] + u["cached"] // 10 + u["output"] for u in engine.USAGE.values())
 
   def over_budget(self) -> bool:
-    return bool(TOKEN_BUDGET) and self.tokens() >= TOKEN_BUDGET
+    return (bool(TOKEN_BUDGET) and self.tokens() >= TOKEN_BUDGET) or (
+        bool(TASK_BUDGET_USD) and spent_usd() >= TASK_BUDGET_USD)
 
   async def note(self, phase: str, **data: Any) -> None:
     entry = {"phase": phase, "t": round(time.monotonic() - self.start), **data}
@@ -387,7 +405,8 @@ class Run:
   async def agent(self, label: str, until: float, keep_final: bool = False,
                   capture: list[tuple[str, str]] | None = None, deny: tuple[str, ...] = (),
                   **kw: Any) -> tuple[engine.Agent, str]:
-    a = engine.Agent(Boxed(self.s, until, keep_final, capture, deny), label=label, shared=self.shared, **kw)
+    limit = TASK_BUDGET_USD * (SOLVER_BUDGET_SHARE if label == "solver" else 1.0)
+    a = engine.Agent(Boxed(self.s, until, keep_final, capture, deny, limit), label=label, shared=self.shared, **kw)
     text = await a.run()
     if self.shared is None:
       self.shared = a
@@ -606,7 +625,7 @@ class Run:
     open_hard = [r["id"] for r in hard if verdicts.get(r["id"], {}).get("verdict") != "pass"]
     passed = sum(verdicts.get(r["id"], {}).get("verdict") == "pass" for r in reqs)
     self.record["signoff"] = {"requirements": len(reqs), "passed": passed, "hard": len(hard), "open_hard": open_hard,
-                              "usage": engine.USAGE}
+                              "usage": engine.USAGE, "cost_usd": round(spent_usd(), 2)}
     await self.s.log("harness " + json.dumps({"phase": "record", **self.record})[:60000])
     try:
       await self.s.write_file(f"{HARNESS_DIR}/record.json", json.dumps({"record": self.record, "ledger": ledger,

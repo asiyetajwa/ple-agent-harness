@@ -62,3 +62,30 @@ def test_empty_cutoffs_do_not_end_the_run():
 def test_endless_cutoffs_still_stop():
   _, text = run([reply("Starting.", call="bash")] + [reply(finish="length")] * 6 + [reply(), reply(), reply()])
   assert text == "Starting."
+
+
+def test_spent_budget_ends_the_step_with_a_summary():
+  class B(S):
+    calls = 0
+
+    def out_of_budget(self):
+      return B.calls >= 2
+
+  a = engine.Agent(B())
+  replies = iter([reply("Working.", call="bash"), reply("Still working.", call="bash"), reply("Summary of what was written.")])
+
+  async def complete(head=""):
+    B.calls += 1
+    return next(replies)
+
+  async def run_tool(name, args):
+    return "exit_code=0"
+
+  async def finish(why):
+    a.finished = why
+    return (await complete()).text
+
+  a.complete, a.run_tool, a.finish = complete, run_tool, finish
+  text = asyncio.run(a.run())
+  assert "budget" in a.finished
+  assert text == "Summary of what was written."
