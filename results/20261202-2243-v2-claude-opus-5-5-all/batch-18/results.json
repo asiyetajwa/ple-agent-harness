@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/claude-opus-5-5",
+  "score": 0.692462,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T00:13:24Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "heat-rejection-life-cycle-cost",
+      "score": 0.692462,
+      "reward": 0.692462,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 5031,
+      "trial": "attempt1/jobs/dev/heat-rejection-life-cycle-cost__HgkLYSj",
+      "tokens": {
+        "input": 46562041,
+        "cache": 41162355,
+        "output": 458010
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
