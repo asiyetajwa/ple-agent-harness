@@ -12,7 +12,7 @@ Score and cost per task are means over its trials (most tasks have one). Cost is
 | ple-agent-harness v2 | claude-opus-5-5 | 29/29 | 0.545 | 0.545 | $34.46 | 17/29 | 15/29 |
 | ple-agent-harness v2 | gemini-3.8-flash | 29/29 | 0.263 | 0.263 | $5.80 | 28/29 | 3/29 |
 | ple-agent-harness v2 | gemini-4-hydrogen | 29/29 | 0.457 | 0.457 | $11.24 | 22/29 | 14/29 |
-| ple-agent-harness v2 | gemini-4-neon | 23/29 | 0.491 | 0.389 | $18.07 | 20/23 | 10/23 |
+| ple-agent-harness v2 | gemini-4-neon | 26/29 | 0.489 | 0.439 | $18.51 | 22/26 | 12/26 |
 | ple-agent-harness v2 | glm-5.2 | 28/29 | 0.226 | 0.218 | $9.57 | 9/26 | 20/26 |
 | ple-agent-harness v2 | gpt-oss-120b | 14/29 | 0.000 | 0.000 | $0.01 | 0/3 | 3/3 |
 | reference | gemini-3.8-flash | 27/29 | 0.241 | 0.225 | $3.44 | - | - |
@@ -30,7 +30,7 @@ ple-agent-harness v2 and the kit's reference entry on each model, all 29 dev tas
 |---|---|---|---|---|---|---|---|
 | ple-agent-harness v2 | claude-opus-5-5 | 29/29 | 0.545 | 0.545 | $34.46 | $999 | yes |
 | ple-agent-harness v2 | gemini-4-hydrogen | 29/29 | 0.457 | 0.457 | $11.24 | $326 | yes |
-| ple-agent-harness v2 | gemini-4-neon | 23/29 | 0.389 | 0.491 | $18.07 | $524 |  |
+| ple-agent-harness v2 | gemini-4-neon | 26/29 | 0.439 | 0.489 | $18.51 | $537 |  |
 | ple-agent-harness v2 | gemini-3.8-flash | 29/29 | 0.263 | 0.263 | $5.80 | $168 | yes |
 | ple-agent-harness v2 | glm-5.2 | 28/29 | 0.218 | 0.226 | $9.57 | $277 |  |
 | ple-agent-harness v2 | gpt-oss-120b | 14/29 | 0.000 | 0.000 | $0.01 | $0 | yes |
@@ -41,7 +41,7 @@ ple-agent-harness v2 and the kit's reference entry on each model, all 29 dev tas
 Paired with ple-agent-harness v2 on claude-opus-5-5, on the tasks both measured:
 
 - ple-agent-harness v2 on gemini-4-hydrogen: 29 tasks, 0.457 against 0.545 (-0.088, standard error 0.048).
-- ple-agent-harness v2 on gemini-4-neon: 23 tasks, 0.491 against 0.513 (-0.022, standard error 0.025).
+- ple-agent-harness v2 on gemini-4-neon: 26 tasks, 0.489 against 0.515 (-0.025, standard error 0.023).
 - ple-agent-harness v2 on gemini-3.8-flash: 29 tasks, 0.263 against 0.545 (-0.282, standard error 0.045).
 - ple-agent-harness v2 on glm-5.2: 28 tasks, 0.226 against 0.555 (-0.329, standard error 0.052).
 - ple-agent-harness v2 on gpt-oss-120b: 14 tasks, 0.000 against 0.504 (-0.504, standard error 0.083).
@@ -212,15 +212,15 @@ Paired with ple-agent-harness v2 on claude-opus-5-5, on the tasks both measured:
 | heat-rejection-life-cycle-cost | - | - | - | - | - | - | - | not run |
 | cooling-water-flush-plan | 0.314 | $33.67 | 123 | 41 / 39 / 7 | 1 | R10, R12 | yes | ok |
 | wind-diaphragm-shear | 0.290 | $21.57 | 103 | 48 / 47 / 5 | 0 | - | yes | ok |
-| seismic-diaphragm-shear | - | - | - | - | - | - | - | not run |
+| seismic-diaphragm-shear | 0.294 | $35.98 | 164 | 36 / 35 / 6 | 1 | R19, R21, R27, R36 | yes | ok |
 | roof-deck-design | 0.271 | $18.08 | 106 | 33 / 28 / 5 | 0 | - | yes | ok |
 | fill-compaction-acceptance | 0.620 | $10.26 | 43 | 16 / 14 / 5 | 0 | - | yes | ok |
 | shoring-design-verification | 0.492 | $21.57 | 90 | 18 / 16 / 5 | 1 | R5, R8, R11 | yes | ok |
 | emergency-spillway-check | 0.432 | $20.00 | 84 | 20 / 18 / 1 | 0 | - | yes | ok |
-| pre-application-capacity-response | - | - | - | - | - | - | - | not run |
+| pre-application-capacity-response | 0.282 | $11.33 | 58 | 15 / 12 / 2 | 0 | R2, R3, R4 | no | ok |
 | permission-to-operate-memo | - | - | - | - | - | - | - | not run |
 | backfeed-energization-reply | - | - | - | - | - | - | - | not run |
-| lv-cable-sizing | - | - | - | - | - | - | - | not run |
+| lv-cable-sizing | 0.866 | $18.43 | 82 | 35 / 34 / 3 | 0 | - | yes | ok |
 
 ### ple-agent-harness v2 on glm-5.2
 

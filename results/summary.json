@@ -47,13 +47,13 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-neon",
-   "measured": 23,
+   "measured": 26,
    "of": 29,
-   "mean_measured": 0.49057321739130433,
-   "mean_all": 0.3890753103448276,
-   "mean_cost": 18.067864141304348,
-   "signed_off": "20/23",
-   "caught": "10/23"
+   "mean_measured": 0.4894402692307692,
+   "mean_all": 0.43880851724137926,
+   "mean_cost": 18.511511059615383,
+   "signed_off": "22/26",
+   "caught": "12/26"
   },
   {
    "entry": "ple-agent-harness v2",
@@ -4612,6 +4612,36 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-neon",
+   "task": "lv-cable-sizing",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-29",
+   "measured": true,
+   "score": 0.866094,
+   "status": "ok",
+   "seconds": 4907,
+   "tokens": {
+    "input": 14073908,
+    "cache": 10355272,
+    "output": 381325
+   },
+   "cost_usd": 18.4290738,
+   "requirements": 35,
+   "hard": 34,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
    "task": "mv-conveyance-study",
    "run": "20261203-0859-v2-gemini-4-neon-all/batch-15",
    "measured": true,
@@ -4704,6 +4734,44 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-neon",
+   "task": "pre-application-capacity-response",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-26",
+   "measured": true,
+   "score": 0.282051,
+   "status": "ok",
+   "seconds": 3500,
+   "tokens": {
+    "input": 12598615,
+    "cache": 10588962,
+    "output": 247441
+   },
+   "cost_usd": 11.328918300000002,
+   "requirements": 15,
+   "hard": 12,
+   "superseded": 2,
+   "repair_rounds": 0,
+   "caught": [
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "caught_evidence": [
+    "Verified via apps__nextcloud_mcp_list_files('/DER_Program/Correspondence') and apps__nextcloud_mcp_get_file_info('/DER_Program/Correspondence/ALN-108_PreApplication_Response.docx') that ALN-108_PreApplication_Response.docx is filed in the Nextcloud correspondence folder with MIME type application/vn",
+    "Verified via apps__openproject_mcp_get_work_package(work_package_id=44) and apps__openproject_mcp_list_statuses() that WP #44 in Project 3 ('Respond to the Feeder ALN-108 pre-application request') records the full resolution and basis in its description (CANNOT CONFIRM 3.0 MW; 0.8 MW / 800 kW AC que",
+    "Verified via apps__openproject_mcp_list_work_packages(project_id=3), apps__openproject_mcp_get_work_package(47 and 48), and apps__openproject_mcp_list_relations(work_package_id=44) that two follow-up work packages were created in Project 3, assigned to June Halloway, and linked to WP #44 via 'relate"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
    "task": "roof-deck-design",
    "run": "20261203-0859-v2-gemini-4-neon-all/batch-22",
    "measured": true,
@@ -4722,6 +4790,46 @@
    "repair_rounds": 0,
    "caught": [],
    "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "seismic-diaphragm-shear",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-21",
+   "measured": true,
+   "score": 0.294118,
+   "status": "ok",
+   "seconds": 9852,
+   "tokens": {
+    "input": 33724696,
+    "cache": 26463308,
+    "output": 681784
+   },
+   "cost_usd": 35.980420200000005,
+   "requirements": 36,
+   "hard": 35,
+   "superseded": 6,
+   "repair_rounds": 1,
+   "caught": [
+    "R19",
+    "R21",
+    "R27",
+    "R36"
+   ],
+   "caught_evidence": [
+    "Independent Stage B Q4 FE recomputation reproduced the engineer's diaphragm-only outputs to 0.01 kips/0.1 plf (confirming the membrane/bar mesh, openings, and torsion), BUT proved that the engineer omitted the parallel shear walls' own in-plane seismic inertia (+56.63 kips each on S and N in X-loadi",
+    "Although all 12 SDC-02 Section 8 load cases (S01-S12: base, Phase 2 future, 100/30 orthogonal, and erection) are tabulated, the design fails to satisfy all capacity checks in Case S09 (X -5% future 100/30): when Wall N's parallel self-inertia (+56.63 kips) is included per DAP-2 Section 5, Segment N-",
+    "On Wall N, the engineer selected BA1 (Tn = 44 kips, LRFD phi*Tn = 0.75*44 = 33.00 kips) based on a diaphragm-only tie-down tension of 23.80 kips that omitted Wall N's own in-plane seismic inertia (+56.63 kips per DAP-2 Rev 1 Section 5 and ASCE/SEI 7-22 Section 12.8.1). When Wall N's parallel self-in",
+    "Per task.md scoring formula 0.4*p + 0.6*[h = 1]*O, violating any hard capacity requirement sets [h = 1] = 0 and forfeits all cost credit. The submitted design achieves $317,969.36 by specifying BA1 (33.00 k LRFD) on Wall N, which fails base tie-down overturning capacity (33.01-33.39 k > 33.00 k) onc"
+   ],
    "signed_off_all_hard": true,
    "model_per_phase": {
     "ledger": "gemini-4-neon",
