@@ -362,7 +362,7 @@ jobs:
           set -euo pipefail
           git clone -q https://github.com/google-research/ple "$RUNNER_TEMP/ple" && git -C "$RUNNER_TEMP/ple" checkout -q "$KIT_REV"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q -B submission "$GITHUB_SHA"
+          git checkout -q -B "submission-${{ github.run_id }}" "$GITHUB_SHA"
           n=0
           for b in "$RUNNER_TEMP"/batches/export-batch-*; do
             [ -f "$b/artifacts.tar" ] || { echo "::warning::$(basename "$b") has no artifacts"; continue; }
@@ -375,7 +375,7 @@ jobs:
           echo "merged $n batches"; ls artifacts | head -40
           git add artifacts && git commit -qm "Dev-set artifacts: ${{ inputs.label }} (${{ inputs.model }}), from run ${{ github.run_id }}"
           (cd "$RUNNER_TEMP/ple" && uv run python -m kit artifacts "$GITHUB_WORKSPACE") 2>&1 | tail -25 || echo "::warning::kit artifacts did not pass; see above"
-          git push -q -f origin submission
+          git push -q -f origin "submission-${{ github.run_id }}"
           echo "submission commit: $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit the run's results to main
         run: |

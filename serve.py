@@ -103,7 +103,8 @@ geometry, a test passes), else "review".
 proceed", but "the memo decides whether X can proceed and states every condition that stands in the way". The ledger \
 is written before the work, and a requirement that already holds the answer turns the check into a formality.
 6. List every deliverable with its exact path and format. Copy word for word the instruction's sentences naming who the deliverable is from, for whose signature, to whom, and its date: these are hard requirements too.
-7. Be complete rather than brief: one requirement per governing statement (a limit, value, method, condition or choice a current document imposes on the work), document by document. A job with many documents has many requirements; a short ledger means unread documents.
+7. Where the documents allow two readings or grant a relaxation (gross or net area, mesh or cell size, a factor reduction, a "may" or "permitted" clause, reduced detailing, file order or bundling), write a hard requirement: "uses the stricter reading of <item> unless <clause> grants the lenient one for this case". Write every sequence or order rule as a hard requirement. If the instruction lists the element types to model or the rows to give, write "contains only <those types>" as a hard requirement.
+8. Be complete rather than brief: one requirement per governing statement (a limit, value, method, condition or choice a current document imposes on the work), document by document. A job with many documents has many requirements; a short ledger means unread documents.
 
 Write the ledger with write_file to {ledger} as JSON in exactly this shape:
 {{"deliverables": [{{"path": "...", "format": "...", "what": "..."}}],
@@ -111,7 +112,8 @@ Write the ledger with write_file to {ledger} as JSON in exactly this shape:
  "requirements": [{{"id": "R1", "text": "...", "type": "hard|scored", "source": "file, page or clause", \
 "check": "exec|review", "how": "how to verify it"}}],
  "notes": "method notes for the engineer who will do the work: governing method, key inputs and where they are"}}
-Keep requirement text short and specific. Do not start producing the deliverables. When the file is written, \
+Keep requirement text short and specific, and in the words of its source: never add your own interpretation, \
+qualifier or computed answer to a requirement. Do not start producing the deliverables. When the file is written, \
 answer with one line: the number of requirements and deliverables."""
 
 RULES_SOLVE = """
@@ -125,7 +127,17 @@ Rules that decide grades, learned from deliverables that passed our own checks a
 - For every computed quantity, use the input the governing standard or document names (which cell size, which test, which load case, which revision), say why it is that one, and compute the plausible alternative too. If the alternative changes the answer, the stricter governing reading wins unless a document says otherwise.
 - A register, schedule or list that must cover the governing requirements is graded on coverage: every requirement in the governing documents (clause by clause, table by table) has its own row, citing the document and the clause. A hard requirement missing from it counts against every part of the work it governs. Build it from the documents, not from memory or the ledger: walk every current governing document clause by clause and give a row to every clause that imposes a limit, value, method or choice on the work, and to every constant your calculations take from a document, hard limits first and within any row limit the instruction sets. Do not pad: a row that cites no governing requirement, or whose numbers are not in its clause, lowers the register's precision, and many briefs void a register below a precision threshold. Where the instruction or the template shows how the document and clause cells are written (an example row, a header note, a list of document identifiers), copy that form exactly. Otherwise name exactly one document per row, as the identifier and revision printed on it (not a file path or a description), and the clause label exactly as the document prints it. Every number in the row must appear in that clause; keep numbers out of the other cells unless the template asks for them. Superseded, rejected or for-information documents never get a row; record them where the instruction says.
 - Where grading uses scenarios, load cases or design cases beyond those listed (held out, or all cases the documents define), design for every case the documents define, not only the listed ones, and do not trim a design to a demand/capacity ratio of exactly 1.0 against the listed cases alone.
-- A template is filled exactly as given: the same sheets, columns and headers, in the same order. Extra material goes in the narrative deliverable, not in added sheets."""
+- A template is filled exactly as given: the same sheets, columns and headers, in the same order. Extra material goes in the narrative deliverable, not in added sheets.
+- Produce only what the instruction asks for. In a model, drawing or schedule, include only the element types the instruction lists; every extra solid, row or object is more surface for every check (clash, count, class, schema) and earns nothing.
+- Verify every geometric or numeric limit the plainest way a grader would: from the generated file itself, each element's own extent, every pair or every instance, with no element special-cased, decomposed, renamed or exempted. If your check needs a special case to pass, change the deliverable, not the check.
+- Where the documents allow two readings or grant a relaxation (gross or net area, mesh or cell size, a factor reduction, a "may" or "permitted" clause, a reduced detailing class, ordering or bundling of files), use the stricter reading unless a clause you can quote grants the lenient one for this exact case. Never take a relaxation to save cost or effort. Report results at the governing level: where a refined analysis (a finer mesh, a later case) changes the result, the refined one governs.
+- Where the brief says the design will be re-analysed or checked independently, keep each hard demand/capacity ratio below 1.0 by more than the stated tolerance (5% where none is stated): an independent model will not reproduce your numbers exactly.
+- A sequence or order the documents set (sheet order, discipline order, numbering, file sequence) is a hard requirement. Meet it even if that needs more files within the stated limits.
+- In a register row, the clause cell names a clause of the row's own document only: no second document or standard in brackets, no ranges, at most the clause and number counts the instruction allows.
+- A document that a later one overrides, even in part, is superseded for that part: never cite it as the authority for anything the later one changed.
+- An outgoing determination states one answer and one figure. Sensitivities, alternatives and internal registers go in the internal record, not in the letter or response the instruction asks for.
+- Never let one programme-wide limit (a total cap shared by every unit) bind at under 2% margin unless you reproduce the instruction's own formula for it exactly: one slip there fails every unit at once.
+- Before you finish, assume one hard requirement still fails. Name the likeliest one, check it with a script against the governing source, and fix it if it fails."""
 
 SOLVER_ADDENDUM = """
 
@@ -170,7 +182,13 @@ script that decides pass or fail for many requirements at once.
 - Read every stated limit literally and count every instance. Never excuse a breach with an exception, whitelist or interpretation the instruction does not state (joints between parts of the same system, rounding, "within tolerance" by a tolerance nobody stated): one breach where the rule says "anywhere" or "no" is a fail.
 - Text in the deliverable that admits a stated criterion may not be met ("if X is required, this does not satisfy it") is a fail of that criterion. So is a name, signatory or identifier that does not come from the project documents.
 - For a determination (approve or not, can proceed or not, compliant or not), search for the record that would flip it: every status it relies on, traced to its primary source and recomputed. A status taken from the record without that trace is a fail. So is a criterion passed on a proxy or an input that is not the governing one.
-- For a register, schedule or list that must cover the governing requirements, measure coverage: enumerate the requirements in the governing documents yourself, clause by clause, and count the ones with no row. Any hard requirement with no row is a fail; report the missing ones in "fix". Check its precision with a script too: each row names one document by its own identifier, each cited clause exists in that document, and each number in the row appears in the clause's text; rows citing superseded documents are a fail.
+- For a register, schedule or list that must cover the governing requirements, measure coverage: enumerate the requirements in the governing documents yourself, clause by clause, and count the ones with no row. Any hard requirement with no row is a fail; report the missing ones in "fix". Check its precision with a script too: each row names one document by its own identifier, each cited clause exists in that document, and each number in the row appears in the clause's text; rows citing superseded documents are a fail. A clause cell that names a second document, a range, or more clauses or numbers than the instruction allows is a fail.
+- A verification script (yours or the engineer's) that special-cases named elements, decomposes them, or exempts any pair or instance does not count: re-check without the exemption. Elements of a type the instruction did not ask for that cause any breach are a fail.
+- For every relaxation or lenient reading the deliverable relies on (gross or net basis, mesh or cell size, factor reduction, a "may" or "permitted" clause, reduced detailing, file order or bundling), quote the clause that grants it for this exact case. Without that quote, re-run the check under the stricter reading; if it fails there, the requirement fails.
+- Where the brief says the design will be re-analysed independently, a hard demand/capacity ratio within the stated tolerance of its limit (5% where none is stated) is a fail.
+- A cited document that a later document overrides even in part is superseded for that part: audit every cited document against the documents themselves, not only the ledger's superseded list.
+- Judge against the source's own words. Where a requirement's text adds a reading its source does not state, check the source, and never fail a deliverable that meets the source.
+- Before writing your final verdicts, assume one hard requirement still fails although you marked it pass. Name the likeliest one and check it again from the governing source.
 
 Write your result with bash to {signoff} as JSON, and rewrite the file after every few requirements so the verdicts reached so far survive if your time runs out. The file holds a list of {{"id": "R1", "verdict": "pass|fail", "observed": \
 "an exact excerpt, copied character for character, from the output of a command you ran or a file you read that \
@@ -243,8 +261,8 @@ Rules:
 - For a review or audit task, list every issue you find in the documents yourself, each with its source.
 Write with bash to {derived} JSON: {{"values": [{{"id": "R1", "value": "number or text", "unit": "...", "how": \
 "method and inputs", "source": "file, page or clause"}}], "answers": [{{"question": "...", "answer": "...", \
-"source": "..."}}], "findings": [{{"issue": "...", "source": "..."}}]}}. Then answer with one line: how many values, \
-answers and findings."""
+"source": "..."}}], "findings": [{{"issue": "...", "source": "..."}}]}}, and rewrite the file after every few values so the work survives if your context is trimmed or \
+your time runs out. Then answer with one line: how many values, answers and findings."""
 
 DERIVE_PROMPT = """The task:
 {instruction}
