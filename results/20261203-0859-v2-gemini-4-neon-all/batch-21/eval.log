@@ -1,0 +1,11 @@
+building ple-agent-harness ...
+attempt 1: 1 task(s), 1 at a time; Harbor writes /mnt/ple-out/47071508870-21/attempt1/harbor.log (tail -f it to follow)
+
+task                     score  status
+seismic-diaphragm-shear  0.294  ok (9852 s)
+
+ple-agent-harness (google-cloud/gemini-4-neon): 0.294 over 1 task(s)
+results: /mnt/ple-out/47071508870-21/results.json
+
+artifacts: 1 task(s) in /mnt/ple-out/47071508870-21/artifacts
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /mnt/ple-out/47071508870-21`
