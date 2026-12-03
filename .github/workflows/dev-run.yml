@@ -36,8 +36,9 @@ permissions:
   id-token: write
 
 concurrency:
-  # one run at a time per machine
-  group: runner-${{ inputs.runner }}${{ inputs.runner == 'hosted' && format('-{0}-{1}', inputs.entry, inputs.model) || '' }}
+  # one run at a time per machine; on hosted runners one per entry, model and label (GitHub keeps one pending run per group
+  # and cancels the older, so two retries of one model need their own labels to both run)
+  group: runner-${{ inputs.runner }}${{ inputs.runner == 'hosted' && format('-{0}-{1}-{2}', inputs.entry, inputs.model, inputs.label) || '' }}
   cancel-in-progress: false
 
 env:
