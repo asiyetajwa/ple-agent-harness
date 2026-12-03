@@ -903,7 +903,8 @@ class Agent:
         {"role": "user", "content": self.prompt_text or self.session.instruction},
     ]
     # head: the text of an answer cut off at the output limit
-    nudges, head = 0, ""
+    # cutoffs: replies cut off at the output limit with no complete tool call
+    nudges, head, cutoffs = 0, "", 0
     while True:
       left = self.session.time_left()
       if left is not None and left < self.finish_margin:
@@ -927,16 +928,37 @@ class Agent:
       if text:
         self.session.final_message = text
       if not reply.calls:
-        if visible(reply.text) and reply.finish == "length":
-          # cut off at the output limit: ask for the rest, and reset the
-          # empty-turn count
+        await self.session.log(
+            "turn without a tool call: finish=%s, output tokens %s, text %d"
+            " chars, reasoning %d chars"
+            % (
+                reply.finish,
+                getattr(reply.usage, "completion_tokens", None),
+                len(reply.text),
+                len(reply.reasoning),
+            )
+        )
+        if reply.finish in ("length", "max_tokens") and cutoffs < 6:
+          # Cut off at the output limit. With text, ask for the rest. With
+          # none, the whole reply went to reasoning or to a tool call the
+          # endpoint dropped unfinished (a large file written in one call):
+          # that is not an empty turn, so it never ends the run, but say so.
+          cutoffs += 1
           nudges, head = 0, head + reply.text
           self.messages.append({
               "role": "user",
               "content": (
                   f"Your reply was cut off at the {self.max_output}-token"
-                  " output limit. Continue where it stopped, and put long"
-                  " content in files with write_file rather than in a reply."
+                  " output limit"
+                  + (
+                      ". Continue where it stopped, and put long content in"
+                      " files with write_file rather than in a reply."
+                      if visible(reply.text)
+                      else " before any tool call in it was complete, so"
+                      " nothing ran. Write large files in parts: several"
+                      " write_file or bash calls of a few hundred lines each,"
+                      " or a short script that generates the file."
+                  )
               ),
           })
           continue
@@ -951,7 +973,7 @@ class Agent:
             ),
         })
         continue
-      nudges, head = 0, ""
+      nudges, head, cutoffs = 0, "", 0
       for call, args in zip(reply.calls.values(), arguments):
         result = (
             await self.run_tool(call["name"], args)
