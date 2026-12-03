@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-4-hydrogen",
+  "score": 0.31784,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T02:44:46Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "mv-conveyance-study",
+      "score": 0.31784,
+      "reward": 0.31784,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 8740,
+      "trial": "attempt1/jobs/dev/mv-conveyance-study__aB4nHxC",
+      "tokens": {
+        "input": 76914091,
+        "cache": 57086453,
+        "output": 943368
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
