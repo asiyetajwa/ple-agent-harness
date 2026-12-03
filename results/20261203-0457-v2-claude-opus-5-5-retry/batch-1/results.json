@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/claude-opus-5-5",
+  "score": 0.5502,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T07:05:35Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "frame-extension-method",
+      "score": 0.5502,
+      "reward": 0.5502,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 5708,
+      "trial": "attempt1/jobs/dev/frame-extension-method__GrYbmnZ",
+      "tokens": {
+        "input": 16531954,
+        "cache": 14940545,
+        "output": 326565
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
