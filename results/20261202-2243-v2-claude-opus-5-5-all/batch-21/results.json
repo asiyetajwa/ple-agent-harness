@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/claude-opus-5-5",
+  "score": 0.364706,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T02:11:27Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "seismic-diaphragm-shear",
+      "score": 0.364706,
+      "reward": 0.364706,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 4912,
+      "trial": "attempt1/jobs/dev/seismic-diaphragm-shear__NyBqZkq",
+      "tokens": {
+        "input": 26638138,
+        "cache": 21535945,
+        "output": 455490
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
