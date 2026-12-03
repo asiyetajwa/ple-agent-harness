@@ -43,6 +43,9 @@ concurrency:
 
 env:
   KIT_REV: 5cf736f
+  # The kit grades memo-type tasks with an LLM judge, Claude by default; dev runs judge with a first-party Gemini
+  # model on the GCP credits instead (the proxy routes nothing else: scripts/gemini_only_proxy.sh).
+  JUDGE_MODEL: gemini-3.1-pro-preview
 
 jobs:
   # Splits the task list into batches. One 72-hour job on all 29 tasks lost everything when the runner dropped out
@@ -205,6 +208,7 @@ jobs:
           echo "MODEL_PROXY_KEY=$key" >> "$GITHUB_ENV"
           echo "MODEL_PROXY_URL=http://localhost:$port" >> "$GITHUB_ENV"
           # its own session and process group, so stopping it can never touch the runner
+          bash "$(ls "$GITHUB_WORKSPACE"/scripts/gemini_only_proxy.sh "$GITHUB_WORKSPACE"/entry/scripts/gemini_only_proxy.sh 2>/dev/null | head -1)" "$RUNNER_TEMP/ple/kit/model_proxy/config.yaml"
           MODEL_PROXY_KEY=$key MODEL_PROXY_PORT=$port setsid nohup "$RUNNER_TEMP/ple/kit/model_proxy/start.sh" > "$RUNNER_TEMP/proxy.log" 2>&1 < /dev/null &
           echo $! > "$RUNNER_TEMP/proxy.pid"
           for i in $(seq 1 90); do curl -sf -o /dev/null -H "Authorization: Bearer $key" "http://localhost:$port/v1/models" && break; sleep 2; done
@@ -281,6 +285,7 @@ jobs:
           # the export job merges every batch's into the submission branch
           X="--no-export"
           uv run python eval/run.py "$ENTRY" $T --trials "${{ inputs.trials }}" --out "$OUT" $X 2>&1 | tee "$RUNNER_TEMP/eval.log" || true
+          if grep -E "judged by" "$RUNNER_TEMP/eval.log" | grep -vqE "judged by gemini-"; then echo "::error::the grader's judge is not a Gemini model"; exit 1; fi
           # The kit exits 1 when the artifacts folder lacks the other dev tasks, which a batch never has.
           # A batch succeeded when every one of its tasks has a measured result.
           python3 - "$OUT/results.json" <<'PY'

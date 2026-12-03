@@ -19,6 +19,9 @@ concurrency:
 
 env:
   KIT_REV: 5cf736f
+  # The kit grades memo-type tasks with an LLM judge, Claude by default; dev runs judge with a first-party Gemini
+  # model on the GCP credits instead (the proxy routes nothing else: scripts/gemini_only_proxy.sh).
+  JUDGE_MODEL: gemini-3.1-pro-preview
 
 jobs:
   check:
@@ -48,6 +51,7 @@ jobs:
           git clone -q https://github.com/google-research/ple "$RUNNER_TEMP/ple" && git -C "$RUNNER_TEMP/ple" checkout -q "$KIT_REV"
           key=$(openssl rand -hex 24); echo "::add-mask::$key"
           echo "MODEL_PROXY_KEY=$key" >> "$GITHUB_ENV"; echo "MODEL_PROXY_URL=http://localhost:4000" >> "$GITHUB_ENV"
+          bash "$(ls "$GITHUB_WORKSPACE"/scripts/gemini_only_proxy.sh "$GITHUB_WORKSPACE"/entry/scripts/gemini_only_proxy.sh 2>/dev/null | head -1)" "$RUNNER_TEMP/ple/kit/model_proxy/config.yaml"
           MODEL_PROXY_KEY=$key setsid nohup "$RUNNER_TEMP/ple/kit/model_proxy/start.sh" > "$RUNNER_TEMP/proxy.log" 2>&1 < /dev/null &
           for i in $(seq 1 120); do curl -sf -o /dev/null -H "Authorization: Bearer $key" http://localhost:4000/v1/models && break; sleep 2; done
       - name: kit check

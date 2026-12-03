@@ -33,6 +33,7 @@ jobs:
           set -euo pipefail
           git clone -q https://github.com/google-research/ple "$RUNNER_TEMP/ple" && git -C "$RUNNER_TEMP/ple" checkout -q "$KIT_REV"
           key=$(openssl rand -hex 24); echo "::add-mask::$key"; echo "MODEL_PROXY_KEY=$key" >> "$GITHUB_ENV"
+          bash "$(ls "$GITHUB_WORKSPACE"/scripts/gemini_only_proxy.sh "$GITHUB_WORKSPACE"/entry/scripts/gemini_only_proxy.sh 2>/dev/null | head -1)" "$RUNNER_TEMP/ple/kit/model_proxy/config.yaml"
           MODEL_PROXY_KEY=$key setsid nohup "$RUNNER_TEMP/ple/kit/model_proxy/start.sh" > "$RUNNER_TEMP/proxy.log" 2>&1 < /dev/null &
           for i in $(seq 1 120); do curl -sf -o /dev/null -H "Authorization: Bearer $key" http://localhost:4000/v1/models && break; sleep 2; done
       - name: Ask every model one question, and read the price table
