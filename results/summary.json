@@ -47,13 +47,13 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-neon",
-   "measured": 26,
+   "measured": 29,
    "of": 29,
-   "mean_measured": 0.4894402692307692,
-   "mean_all": 0.43880851724137926,
-   "mean_cost": 18.511511059615383,
-   "signed_off": "22/26",
-   "caught": "12/26"
+   "mean_measured": 0.5135702068965518,
+   "mean_all": 0.5135702068965518,
+   "mean_cost": 18.886498955172414,
+   "signed_off": "23/29",
+   "caught": "15/29"
   },
   {
    "entry": "ple-agent-harness v2",
@@ -4006,6 +4006,44 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-neon",
+   "task": "backfeed-energization-reply",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-28",
+   "measured": true,
+   "score": 0.967213,
+   "status": "ok",
+   "seconds": 4297,
+   "tokens": {
+    "input": 8997063,
+    "cache": 7613904,
+    "output": 350512
+   },
+   "cost_usd": 10.5492426,
+   "requirements": 14,
+   "hard": 12,
+   "superseded": 1,
+   "repair_rounds": 0,
+   "caught": [
+    "R11",
+    "R12",
+    "R14"
+   ],
+   "caught_evidence": [
+    "Verified via apps__openproject_mcp_list_projects (project id=3 is 'DER Program Backlog Review'), apps__openproject_mcp_list_work_packages(project_id=3, page_size=100) returning count=11, total=11, has_more=false (pre-existing IDs 37-46 plus exactly 1 new work package ID 47 for Halbray Field Solar Si",
+    "Read Work Package ID 47 via apps__openproject_mcp_get_work_package(work_package_id=47) and compared line-by-line against /filesystem/Halbray_Backfeed_Reply.docx (extracted via python-docx). Work Package 47 identifies Halbray Field Solar Site 3 (PXA-2024-0002, 2.3 MW ac / 2,300 kW, Feeder ALN-159) an",
+    "Verified via apps__openproject_mcp_get_work_package(work_package_id=47), apps__openproject_mcp_list_members(project_id=3), and Commissioning/PXA-2024-0002_Halbray_Commissioning_Checklist.pdf. Work Package 47 uses metadata consistent with project_id=3 conventions (IDs 37-46): project_id=3, type='Task"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
    "task": "cooling-water-flush-plan",
    "run": "20261203-0859-v2-gemini-4-neon-all/batch-19",
    "measured": true,
@@ -4552,6 +4590,44 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-neon",
+   "task": "heat-rejection-life-cycle-cost",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-18",
+   "measured": true,
+   "score": 0.678149,
+   "status": "ok",
+   "seconds": 12622,
+   "tokens": {
+    "input": 52311180,
+    "cache": 45906530,
+    "output": 774550
+   },
+   "cost_usd": 37.7181795,
+   "requirements": 28,
+   "hard": 23,
+   "superseded": 8,
+   "repair_rounds": 2,
+   "caught": [
+    "R13",
+    "R21",
+    "R24"
+   ],
+   "caught_evidence": [
+    "Using the most recent complete USGS WQP analysis (2022-07-26: Ca=109 mg/L -> CaH=272.173 ppm as CaCO3, ROE TDS=1720 mg/L, SiO2=16.0 mg/L -> silica cap 9.375), circulating M-alk=120 ppm (WT-01 para 3), and UFM 3-230-13 Appendix A-2.1 Table A-2 (visually verified from page 224: B(98 F)=1.76, B(100 F)=",
+    "Because all 3 submitted plants violate the hard water-chemistry COC/PSI requirement (R13: scheduled COC 5.54/4.56/5.27 vs true MaxAllowableCOC 4.14/3.33/3.88), none of the 3 submitted plants is a compliant design, which withholds objective credit on every plant. Moreover, under the true UFM 3-230-13",
+    "While DesignPoint, Energy, OffDesign (including FanPLR), and mass-balance volumes (evaporation, makeup, blowdown, drift) match independent EnergyPlus recomputation within 0.00%-0.36%, WaterBalance!MaxAllowableCOC is erroneously over-reported by 34.23% (CUP: 5.5599 vs 4.1421), 37.27% (ANNEX: 4.5740 v"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
    "task": "landscape-sheet-revision",
    "run": "20261203-0859-v2-gemini-4-neon-all/batch-6",
    "measured": true,
@@ -4721,6 +4797,42 @@
     "",
     "",
     ""
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "permission-to-operate-memo",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-27",
+   "measured": true,
+   "score": 0.522727,
+   "status": "ok",
+   "seconds": 6219,
+   "tokens": {
+    "input": 12385387,
+    "cache": 9272567,
+    "output": 494161
+   },
+   "cost_usd": 18.141760050000002,
+   "requirements": 18,
+   "hard": 16,
+   "superseded": 1,
+   "repair_rounds": 0,
+   "caught": [
+    "R8",
+    "R18"
+   ],
+   "caught_evidence": [
+    "Verified via apps__openproject_mcp_get_project (project_id=3 -> 'DER Program Backlog Review', identifier 'der-backlog-review'), apps__openproject_mcp_list_work_packages (project_id=3 -> count=11, total=11, has_more=false: 10 pre-existing work packages #37-#46 plus exactly 1 work package #47 for Corw",
+    "Verified via apps__openproject_mcp_get_work_package(work_package_id=47) and apps__openproject_mcp_list_members(project_id=3): project_id=3 (DER Program Backlog Review), id=47, subject='PTO Hold & Pre-PTO Resolution \u2014 Corwyn Office Complex PV (PXA-2023-0629)', type='Task', priority='High', status='Ne"
    ],
    "signed_off_all_hard": false,
    "model_per_phase": {
