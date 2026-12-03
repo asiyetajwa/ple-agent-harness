@@ -210,7 +210,12 @@ jobs:
             # every committed file outside artifacts/, so the entry is a clone of this very commit, nothing removed, and
             # its model must already be in submission.yaml (no edit here).
             [ "${{ inputs.entry }}" = "." ] || { echo "::error::export runs only for the harness itself"; exit 1; }
-            git clone -q "$GITHUB_WORKSPACE" "$E" && git -C "$E" checkout -q "$GITHUB_SHA"
+            # The digest covers each file's path, mode and blob, not history, and the kit's build copies the entry's git
+            # history (a clone of this repository's took over 300 s): the commit's own files in a one-commit repository.
+            mkdir -p "$E" && git archive "$GITHUB_SHA" | tar -x -C "$E"
+            git -C "$E" init -q && git -C "$E" add -A && git -C "$E" -c user.name=run -c user.email=run@localhost commit -qm entry
+            a=$(git ls-tree -r "$GITHUB_SHA" | grep -v $'\tartifacts/' | sort | sha256sum); b=$(git -C "$E" ls-tree -r HEAD | sort | sha256sum)
+            [ "$a" = "$b" ] || { echo "::error::the entry's files differ from $GITHUB_SHA"; exit 1; }
             M="${{ inputs.model }}"; M="${M#google-cloud/}"
             if [ -n "$M" ] && ! grep -qx "model_api: google-cloud/$M" "$E/submission.yaml"; then
               echo "::error::submission.yaml does not name $M: commit the model first, then dispatch the export"; exit 1
