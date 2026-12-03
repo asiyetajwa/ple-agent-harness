@@ -1,0 +1,11 @@
+building ple-agent-harness ...
+attempt 1: 1 task(s), 1 at a time; Harbor writes /mnt/ple-out/47071508870-1/attempt1/harbor.log (tail -f it to follow)
+
+task                   score  status
+data-hall-mep-routing  0.000  ok (4460 s)
+
+ple-agent-harness (google-cloud/gemini-4-neon): 0.000 over 1 task(s)
+results: /mnt/ple-out/47071508870-1/results.json
+
+artifacts: 1 task(s) in /mnt/ple-out/47071508870-1/artifacts
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /mnt/ple-out/47071508870-1`
