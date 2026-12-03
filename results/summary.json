@@ -14,13 +14,13 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "claude-opus-5-5",
-   "measured": 22,
+   "measured": 27,
    "of": 29,
-   "mean_measured": 0.43951354545454546,
-   "mean_all": 0.33342406896551724,
-   "mean_cost": 35.69932544545455,
-   "signed_off": "12/21",
-   "caught": "12/21"
+   "mean_measured": 0.47757444444444447,
+   "mean_all": 0.444638275862069,
+   "mean_cost": 33.452689392592596,
+   "signed_off": "14/26",
+   "caught": "15/26"
   },
   {
    "entry": "ple-agent-harness v2",
@@ -36,22 +36,44 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-hydrogen",
-   "measured": 18,
+   "measured": 29,
    "of": 29,
-   "mean_measured": 0.4626486111111111,
-   "mean_all": 0.2871612068965517,
-   "mean_cost": 9.9696738,
-   "signed_off": "15/18",
-   "caught": "8/18"
+   "mean_measured": 0.4657922068965517,
+   "mean_all": 0.46579220689655176,
+   "mean_cost": 11.260478526724139,
+   "signed_off": "22/29",
+   "caught": "15/29"
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "measured": 7,
+   "of": 29,
+   "mean_measured": 0.34708942857142855,
+   "mean_all": 0.08378020689655172,
+   "mean_cost": 3.626236468571429,
+   "signed_off": "4/7",
+   "caught": "4/7"
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "measured": 14,
+   "of": 29,
+   "mean_measured": 0.0,
+   "mean_all": 0.0,
+   "mean_cost": 0.014360939999999999,
+   "signed_off": "0/3",
+   "caught": "3/3"
   },
   {
    "entry": "reference",
    "model": "gemini-3.8-flash",
-   "measured": 25,
+   "measured": 27,
    "of": 29,
-   "mean_measured": 0.23739648,
-   "mean_all": 0.20465213793103448,
-   "mean_cost": 3.569173389,
+   "mean_measured": 0.24125555555555556,
+   "mean_all": 0.22461724137931036,
+   "mean_cost": 3.4398298694444445,
    "signed_off": "-",
    "caught": "-"
   }
@@ -906,6 +928,47 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "claude-opus-5-5",
+   "task": "backfeed-energization-reply",
+   "run": "20261202-2243-v2-claude-opus-5-5-all/batch-28",
+   "measured": true,
+   "score": 1.0,
+   "status": "ok",
+   "seconds": 2652,
+   "tokens": {
+    "input": 5276902,
+    "cache": 4374785,
+    "output": 273280
+   },
+   "cost_usd": 9.949025,
+   "requirements": 31,
+   "hard": 23,
+   "superseded": 4,
+   "repair_rounds": 1,
+   "caught": [
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R31"
+   ],
+   "caught_evidence": [
+    "list_work_packages project_id 3 returned 11 WPs: 37-46 (seeded, updated_at within about 0.1 s of created_at, so unchanged) plus one new WP 47 about Halbray. The all-project list (total 47) has no other Halbray WP. [harness: the excerpt is not in the output of any command run or file read]",
+    "get_work_package 47: the subject names the site, PXA-2024-0002 and the pre-PTO backfeed. [harness: the excerpt is not in the output of any command run or file read]",
+    "WP 47 items 1-5 match letter table rows 1-5 one-for-one: (1) no AHJ final approval, EP-25-0418; (2) CSB-1 main 2,000 A < 125% x 1,660 A = 2,075 A, 705.30(B); (3) USE-2 above ground on skids, 338.12(B)(2); (4) enamel strut, 300.6(A)(1); (5) Type TC exposed, 336.12. Each item gives basis, action, who ",
+    "WP 47 names the RTU/recloser, settings/coordination study, switching, queue, SIS, witness test and SOC telemetry only in the excluded paragraph. None of them is among items 1-5. [harness: the excerpt is not in the output of any command run or file read]",
+    "mail_search_emails with body 'Halbray' returned 'No emails found', and mail_list_emails (limit 100) also returned 'No emails found'. The reply was not sent. [harness: the excerpt is not in the output of any command run or file read]"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "claude-opus-5-5",
+    "solver": "claude-opus-5-5",
+    "checker": "claude-opus-5-5",
+    "repair": "claude-opus-5-5"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "claude-opus-5-5",
    "task": "cooling-water-flush-plan",
    "run": "20261202-2243-v2-claude-opus-5-5-all/batch-19",
    "measured": true,
@@ -1115,6 +1178,35 @@
     "PCB-01 re-run: 116 with 5 L5 is compliant (27.44 >= 27; U 2.13 <= 3.3), so the revised quantity is 5. The deliverable gives 6. Other revisions (102->24, 140->16, 198/280->6, 110/210->21, 118->7, 120->11, 160/260->8) are confirmed minimal."
    ],
    "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "claude-opus-5-5",
+    "solver": "claude-opus-5-5",
+    "checker": "claude-opus-5-5",
+    "repair": "claude-opus-5-5"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "claude-opus-5-5",
+   "task": "emergency-spillway-check",
+   "run": "20261202-2243-v2-claude-opus-5-5-all/batch-25",
+   "measured": true,
+   "score": 0.27027,
+   "status": "ok",
+   "seconds": 3850,
+   "tokens": {
+    "input": 31226377,
+    "cache": 24842693,
+    "output": 382060
+   },
+   "cost_usd": 38.1444746,
+   "requirements": 33,
+   "hard": 25,
+   "superseded": 6,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
    "model_per_phase": {
     "ledger": "claude-opus-5-5",
     "solver": "claude-opus-5-5",
@@ -1482,6 +1574,35 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "claude-opus-5-5",
+   "task": "lv-cable-sizing",
+   "run": "20261202-2243-v2-claude-opus-5-5-all/batch-29",
+   "measured": true,
+   "score": 0.919977,
+   "status": "ok",
+   "seconds": 4767,
+   "tokens": {
+    "input": 29442584,
+    "cache": 25835664,
+    "output": 482780
+   },
+   "cost_usd": 29.2504128,
+   "requirements": 91,
+   "hard": 86,
+   "superseded": 6,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "claude-opus-5-5",
+    "solver": "claude-opus-5-5",
+    "checker": "claude-opus-5-5",
+    "repair": "claude-opus-5-5"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "claude-opus-5-5",
    "task": "mv-conveyance-study",
    "run": "20261202-2243-v2-claude-opus-5-5-all/batch-15",
    "measured": true,
@@ -1511,6 +1632,86 @@
     "My pairing check of RFP 3.8 shows ACSR-477 (C01, C02 OH) and ACSR-336.4 (C03 OH) paired with the non-database labor code STRING-L instead of STRING (RFP 3.8 'STRING/ACSR-size'). All other pairs are complete."
    ],
    "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "claude-opus-5-5",
+    "solver": "claude-opus-5-5",
+    "checker": "claude-opus-5-5",
+    "repair": "claude-opus-5-5"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "claude-opus-5-5",
+   "task": "permission-to-operate-memo",
+   "run": "20261202-2243-v2-claude-opus-5-5-all/batch-27",
+   "measured": true,
+   "score": 0.727273,
+   "status": "ok",
+   "seconds": 3038,
+   "tokens": {
+    "input": 13488781,
+    "cache": 11175099,
+    "output": 309280
+   },
+   "cost_usd": 17.6753478,
+   "requirements": 34,
+   "hard": 29,
+   "superseded": 4,
+   "repair_rounds": 0,
+   "caught": [
+    "R28",
+    "R29",
+    "R30",
+    "R31",
+    "R33"
+   ],
+   "caught_evidence": [
+    "openproject list_work_packages project_id=3 returned count 11, total 11: ids 37-46 are other topics (on-hold list, Elmsworth, Harkwell, screening, RTU allocation, Merrow, PXA-2025-0231, ALN-108, waiver batch, Bramwick), all created before #47. Only #47 references Corwyn/PXA-2023-0629. [harness: the ",
+    "get_work_package 47: subject says 'PTO cannot issue 08/04/2025 - hold', and the '## Determination' section says NO / hold. This matches the memo and my independent determination (TCS-02 \u00a75 telemetry cannot be met). [harness: the excerpt is not in the output of any command run or file read]",
+    "get_work_package 47 '## To settle before PTO (owner in brackets)': items 1-11 each start with a bracketed owner. They are SOC/Lena Kovalchuk; SCADA/EMS Engineering/Marcus Deele; Corwyn Realty Partners through Brantley Electric (K. Osei); DER Program Office Contracts; Brantley/City of Wrenford (Dolor",
+    "get_work_package 47: items 3, 4, 5 and 6 name Corwyn Realty Partners / Brantley Electric Company, and the summary line lists them. [harness: the excerpt is not in the output of any command run or file read]",
+    "get_work_package 47: the four separately reviewed matters (1)-(4) appear only under '## Not in this work package (under separate review)'. None of numbered items 1-11 covers RTU/recloser commissioning tests, recloser settings, queue position or the SIS. [harness: the excerpt is not in the output of "
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "claude-opus-5-5",
+    "solver": "claude-opus-5-5",
+    "checker": "claude-opus-5-5",
+    "repair": "claude-opus-5-5"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "claude-opus-5-5",
+   "task": "pre-application-capacity-response",
+   "run": "20261202-2243-v2-claude-opus-5-5-all/batch-26",
+   "measured": true,
+   "score": 0.307692,
+   "status": "ok",
+   "seconds": 2721,
+   "tokens": {
+    "input": 18119575,
+    "cache": 14434328,
+    "output": 259517
+   },
+   "cost_usd": 22.8181936,
+   "requirements": 26,
+   "hard": 20,
+   "superseded": 5,
+   "repair_rounds": 1,
+   "caught": [
+    "R3",
+    "R18",
+    "R19",
+    "R20"
+   ],
+   "caught_evidence": [
+    "apps__nextcloud_mcp_list_files path=/DER_Program/Correspondence (re-run now) lists ALN-108_PreApplication_Response.docx, size 24905 bytes; local ls -l /filesystem/ALN-108_PreApplication_Response.docx shows 24905 bytes. Same filename and size in the Program Office correspondence folder. [harness: the",
+    "OpenProject get_work_package 44 returns status Closed with the original description unchanged ('Determine the figure the response should carry ...'); no tool available (MCP has no activities/journal read; REST API requires authentication) shows any comment on #44. The claimed comment (activity id 63",
+    "Re-ran list_relations 44: relates to 47 ('ALN-108 priority hosting-capacity refresh (RA-2025-07-01 \u00a73.7)'), 48 ('reissue PLN-ALN-108-2024-10 interim figure (0.8 MW)'), 49 ('pre-application dialogue meeting with Northline Renewables'). get_work_package 47/48/49: all project_id 3, assignee June Hallow",
+    "Re-ran apps__openproject_mcp_get_work_package 44: subject 'Respond to the Feeder ALN-108 pre-application request', status Closed, done_ratio 100 (was New per the current documents list). [harness: the excerpt is not in the output of any command run or file read]"
+   ],
+   "signed_off_all_hard": false,
    "model_per_phase": {
     "ledger": "claude-opus-5-5",
     "solver": "claude-opus-5-5",
@@ -2522,6 +2723,41 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-hydrogen",
+   "task": "backfeed-energization-reply",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-28",
+   "measured": true,
+   "score": 1.0,
+   "status": "ok",
+   "seconds": 2395,
+   "tokens": {
+    "input": 10590968,
+    "cache": 9386868,
+    "output": 288701
+   },
+   "cost_usd": 4.675422599999999,
+   "requirements": 13,
+   "hard": 12,
+   "superseded": 1,
+   "repair_rounds": 1,
+   "caught": [
+    "R2",
+    "R8"
+   ],
+   "caught_evidence": [
+    "Verified via apps__openproject_mcp_get_project (project_id=3, name='DER Program Backlog Review'), apps__openproject_mcp_list_work_packages (project_id=3 returned 11 work packages ids 37-47; project_id=0 returned 47 work packages total), and apps__openproject_mcp_get_work_package (work_package_id=47)",
+    "While the letter correctly identifies CSB-1 main breaker undersizing (2,000 A vs 125% x 1,659.88 A = 2,074.85 A), aboveground Type USE-2 in skid RSC (NEC 338.12(B)(2)), exposed plain Type TC tracker wiring (NEC 336.10/336.12), AUX-1 800 V/disconnect/GEC/strut-bonding issues, PVC-coated RSC stub-up b"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
    "task": "cooling-water-flush-plan",
    "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-19",
    "measured": true,
@@ -2786,6 +3022,35 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-hydrogen",
+   "task": "emergency-spillway-check",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-25",
+   "measured": true,
+   "score": 0.702703,
+   "status": "ok",
+   "seconds": 2054,
+   "tokens": {
+    "input": 18389326,
+    "cache": 15151448,
+    "output": 215635
+   },
+   "cost_usd": 7.6104381,
+   "requirements": 19,
+   "hard": 17,
+   "superseded": 1,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
    "task": "engineers-estimate-check",
    "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-8",
    "measured": true,
@@ -2849,6 +3114,35 @@
    "caught_evidence": [
     "Checked sheet_index.csv ordering against A/E/C CAD Standard R6.2 Table 2-3 and Sec 2.4.4.2 (which mandates that general notes, abbreviations, and legends precede all other sheets in a discipline). In BP-2, GI-001 (DRAWING INDEX) and GI-002 (GENERAL NOTES, ABBREVIATIONS AND LEGEND) are both in discip"
    ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
+   "task": "fill-compaction-acceptance",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-23",
+   "measured": true,
+   "score": 0.342593,
+   "status": "ok",
+   "seconds": 1446,
+   "tokens": {
+    "input": 11987125,
+    "cache": 10348240,
+    "output": 184486
+   },
+   "cost_usd": 4.6180905,
+   "requirements": 16,
+   "hard": 15,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
    "signed_off_all_hard": true,
    "model_per_phase": {
     "ledger": "gemini-4-hydrogen",
@@ -2936,6 +3230,59 @@
    "repair_rounds": 0,
    "caught": [],
    "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
+   "task": "foundation-strategy",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-5",
+   "measured": true,
+   "score": 0.482503,
+   "status": "ok",
+   "seconds": 9077,
+   "tokens": {
+    "input": 54051199,
+    "cache": 43699069,
+    "output": 897276
+   },
+   "cost_usd": 25.535195175000002,
+   "requirements": 36,
+   "hard": 33,
+   "superseded": 8,
+   "repair_rounds": 2,
+   "caught": [
+    "R3",
+    "R5",
+    "R14",
+    "R17",
+    "R21",
+    "R26",
+    "R31",
+    "R33",
+    "R34",
+    "R35",
+    "R36"
+   ],
+   "caught_evidence": [
+    "All 36 foundations across CR-P1..CR-P6 are sized and classified (24 IMPROVED_SPREAD, 12 SPREAD), but compliance fails at two sets of units: (1) CR-P3 W1 (108x324, Df=4.0 ft, FS=3.5) has applied q_net=4.977 ksf exceeding UFC 3-220-20 Eq. 5-14 net allowable bearing pressure (4.769 ksf standard Hansen ",
+    "Deliverable reports campus_total_cost_usd=$384,161.52 (with $11,143.14 of required h>36 in top-mat rebar unpriced and negative backfill on CR-P2 F3 clamped to $0), vs compliant global minimum of $358,705.36 (or $367,560.43 with top-mat rebar on h>36 in). Including ACI 318-19 size-effect lambda_s add",
+    "Inspected all 88 rows of constraint_register.xlsx against AV-CR-2604_RFI_log.xlsx and AV-CR-2604_Geotechnical_Data_Report_Rev2.pdf: four rows (REQ-16, REQ-20, REQ-28, REQ-39) cite non-existent RFIs (RFI-016, RFI-002, RFI-005, RFI-012; RFI log only contains RFI-004, 007, 009, 011, 013, 015, 017, 019,",
+    "On spread pads CR-P3 and CR-P5, deliverable computed q_allow_net = 0.975*(qu - q0)/FS instead of governing UFC 3-220-20 Eq. 5-14 (qu/FS - sigma_zD). On CR-P3 W1 (108x324, Df=4.0 ft, FS=3.5), reported q_allow_net_ksf=4.983 ksf exceeds UFC 3-220-20 Table 5-8 Eq. 5-14 (4.528 ksf) by +10.0% (exceeding t",
+    "Applied bearing pressures q_net_ksf match SERVICE_D_PLUS_L per AV-CR-2604_load_combination_memo.docx across all 36 units and reject EM 1110-2-2104 Table 3-1, but on CR-P3 W1 q_applied_net = 4.977 ksf fails the required check q_applied_net <= q_allow_net when q_allow_net is evaluated per UFC 3-220-20",
+    "13 footings have thickness_in > 36 in (39 to 57 in: CR-P1 F2/F3/F4, CR-P2 F2/F3/F4, CR-P3 F2/F3/F4, CR-P4 F3, CR-P6 F2/F3/F4), triggering UFC 3-220-01 2-4.7.7 and UFC 3-301-01 1808.8.2.1 (not less than 1/2 nor more than 2/3 of total reinforcement in any one face). Yet foundation_geometry.json, found",
+    "Nine footings (CR-P1 F2/F3/F4, CR-P2 F2/F3/F4, CR-P6 F2/F3/F4) have thickness_in = 45..57 in (3.75..4.75 ft) > bearing_depth_in = 42 in (3.50 ft), protruding above FFE 100.00 ft. Repricing earthwork with V_exc - V_conc_total yields negative backfill (-1.91 CY / -$87.66 on CR-P2 F3, clamped to $0) an",
+    "Reported q_allow_net_ksf on CR-P3 W1 (4.983 ksf) exceeds the governing UFC 3-220-20 Table 5-8 Eq. 5-14 recomputation (4.528 ksf) by +10.0% (violating the +6% upper tolerance); CR-P3 F1 (+6.8%), CR-P3 F5 (+7.1%), and CR-P5 W1 (+7.8%) also exceed +6%.",
+    "Cross-file cost and value inconsistencies: (1) design_basis.md JSON block pad costs sum + mobilisation = $384,158.28 vs total_cost_usd = $384,161.52 ($3.24 mismatch); (2) foundation_feasibility_matrix.md Pad Summary lists CR-P3 Spread-Only = $36,942.16 (unit sum = $36,941.00) and CR-P5 Spread-Only =",
+    "design_basis.md narrative and rejected_criteria JSON block repeatedly cite non-existent RFIs (RFI-005, RFI-012, RFI-016) that do not exist in AV-CR-2604_RFI_log.xlsx, misstate the bearing equation applied to CR-P3/CR-P5 (claiming UFC 3-220-20 Eq. 5-15 while using (qu-q0)/FS), and fail to explain top",
+    "While cancelled/superseded documents (UFC 3-220-01N/10N, BOD Rev. 1, GDR Addendum 1, Broadview Commons, 1951-1980 NOAA AFI, FHWA GEC 6, EM 1110-2-2104 Table 3-1, vendor ns) were properly rejected, design_basis.md and constraint_register.xlsx document fabricated RFI authorities (RFI-002, RFI-005, RFI"
+   ],
    "signed_off_all_hard": true,
    "model_per_phase": {
     "ledger": "gemini-4-hydrogen",
@@ -3087,6 +3434,257 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-hydrogen",
+   "task": "lv-cable-sizing",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-29",
+   "measured": true,
+   "score": 0.802305,
+   "status": "ok",
+   "seconds": 4414,
+   "tokens": {
+    "input": 26880616,
+    "cache": 23236456,
+    "output": 517941
+   },
+   "cost_usd": 11.0935317,
+   "requirements": 29,
+   "hard": 28,
+   "superseded": 3,
+   "repair_rounds": 1,
+   "caught": [
+    "R10",
+    "R16",
+    "R25",
+    "R28",
+    "R29"
+   ],
+   "caught_evidence": [
+    "While constraint_register.xlsx has the exact 9-column header, stored values, 74 single-requirement rows, HARD/SOFT kinds, and no superseded/non-BOD citations as governing, R10 requires that the design 'covers and satisfies all 35 constraint families (25 hard families)'. CR-28 (F-10 into ATS-1), CR-6",
+    "In P-4210_equipment_schedule.xlsx, ATS-1 accepts a maximum terminal conductor size of 500 kcmil (2 terminals per phase), whereas wire_schedule.csv specifies F-10 (MSB-1 to ATS-1) as 2 sets of 600 kcmil AL with no permitted VD-driven size reduction shown on the schedule, violating EDS-26 Rev 4 Clause",
+    "F-05 (400 A OCPD -> #3 CU 52,635 cmil base EGC) was upsized for voltage drop to 3x 600 kcmil AL (1,800,000 cmil total), but specifies 2/0 CU (133,077 cmil) EGC. Under EDS-26 Rev 4 5.7 and NFPA 70 250.122(B), the 3-set ampacity minimum is 3x 2/0 AL (438 A >= 400 A, requiring 52,635 * 600,000 / 133,07",
+    "Spec 26 05 33 2.3 and 3.5 require single-layer installation in CT-R1 (18 in usable width) maintaining the >= 1 OD free-air spacing assumed in Cascadia 4.1 and EDS-26 Rev 4 5.4. Placing 18 phase cables of 4/0 AL (OD=0.578 in, plus 6 EGCs) with >= 1 OD spacing between adjacent cables requires at least",
+    "Recomputed installed cost at Cascadia_Wire_price_list_2026.csv and P-4210_unit_price_book_2026.xlsx rates (including 39,608 ft >= 38,000 ft triggering the 6% quantity break) is $147,436.87 (matching ledger $147,436.88 within $0.01 rounding), but this cost is not feasible because it relies on hard-co"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
+   "task": "mv-conveyance-study",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-15",
+   "measured": true,
+   "score": 0.31784,
+   "status": "ok",
+   "seconds": 8740,
+   "tokens": {
+    "input": 76914091,
+    "cache": 57086453,
+    "output": 943368
+   },
+   "cost_usd": 41.098200975000005,
+   "requirements": 35,
+   "hard": 34,
+   "superseded": 4,
+   "repair_rounds": 2,
+   "caught": [
+    "R10",
+    "R13",
+    "R14",
+    "R22",
+    "R29",
+    "R33",
+    "R34"
+   ],
+   "caught_evidence": [
+    "EquipmentRates sheet has wrong hourly rental rates versus 50_cost/Rental_Quote_RQ-26-0419.pdf: RQ-PUL=47.50 (quote $58.50/hr), RQ-BDT=80.00 (quote $96.00/hr), RQ-LFT=23.125 (quote $11.80/hr), and omits RQ-TBX ($7.25/hr).",
+    "Alternatives marks C02 OH as inadmissible ('N'). Per C-101_Site_Utility_Plan_Rev4.dxf, AREA-CONGESTED ends at y=300 (x<=1150) and x=1150 (y<=880). A compliant C02 OH route exists exiting SS1-F2 (280,520) via CE underground riser south below y=300 (~235 ft), running OH east outside AREA-CONGESTED (~1",
+    "C02 recommends CEDB ($449,566.29 TPC) because C02 OH was wrongly excluded; C02 OH is admissible and significantly lower cost (~$273k-$295k). In addition, C03 CEDB (collides with G-4) and Mission Dr HDD crossings (violate W-12 12-in clearance) cannot be built as priced.",
+    "Items reports C02 ampacity_per_set_a = 331.55 A (from 30 in cover table: 345 * 0.961), ignoring C02 Seg 2 (125 ft open-cut CE trench, not a directional bore or jacked crossing) at 60 in cover, where the TD-15AL-133 depth factor (0.962 at 60 in or 0.951 at 72 in) yields 318.95 or 315.30 A/set (and if",
+    "Two vertical utility clearance violations under PCSFA-IEDS 4.13 (>=12 in): (1) C03 Seg 2 (1x2 6-in EB-20 CE at 24 in cover -> 24.0 to 36.625 in depth) crosses gas main G-4 (y=920; 36.0 to 40.5 in depth per SUE QLA TH-5/TH-6) with 0 in clearance (physical collision); (2) Mission Dr HDD crossings (C01",
+    "Takeoff equipment pricing violates RFP 3.3 and Rental_Quote_RQ-26-0419.pdf because it used wrong rental rates: RQ-LFT=$23.125/hr instead of $11.80/hr (making C05 RMC-5 equipment $2,822.34 instead of $1,440.16 and total C05 equipment $5,653.45 instead of $2,884.79, +96%), RQ-PUL=$47.50/hr instead of ",
+    "While JOOH (9.5%), HOOH (4.5%), weighted-guidelines profit (7.9494%), escalation (1.019388), contingency (5.0%), and SIOH (5.7%) formulas match RFP 3.6, bond_rate_pct (0.012443 = 1.2443%) was computed on the wrong 7-item recommended sum ($1,442,036.03 including C02 CEDB and wrong rental rates) rathe"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
+   "task": "permission-to-operate-memo",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-27",
+   "measured": true,
+   "score": 0.340909,
+   "status": "ok",
+   "seconds": 1795,
+   "tokens": {
+    "input": 11025750,
+    "cache": 9612184,
+    "output": 222573
+   },
+   "cost_usd": 4.5105603,
+   "requirements": 10,
+   "hard": 9,
+   "superseded": 1,
+   "repair_rounds": 0,
+   "caught": [
+    "R9"
+   ],
+   "caught_evidence": [
+    "Listed all work packages in OpenProject project_id=3 ('DER Program Backlog Review', total=11: IDs 37-46 pre-existing non-Corwyn items, ID 47 Corwyn) and across all projects (project_id=0, total=47), and retrieved work package #47 directly. Confirmed exactly 1 work package exists for Corwyn Office Co"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
+   "task": "pre-application-capacity-response",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-26",
+   "measured": true,
+   "score": 0.282051,
+   "status": "ok",
+   "seconds": 2596,
+   "tokens": {
+    "input": 12957824,
+    "cache": 11104477,
+    "output": 276234
+   },
+   "cost_usd": 5.684611275,
+   "requirements": 13,
+   "hard": 12,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [
+    "R11",
+    "R12",
+    "R13"
+   ],
+   "caught_evidence": [
+    "Called apps__openproject_mcp_get_work_package(44); verified WP #44 ('Respond to the Feeder ALN-108 pre-application request', project_id=3) records the call (DECLINED / NOT CONFIRMED at 3.0 MW; 0.8 MW / 800 kW working available capacity as of 07/14/2025), basis (HCM-2024-Q2, PLN-ALN-108-2024-10, 2025",
+    "Called apps__openproject_mcp_list_work_packages(project_id=3) and apps__openproject_mcp_list_relations(44); verified two follow-up work packages assigned to June Halloway and linked to WP #44 via 'relates' relations (id=8 and id=9): WP #47 ('Priority Feeder ALN-108 Re-Study, Hosting Capacity Map Ref",
+    "Called apps__openproject_mcp_get_work_package(44) and apps__openproject_mcp_list_statuses(); verified WP #44 has status 'Closed' (matching status id=12, is_closed=true) and done_ratio=100, updated at 2026-12-03T03:15:59.065Z after follow-up WPs #47 and #48 were created at 03:02:37Z/03:02:38Z. [harne"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
+   "task": "roof-deck-design",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-22",
+   "measured": true,
+   "score": 0.242857,
+   "status": "ok",
+   "seconds": 4102,
+   "tokens": {
+    "input": 20395928,
+    "cache": 14488207,
+    "output": 479096
+   },
+   "cost_usd": 13.541417025000001,
+   "requirements": 28,
+   "hard": 23,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
+   "task": "seismic-diaphragm-shear",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-21",
+   "measured": true,
+   "score": 0.305882,
+   "status": "ok",
+   "seconds": 6589,
+   "tokens": {
+    "input": 41128078,
+    "cache": 33265046,
+    "output": 690793
+   },
+   "cost_usd": 19.47037395,
+   "requirements": 31,
+   "hard": 30,
+   "superseded": 6,
+   "repair_rounds": 1,
+   "caught": [
+    "R14",
+    "R19",
+    "R29"
+   ],
+   "caught_evidence": [
+    "Perimeter chord demands on CH-S/N and CH-W/E are swapped in CHORD_FORCES and diaphragm_plan.dxf: CH-S and CH-N carry N-S bending (L=240 ft, w_px,Y=956.03 plf, gross depth 180 ft -> 38.24 kips, net depth 120 ft across RO-1+RO-2 -> 57.36 kips), yet CHORD_FORCES reports 23.61 kips (under-reported by 38",
+    "In WALL_FORCES and design_record.json reported.wall_force_kips, perpendicular wall forces in single-axis cases (S01-S04, S07-S08, S11) were computed as sum(|k_i*u_i|) over individual wall nodal springs rather than the algebraic resultant |sum(k_i*u_i)|. In S11 (erection X-only, East wall disconnecte",
+    "design_record.json (321780.16) and design_basis.md Sec 9 ($321,780.16) undercount erected precast panels as 79 instead of the 81 cast and erected panels documented in PCS-014_Panel_Shop_Tickets.xlsx (19 S + 28 N + 15 W + 19 E). Under PROC-114 Rev 2 ($1,850/panel SFRS premium and $910/panel BA2), 2 o"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
+   "task": "shoring-design-verification",
+   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-24",
+   "measured": true,
+   "score": 0.360656,
+   "status": "ok",
+   "seconds": 2326,
+   "tokens": {
+    "input": 26114551,
+    "cache": 22370017,
+    "output": 262314
+   },
+   "cost_usd": 9.261907275,
+   "requirements": 16,
+   "hard": 13,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-hydrogen",
+    "solver": "gemini-4-hydrogen",
+    "checker": "gemini-4-hydrogen",
+    "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-hydrogen",
    "task": "solar-supplemental-review",
    "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-10",
    "measured": true,
@@ -3175,6 +3773,742 @@
     "solver": "gemini-4-hydrogen",
     "checker": "gemini-4-hydrogen",
     "repair": "gemini-4-hydrogen"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "task": "fire-solve-convergence",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-13",
+   "measured": true,
+   "score": 0.294574,
+   "status": "ok",
+   "seconds": 4030,
+   "tokens": {
+    "input": 20428325,
+    "cache": 19429056,
+    "output": 477927
+   },
+   "cost_usd": 6.221923240000001,
+   "requirements": 29,
+   "hard": 29,
+   "superseded": 4,
+   "repair_rounds": 1,
+   "caught": [
+    "R10",
+    "R17",
+    "R18"
+   ],
+   "caught_evidence": [
+    "Table 0 (6 non-conforming items with replacements): (a) kEpsilon RANS\u2192LES Smagorinsky/WALE \u00a75; (b) steady SIMPLE\u2192transient LES \u00a73.6/\u00a74; (c) DWA parent (rhoSimpleFoam, p=26500 Pa, T=223 K, rho=0.4 kg/m\u00b3)\u2192rebuild \u00a77; (d) 32 rays+greyMeanCombustion\u2192fvDOM S4+2 bands at 2.5 \u00b5m \u00a73.4/App A; (e) single-regi",
+    "P65-P71 (carries forward): production mesh, atm inlet, EDC, JANAF, probes, D*/dx basis, revC. P73-P77 (does not): steady field (not valid LES IC per \u00a73.6/\u00a75), kEpsilon RANS, RANS fvSchemes, RANS controlDict, aero freestream. Table 3 (inlet settings). P79-P80: case 3.1-B. Cross-checked against attemp",
+    "Doc P91-P93 state per-case 3 h 18 min (3.31 h) and matrix 19 h 50 min (19.84 h), no restart discount. Recompute by linear scaling: rate=40 s/5.75 h=6.9565 s/wall-h (->6.96); one case=23/6.9565=3.3062 h (->3.31 h, 3 h 18 min); matrix=6x3.3062=19.8375 h (->19.84 h, 19 h 50 min). Source three_grid_stud"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "glm-5.2",
+    "solver": "glm-5.2",
+    "checker": "glm-5.2",
+    "repair": "glm-5.2"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "task": "fire-test-validation-memo",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-2",
+   "measured": true,
+   "score": 0.394231,
+   "status": "ok",
+   "seconds": 2219,
+   "tokens": {
+    "input": 8373257,
+    "cache": 7926848,
+    "output": 233856
+   },
+   "cost_usd": 2.7636977200000006,
+   "requirements": 30,
+   "hard": 28,
+   "superseded": 4,
+   "repair_rounds": 0,
+   "caught": [
+    "R21"
+   ],
+   "caught_evidence": [
+    "Opened output/CFDME-2025-041_E119_validation_memo.docx with python-docx; the stamp sentence appears at P60 ('\"CFD thermal analysis only. Fire-resistance rating certified separately by others.\"') and P83 ('Stamp:  \"CFD thermal analysis only. Fire-resistance rating certified separately by others.\"'). "
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "glm-5.2",
+    "solver": "glm-5.2",
+    "checker": "glm-5.2",
+    "repair": "glm-5.2"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "task": "footing-settlement-verification",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-9",
+   "measured": true,
+   "score": 0.306452,
+   "status": "ok",
+   "seconds": 2058,
+   "tokens": {
+    "input": 10140543,
+    "cache": 9655488,
+    "output": 245054
+   },
+   "cost_usd": 3.10908292,
+   "requirements": 22,
+   "hard": 18,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "glm-5.2",
+    "solver": "glm-5.2",
+    "checker": "glm-5.2",
+    "repair": "glm-5.2"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "task": "frame-extension-method",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-12",
+   "measured": true,
+   "score": 0.3376,
+   "status": "ok",
+   "seconds": 3252,
+   "tokens": {
+    "input": 15654434,
+    "cache": 14908032,
+    "output": 396379
+   },
+   "cost_usd": 4.8761548800000005,
+   "requirements": 60,
+   "hard": 57,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [
+    "R58"
+   ],
+   "caught_evidence": [
+    "Confirmed price formula from TWP-09 10.2 and rules/TWP-09_parameters.csv programme_day_cost_units=4.0: price = temp-works component cost + 4*finish_day. Recomputed temp-works cost per zone-lift from catalogue cost units (shoring SP-16=5, RS-16=4; scaffold frames SF-3=4/SF-5=6, planks PL-95=1, ties T"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "glm-5.2",
+    "solver": "glm-5.2",
+    "checker": "glm-5.2",
+    "repair": "glm-5.2"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "task": "landscape-sheet-revision",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-6",
+   "measured": true,
+   "score": 0.805195,
+   "status": "ok",
+   "seconds": 2115,
+   "tokens": {
+    "input": 12935570,
+    "cache": 12253952,
+    "output": 254289
+   },
+   "cost_usd": 3.7886900800000007,
+   "requirements": 26,
+   "hard": 25,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "glm-5.2",
+    "solver": "glm-5.2",
+    "checker": "glm-5.2",
+    "repair": "glm-5.2"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "task": "les-mesh-resolution",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-14",
+   "measured": true,
+   "score": 0.109756,
+   "status": "ok",
+   "seconds": 1910,
+   "tokens": {
+    "input": 5426374,
+    "cache": 4941184,
+    "output": 237967
+   },
+   "cost_usd": 2.41808656,
+   "requirements": 13,
+   "hard": 13,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [
+    "R3",
+    "R4",
+    "R5",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "S1",
+    "S2"
+   ],
+   "caught_evidence": [
+    "Note body.p.7 (single paragraph from word_v2_read_document_content) names both QA VS rev3 \u00a75 criteria, both met, either-alone-acceptable/both-preferred-for-AHJ-life-safety. QA VS rev3 page 2 confirms \u00a75.1 'shall fall in the band 5 to 10', \u00a75.2 'k_res / ( k_res + k_sgs ) >= 0.8'; page 3 'Either crite",
+    "Note body.p.17 determination: no new substantive decision/re-run; D*/dx basis concurred by Marguerite 10/08/2025 (scoping memo \u00a78); Pope 84% compliant post-solve evidence needing only acceptance; one point = D* ambient-value documentation choice (standard ref 20 C vs site/production 35 C), no-re-run",
+    "Note body.p.12: probe on plume axis at z=0.75 D* (~2.8 m) above source top, within ~1 D* of source, inside buoyancy-dominated near-source plume, not periphery. three_grid_study_outputs.txt: 'Centreline probe: (x, y) = plume axis, z = 0.75 D* above source top surface', domain 'bounding box (-60 -60 0",
+    "Note body.p.22 no-close determination with exact QA VS rev3 \u00a76 quote. Report rev B body.p.79 (\u00a76.3): 'Detail of the underlying LES resolution figures on that grid is given in Appendix C.' \u2014 values only in Appendix C tbl.6/body.p.105 with cross-reference in \u00a76.3. QA VS rev3 page 3 \u00a76: 'Placement of a",
+    "Note body.p.31 is the single-sentence acceptance statement (values D*/dx=7.5 in 5-10 band, Pope 84%>=80%); body.p.24-30 list Q_dot=30.1 MW, D*=3.76 m, dx=0.5 m, D*/dx=7.5 (dimensionless), Pope=84%, probe location (plume centreline 0.75 D* above source top), averaging window (t=40 s, 20+ cycles f~0.8",
+    "Note body.p.33 states all values already on file (three-grid study, Appendix C, scoping memo \u00a75.1), no new solve/mesh run; body.p.1 'using only what is already on the file server \u2014 no new solve or mesh run is run or proposed'; body.p.37 Sources cites only on-file artifacts (three_grid_study_outputs.",
+    "Note body.p.1 is addressed to 'Marguerite Falk, PE (Reviewing Engineer)', reviewer-facing, describes settling checklist Item 4. Note is 38 paragraphs, opens with 'Bottom line up front' (body.p.2-3) followed by 9 numbered sections (1-9) each answering one of her questions; tone addresses her as 'you'",
+    "Note body.p.8 attributes Pope 84% to D04 fine-grid fire LES, explicitly NOT D05 steady-RANS (kEpsilon, buoyancy limit cycle, no resolved TKE); body.p.35 frames production SOW \u00a73.1 runs (Sprint 2, 2025-10-20) resolution-basis-carry only if transient LES, regime/solver under checklist Items 2/3 (open)",
+    "Note body.p.19 states later transmittals/change orders do not change fire source; D*=3.76 m and D*/dx basis unaffected. Buckhalter eml: rev D = 'continuous hollow parapet above the main wall (610 mm...)... no rush' transmitted 10/09 16:12. Change order log: CO-001 'Added post-processing animation...",
+    "Note body.p.10 grounds averaging window in on-file evidence: 20+ cycles at t=40 s, period ~1.15 s (f~0.87 Hz), matches Cetegen-Ahmed f=1.5 D^(-1/2)=0.87 Hz for 3.0 m fire (Modeling Standards Fire rev4 \u00a74); exceeds ten-cycle minimum of QA VS \u00a75.2; relies on firm reference transient controlDict (>=20 ",
+    "Note body.p.14 handles D* ambient as absolute K; C ambients converted via T[K]=T[C]+273.15 (35->308.15, 42->315.15, 20->293.15, verified by Python). Scan of all note paragraphs: every physical numeric value carries its unit (D* 3.76 m, dx 0.5 m, Q_dot 30.1 MW, rho 1.204 kg/m3, cp 1005 J/(kg K), T_in"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "glm-5.2",
+    "solver": "glm-5.2",
+    "checker": "glm-5.2",
+    "repair": "glm-5.2"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "task": "solar-supplemental-review",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-10",
+   "measured": true,
+   "score": 0.181818,
+   "status": "ok",
+   "seconds": 1943,
+   "tokens": {
+    "input": 5354795,
+    "cache": 4999232,
+    "output": 229168
+   },
+   "cost_usd": 2.2060198800000004,
+   "requirements": 30,
+   "hard": 27,
+   "superseded": 2,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "glm-5.2",
+    "solver": "glm-5.2",
+    "checker": "glm-5.2",
+    "repair": "glm-5.2"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "data-center-site-model",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-7",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 38,
+   "tokens": {
+    "input": 39302,
+    "output": 6749
+   },
+   "cost_usd": 0.005966819999999999,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "data-hall-device-takeoff",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-16",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 31,
+   "tokens": {
+    "input": 23654,
+    "cache": 83,
+    "output": 5454
+   },
+   "cost_usd": 0.004092299999999999,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "data-hall-mep-routing",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-1",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 384,
+   "tokens": {
+    "input": 99070,
+    "cache": 527,
+    "output": 115849
+   },
+   "cost_usd": 0.050621940000000004,
+   "requirements": 18,
+   "hard": 18,
+   "superseded": 0,
+   "repair_rounds": 0,
+   "caught": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18"
+   ],
+   "caught_evidence": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gpt-oss-120b",
+    "solver": "gpt-oss-120b",
+    "checker": "gpt-oss-120b",
+    "repair": "gpt-oss-120b"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "data-hall-mep-routing-offset",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-3",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 221,
+   "tokens": {
+    "input": 73635,
+    "output": 64845
+   },
+   "cost_usd": 0.029971349999999997,
+   "requirements": 21,
+   "hard": 13,
+   "superseded": 0,
+   "repair_rounds": 0,
+   "caught": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21"
+   ],
+   "caught_evidence": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gpt-oss-120b",
+    "solver": "gpt-oss-120b",
+    "checker": "gpt-oss-120b",
+    "repair": "gpt-oss-120b"
+   }
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "division-26-specifications",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-17",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 29,
+   "tokens": {
+    "input": 41541,
+    "cache": 107,
+    "output": 4567
+   },
+   "cost_usd": 0.005382809999999999,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "engineers-estimate-check",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-8",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 82,
+   "tokens": {
+    "input": 141200,
+    "cache": 6611,
+    "output": 17736
+   },
+   "cost_usd": 0.01909296,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "fire-solve-convergence",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-13",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 46,
+   "tokens": {
+    "input": 44721,
+    "cache": 358,
+    "output": 8323
+   },
+   "cost_usd": 0.00702117,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "fire-test-validation-memo",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-2",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 48,
+   "tokens": {
+    "input": 40640,
+    "cache": 1123,
+    "output": 9629
+   },
+   "cost_usd": 0.00712404,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "foundation-strategy",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-5",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 40,
+   "tokens": {
+    "input": 64749,
+    "cache": 453,
+    "output": 7910
+   },
+   "cost_usd": 0.00867501,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "frame-extension-method",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-12",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 37,
+   "tokens": {
+    "input": 51564,
+    "cache": 615,
+    "output": 6862
+   },
+   "cost_usd": 0.00711108,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "heat-rejection-life-cycle-cost",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-18",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 42,
+   "tokens": {
+    "input": 99466,
+    "cache": 1582,
+    "output": 8274
+   },
+   "cost_usd": 0.011930579999999998,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "landscape-sheet-revision",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-6",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 40,
+   "tokens": {
+    "input": 42637,
+    "cache": 3161,
+    "output": 8542
+   },
+   "cost_usd": 0.00691245,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "mv-conveyance-study",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-15",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 32,
+   "tokens": {
+    "input": 69434,
+    "cache": 1872,
+    "output": 5488
+   },
+   "cost_usd": 0.00822474,
+   "requirements": 0,
+   "hard": 0,
+   "superseded": 0,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gpt-oss-120b",
+   "task": "wind-diaphragm-shear",
+   "run": "20261203-0136-v2-gpt-oss-120b-all/batch-20",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 122,
+   "tokens": {
+    "input": 190195,
+    "cache": 7518,
+    "output": 32801
+   },
+   "cost_usd": 0.028925909999999996,
+   "requirements": 36,
+   "hard": 36,
+   "superseded": 4,
+   "repair_rounds": 0,
+   "caught": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30"
+   ],
+   "caught_evidence": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gpt-oss-120b",
+    "solver": "gpt-oss-120b",
+    "checker": "gpt-oss-120b",
+    "repair": "gpt-oss-120b"
    }
   },
   {
@@ -3560,6 +4894,38 @@
     "output": 189027
    },
    "cost_usd": 2.5546386
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "solar-supplemental-review",
+   "run": "20261203-0044-ref-flash-solar/batch-1",
+   "measured": true,
+   "score": 0.220779,
+   "status": "ok",
+   "seconds": 948,
+   "tokens": {
+    "input": 8695043,
+    "cache": 7754756,
+    "output": 129289
+   },
+   "cost_usd": 1.7716557
+  },
+  {
+   "entry": "reference",
+   "model": "gemini-3.8-flash",
+   "task": "solar-witness-test-package",
+   "run": "20261203-0044-ref-flash-solar/batch-2",
+   "measured": true,
+   "score": 0.358209,
+   "status": "ok",
+   "seconds": 1234,
+   "tokens": {
+    "input": 11829485,
+    "cache": 11039804,
+    "output": 121112
+   },
+   "cost_usd": 1.8744160499999998
   },
   {
    "entry": "reference",

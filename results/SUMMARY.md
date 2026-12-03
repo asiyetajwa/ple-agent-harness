@@ -9,15 +9,17 @@ One trial per task. Cost is token usage at list prices, cached reads included, f
 | Entry | Model | Measured | Mean score (measured) | Mean score (all 29, unmeasured = 0) | Mean cost per task | Checker signed off all hard | Runs with a catch |
 |---|---|---|---|---|---|---|---|
 | ple-agent-harness | gemini-3.8-flash | 26/29 | 0.278 | 0.249 | $5.12 | 26/26 | 5/26 |
-| ple-agent-harness v2 | claude-opus-5-5 | 22/29 | 0.440 | 0.333 | $35.70 | 12/21 | 12/21 |
+| ple-agent-harness v2 | claude-opus-5-5 | 27/29 | 0.478 | 0.445 | $33.45 | 14/26 | 15/26 |
 | ple-agent-harness v2 | gemini-3.8-flash | 29/29 | 0.263 | 0.263 | $5.84 | 28/29 | 3/29 |
-| ple-agent-harness v2 | gemini-4-hydrogen | 18/29 | 0.463 | 0.287 | $9.97 | 15/18 | 8/18 |
-| reference | gemini-3.8-flash | 25/29 | 0.237 | 0.205 | $3.57 | - | - |
+| ple-agent-harness v2 | gemini-4-hydrogen | 29/29 | 0.466 | 0.466 | $11.26 | 22/29 | 15/29 |
+| ple-agent-harness v2 | glm-5.2 | 7/29 | 0.347 | 0.084 | $3.63 | 4/7 | 4/7 |
+| ple-agent-harness v2 | gpt-oss-120b | 14/29 | 0.000 | 0.000 | $0.01 | 0/3 | 3/3 |
+| reference | gemini-3.8-flash | 27/29 | 0.241 | 0.225 | $3.44 | - | - |
 
 ## Head to head on tasks both entries measured
 
 - **ple-agent-harness on gemini-3.8-flash**: 24 tasks. Ours 0.273, reference 0.241 (+0.032); ours higher on 13, equal on 6, lower on 5. Mean cost per task: ours $5.26, reference $3.67.
-- **ple-agent-harness v2 on gemini-3.8-flash**: 25 tasks. Ours 0.255, reference 0.237 (+0.018); ours higher on 8, equal on 6, lower on 11. Mean cost per task: ours $6.12, reference $3.57.
+- **ple-agent-harness v2 on gemini-3.8-flash**: 27 tasks. Ours 0.258, reference 0.241 (+0.017); ours higher on 9, equal on 6, lower on 12. Mean cost per task: ours $5.95, reference $3.44.
 
 ## Across models
 
@@ -25,16 +27,20 @@ ple-agent-harness v2 and the kit's reference entry on each model, all 29 dev tas
 
 | Entry | Model | Measured | Mean score (all, unmeasured = 0) | Mean score (measured) | Mean cost per task | Cost for all tasks | Pareto |
 |---|---|---|---|---|---|---|---|
-| ple-agent-harness v2 | claude-opus-5-5 | 22/29 | 0.333 | 0.440 | $35.70 | $1035 | yes |
-| ple-agent-harness v2 | gemini-4-hydrogen | 18/29 | 0.287 | 0.463 | $9.97 | $289 | yes |
+| ple-agent-harness v2 | gemini-4-hydrogen | 29/29 | 0.466 | 0.466 | $11.26 | $327 | yes |
+| ple-agent-harness v2 | claude-opus-5-5 | 27/29 | 0.445 | 0.478 | $33.45 | $970 |  |
 | ple-agent-harness v2 | gemini-3.8-flash | 29/29 | 0.263 | 0.263 | $5.84 | $169 | yes |
-| reference | gemini-3.8-flash | 25/29 | 0.205 | 0.237 | $3.57 | $104 | yes |
+| ple-agent-harness v2 | glm-5.2 | 7/29 | 0.084 | 0.347 | $3.63 | $105 |  |
+| ple-agent-harness v2 | gpt-oss-120b | 14/29 | 0.000 | 0.000 | $0.01 | $0 | yes |
+| reference | gemini-3.8-flash | 27/29 | 0.225 | 0.241 | $3.44 | $100 | yes |
 
-Paired with ple-agent-harness v2 on claude-opus-5-5, on the tasks both measured:
+Paired with ple-agent-harness v2 on gemini-4-hydrogen, on the tasks both measured:
 
-- ple-agent-harness v2 on gemini-4-hydrogen: 16 tasks, 0.410 against 0.422 (-0.011, standard error 0.101).
-- ple-agent-harness v2 on gemini-3.8-flash: 22 tasks, 0.276 against 0.440 (-0.164, standard error 0.066).
-- reference on gemini-3.8-flash: 20 tasks, 0.264 against 0.438 (-0.174, standard error 0.073).
+- ple-agent-harness v2 on claude-opus-5-5: 27 tasks, 0.478 against 0.435 (+0.042, standard error 0.065).
+- ple-agent-harness v2 on gemini-3.8-flash: 29 tasks, 0.263 against 0.466 (-0.202, standard error 0.051).
+- ple-agent-harness v2 on glm-5.2: 7 tasks, 0.347 against 0.476 (-0.128, standard error 0.091).
+- ple-agent-harness v2 on gpt-oss-120b: 14 tasks, 0.000 against 0.433 (-0.433, standard error 0.073).
+- reference on gemini-3.8-flash: 27 tasks, 0.241 against 0.473 (-0.232, standard error 0.055).
 
 ![Mean score against mean cost per task, one point per entry and model](score-vs-cost.svg)
 
@@ -103,11 +109,11 @@ Paired with ple-agent-harness v2 on claude-opus-5-5, on the tasks both measured:
 | roof-deck-design | 0.300 | $39.77 | 78 | 92 / 83 / 7 | 0 | - | yes | ok |
 | fill-compaction-acceptance | 0.685 | $11.64 | 36 | 45 / 31 / 7 | 1 | - | yes | ok |
 | shoring-design-verification | 0.451 | $49.87 | 48 | 27 / 23 / 7 | 0 | - | yes | ok |
-| emergency-spillway-check | - | - | - | - | - | - | - | not run |
-| pre-application-capacity-response | - | - | - | - | - | - | - | not run |
-| permission-to-operate-memo | - | - | - | - | - | - | - | not run |
-| backfeed-energization-reply | - | - | - | - | - | - | - | not run |
-| lv-cable-sizing | - | - | - | - | - | - | - | not run |
+| emergency-spillway-check | 0.270 | $38.14 | 64 | 33 / 25 / 6 | 0 | - | yes | ok |
+| pre-application-capacity-response | 0.308 | $22.82 | 45 | 26 / 20 / 5 | 1 | R3, R18, R19, R20 | no | ok |
+| permission-to-operate-memo | 0.727 | $17.68 | 51 | 34 / 29 / 4 | 0 | R28, R29, R30, R31, R33 | no | ok |
+| backfeed-energization-reply | 1.000 | $9.95 | 44 | 31 / 23 / 4 | 1 | R26, R27, R28, R29, R31 | no | ok |
+| lv-cable-sizing | 0.920 | $29.25 | 79 | 91 / 86 / 6 | 0 | - | yes | ok |
 
 ### ple-agent-harness v2 on gemini-3.8-flash
 
@@ -151,7 +157,7 @@ Paired with ple-agent-harness v2 on claude-opus-5-5, on the tasks both measured:
 | fire-test-validation-memo | 0.447 | $6.16 | 54 | 23 / 22 / 3 | 1 | - | yes | ok |
 | data-hall-mep-routing-offset | 0.952 | $16.63 | 99 | 27 / 23 / 0 | 1 | - | yes | ok |
 | eor-review-corrections | 0.303 | $12.25 | 71 | 23 / 18 / 8 | 1 | R7 | yes | ok |
-| foundation-strategy | - | - | - | - | - | - | - | not run |
+| foundation-strategy | 0.483 | $25.54 | 151 | 36 / 33 / 8 | 2 | R3, R5, R14, R17, R21, R26, R31, R33, R34, R35, R36 | yes | ok |
 | landscape-sheet-revision | 0.675 | $8.54 | 35 | 17 / 15 / 6 | 1 | R15 | yes | ok |
 | data-center-site-model | 1.000 | $2.16 | 27 | 26 / 25 / 3 | 0 | - | yes | ok |
 | engineers-estimate-check | 0.348 | $6.98 | 46 | 16 / 14 / 2 | 1 | R3, R4, R5, R12, R14 | yes | ok |
@@ -161,12 +167,80 @@ Paired with ple-agent-harness v2 on claude-opus-5-5, on the tasks both measured:
 | frame-extension-method | 0.356 | $3.97 | 45 | 41 / 38 / 3 | 0 | - | yes | ok |
 | fire-solve-convergence | 0.341 | $4.75 | 37 | 23 / 22 / 7 | 0 | - | yes | ok |
 | les-mesh-resolution | 0.317 | $3.57 | 26 | 13 / 12 / 2 | 0 | - | yes | ok |
-| mv-conveyance-study | - | - | - | - | - | - | - | not run |
+| mv-conveyance-study | 0.318 | $41.10 | 146 | 35 / 34 / 4 | 2 | R10, R13, R14, R22, R29, R33, R34 | no | ok |
 | data-hall-device-takeoff | 0.209 | $14.96 | 118 | 34 / 25 / 1 | 0 | R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30 | no | ok |
 | division-26-specifications | 0.306 | $28.77 | 135 | 28 / 27 / 10 | 2 | R4, R5, R6, R8, R9, R12, R21, R22, R28, S2 | no | ok |
 | heat-rejection-life-cycle-cost | 0.371 | $25.95 | 154 | 35 / 31 / 9 | 1 | R16, R18, R26, R28, R29, R31, R33, R34, R35 | yes | ok |
 | cooling-water-flush-plan | 0.297 | $15.05 | 92 | 0 / 0 / 0 | 0 | - | yes | ok |
 | wind-diaphragm-shear | 0.257 | $5.15 | 61 | 32 / 29 / 6 | 0 | - | yes | ok |
+| seismic-diaphragm-shear | 0.306 | $19.47 | 110 | 31 / 30 / 6 | 1 | R14, R19, R29 | yes | ok |
+| roof-deck-design | 0.243 | $13.54 | 68 | 28 / 23 / 5 | 0 | - | yes | ok |
+| fill-compaction-acceptance | 0.343 | $4.62 | 24 | 16 / 15 / 5 | 0 | - | yes | ok |
+| shoring-design-verification | 0.361 | $9.26 | 39 | 16 / 13 / 5 | 0 | - | yes | ok |
+| emergency-spillway-check | 0.703 | $7.61 | 34 | 19 / 17 / 1 | 0 | - | yes | ok |
+| pre-application-capacity-response | 0.282 | $5.68 | 43 | 13 / 12 / 3 | 0 | R11, R12, R13 | no | ok |
+| permission-to-operate-memo | 0.341 | $4.51 | 30 | 10 / 9 / 1 | 0 | R9 | no | ok |
+| backfeed-energization-reply | 1.000 | $4.68 | 40 | 13 / 12 / 1 | 1 | R2, R8 | no | ok |
+| lv-cable-sizing | 0.802 | $11.09 | 74 | 29 / 28 / 3 | 1 | R10, R16, R25, R28, R29 | yes | ok |
+
+### ple-agent-harness v2 on glm-5.2
+
+| Task | Score | Cost | Minutes | Ledger (req / hard / superseded) | Repair rounds | Checker caught | Signed off all hard | Status |
+|---|---|---|---|---|---|---|---|---|
+| data-hall-mep-routing | - | - | - | - | - | - | - | not run |
+| fire-test-validation-memo | 0.394 | $2.76 | 37 | 30 / 28 / 4 | 0 | R21 | no | ok |
+| data-hall-mep-routing-offset | - | - | - | - | - | - | - | not run |
+| eor-review-corrections | - | - | - | - | - | - | - | not run |
+| foundation-strategy | - | - | - | - | - | - | - | not run |
+| landscape-sheet-revision | 0.805 | $3.79 | 35 | 26 / 25 / 3 | 0 | - | yes | ok |
+| data-center-site-model | - | - | - | - | - | - | - | not run |
+| engineers-estimate-check | - | - | - | - | - | - | - | not run |
+| footing-settlement-verification | 0.306 | $3.11 | 34 | 22 / 18 / 3 | 0 | - | yes | ok |
+| solar-supplemental-review | 0.182 | $2.21 | 32 | 30 / 27 / 2 | 0 | - | yes | ok |
+| solar-witness-test-package | - | - | - | - | - | - | - | not run |
+| frame-extension-method | 0.338 | $4.88 | 54 | 60 / 57 / 3 | 0 | R58 | yes | ok |
+| fire-solve-convergence | 0.295 | $6.22 | 67 | 29 / 29 / 4 | 1 | R10, R17, R18 | no | ok |
+| les-mesh-resolution | 0.110 | $2.42 | 32 | 13 / 13 / 3 | 0 | R3, R4, R5, R8, R9, R10, R11, R12, R13, S1, S2 | no | ok |
+| mv-conveyance-study | - | - | - | - | - | - | - | not run |
+| data-hall-device-takeoff | - | - | - | - | - | - | - | not run |
+| division-26-specifications | - | - | - | - | - | - | - | not run |
+| heat-rejection-life-cycle-cost | - | - | - | - | - | - | - | not run |
+| cooling-water-flush-plan | - | - | - | - | - | - | - | not run |
+| wind-diaphragm-shear | - | - | - | - | - | - | - | not run |
+| seismic-diaphragm-shear | - | - | - | - | - | - | - | not run |
+| roof-deck-design | - | - | - | - | - | - | - | not run |
+| fill-compaction-acceptance | - | - | - | - | - | - | - | not run |
+| shoring-design-verification | - | - | - | - | - | - | - | not run |
+| emergency-spillway-check | - | - | - | - | - | - | - | not run |
+| pre-application-capacity-response | - | - | - | - | - | - | - | not run |
+| permission-to-operate-memo | - | - | - | - | - | - | - | not run |
+| backfeed-energization-reply | - | - | - | - | - | - | - | not run |
+| lv-cable-sizing | - | - | - | - | - | - | - | not run |
+
+### ple-agent-harness v2 on gpt-oss-120b
+
+| Task | Score | Cost | Minutes | Ledger (req / hard / superseded) | Repair rounds | Checker caught | Signed off all hard | Status |
+|---|---|---|---|---|---|---|---|---|
+| data-hall-mep-routing | 0.000 | $0.05 | 6 | 18 / 18 / 0 | 0 | R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18 | no | ok |
+| fire-test-validation-memo | 0.000 | $0.01 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| data-hall-mep-routing-offset | 0.000 | $0.03 | 4 | 21 / 13 / 0 | 0 | R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21 | no | ok |
+| eor-review-corrections | - | - | - | - | - | - | - | not run |
+| foundation-strategy | 0.000 | $0.01 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| landscape-sheet-revision | 0.000 | $0.01 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| data-center-site-model | 0.000 | $0.01 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| engineers-estimate-check | 0.000 | $0.02 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| footing-settlement-verification | - | - | - | - | - | - | - | not run |
+| solar-supplemental-review | - | - | - | - | - | - | - | not run |
+| solar-witness-test-package | - | - | - | - | - | - | - | not run |
+| frame-extension-method | 0.000 | $0.01 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| fire-solve-convergence | 0.000 | $0.01 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| les-mesh-resolution | - | - | - | - | - | - | - | not run |
+| mv-conveyance-study | 0.000 | $0.01 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| data-hall-device-takeoff | 0.000 | $0.00 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| division-26-specifications | 0.000 | $0.01 | 0 | 0 / 0 / 0 | - | - | - | ok |
+| heat-rejection-life-cycle-cost | 0.000 | $0.01 | 1 | 0 / 0 / 0 | - | - | - | ok |
+| cooling-water-flush-plan | - | - | - | - | - | - | - | not run |
+| wind-diaphragm-shear | 0.000 | $0.03 | 2 | 36 / 36 / 4 | 0 | R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30 | no | ok |
 | seismic-diaphragm-shear | - | - | - | - | - | - | - | not run |
 | roof-deck-design | - | - | - | - | - | - | - | not run |
 | fill-compaction-acceptance | - | - | - | - | - | - | - | not run |
@@ -190,8 +264,8 @@ Paired with ple-agent-harness v2 on claude-opus-5-5, on the tasks both measured:
 | data-center-site-model | 1.000 | $2.01 | 23 | - | - | - | - | ok |
 | engineers-estimate-check | 0.130 | $1.27 | 13 | - | - | - | - | ok |
 | footing-settlement-verification | - | - | - | - | - | - | - | not run |
-| solar-supplemental-review | - | - | - | - | - | - | - | not run |
-| solar-witness-test-package | - | - | - | - | - | - | - | not run |
+| solar-supplemental-review | 0.221 | $1.77 | 16 | - | - | - | - | ok |
+| solar-witness-test-package | 0.358 | $1.87 | 21 | - | - | - | - | ok |
 | frame-extension-method | - | - | - | - | - | - | - | not run |
 | fire-solve-convergence | 0.326 | $1.01 | 22 | - | - | - | - | ok |
 | les-mesh-resolution | 0.110 | $0.70 | 13 | - | - | - | - | ok |
