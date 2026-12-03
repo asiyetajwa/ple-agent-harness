@@ -16,11 +16,11 @@
    "model": "claude-opus-5-5",
    "measured": 29,
    "of": 29,
-   "mean_measured": 0.5454436206896551,
-   "mean_all": 0.5454436206896551,
-   "mean_cost": 33.06781811724138,
-   "signed_off": "16/29",
-   "caught": "16/29"
+   "mean_measured": 0.5450604827586207,
+   "mean_all": 0.5450604827586207,
+   "mean_cost": 34.46204171034483,
+   "signed_off": "17/29",
+   "caught": "15/29"
   },
   {
    "entry": "ple-agent-harness v2",
@@ -38,22 +38,22 @@
    "model": "gemini-4-hydrogen",
    "measured": 29,
    "of": 29,
-   "mean_measured": 0.46221777586206897,
-   "mean_all": 0.4622177758620689,
-   "mean_cost": 11.263245080172414,
+   "mean_measured": 0.4568438275862069,
+   "mean_all": 0.4568438275862069,
+   "mean_cost": 11.239661406465517,
    "signed_off": "22/29",
-   "caught": "15/29"
+   "caught": "14/29"
   },
   {
    "entry": "ple-agent-harness v2",
    "model": "glm-5.2",
-   "measured": 25,
+   "measured": 28,
    "of": 29,
-   "mean_measured": 0.21670516,
-   "mean_all": 0.18681479310344826,
-   "mean_cost": 8.0864763408,
-   "signed_off": "8/24",
-   "caught": "18/24"
+   "mean_measured": 0.22581514285714285,
+   "mean_all": 0.21802841379310345,
+   "mean_cost": 9.565736142857142,
+   "signed_off": "9/26",
+   "caught": "20/26"
   },
   {
    "entry": "ple-agent-harness v2",
@@ -1000,33 +1000,23 @@
    "entry": "ple-agent-harness v2",
    "model": "claude-opus-5-5",
    "task": "cooling-water-flush-plan",
-   "run": "20261202-2243-v2-claude-opus-5-5-all/batch-19",
+   "run": "20261203-0457-v2-claude-opus-5-5-retry/batch-7",
    "measured": true,
-   "score": 0.35,
+   "score": 0.338889,
    "status": "ok",
-   "seconds": 3721,
+   "seconds": 7602,
    "tokens": {
-    "input": 16105889,
-    "cache": 12330268,
-    "output": 390253
+    "input": 35530397,
+    "cache": 27415155,
+    "output": 619918
    },
-   "cost_usd": 25.3735976,
-   "requirements": 95,
-   "hard": 90,
-   "superseded": 10,
-   "repair_rounds": 2,
-   "caught": [
-    "R8",
-    "R56",
-    "R71",
-    "R85"
-   ],
-   "caught_evidence": [
-    "Unzipped submission.zip to /tmp/.harness/check/r8 and read the stage column of flush_plan.csv (52 rows, 7 distinct: CHEM_CLEAN, DRAIN_RINSE, FINAL_FILL, HOLD, HYDRO, INITIAL_FLUSH, PASSIVATE), chemistry_plan.csv (40 rows, 3 distinct: CHEM_CLEAN, FINAL_FILL, PASSIVATE) and schedule.csv (100 rows, 7 d",
-    "The DRAIN_RINSE rows of C4, C5, C6, C7 and C8 are all routed SEWER (36100.4, 38884.2, 25504.1, 28601.7 and 24726.6 gal). 23 25 16 cl.3.7 says a stream containing a constituent with an SW-03 local limit it cannot meet shall be hauled. SW-03 local limits are instantaneous maxima: Cu 1.0, Zn 1.0 mg/L. ",
-    "$53,471 is only reached by sewering about 153,800 gal of Cu/Zn-bearing rinse effluent that cl.3.7 requires to be hauled ($168 vs $9.40 per kgal). A compliant plan would cost more, so this is not a minimum subject to the constraints, and the hard failure in R56 withholds O.",
-    "Same scan of the stage columns. flush_plan.csv, chemistry_plan.csv and schedule.csv all give non_token=[], and the union over the files gives 'unresolvable = 0'. So no stage token is unresolvable and no circuit loses a family over a stage token. [harness: the excerpt is not in the output of any comm"
-   ],
+   "cost_usd": 50.342359,
+   "requirements": 83,
+   "hard": 80,
+   "superseded": 9,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
    "signed_off_all_hard": true,
    "model_per_phase": {
     "ledger": "claude-opus-5-5",
@@ -1140,38 +1130,32 @@
    "entry": "ple-agent-harness v2",
    "model": "claude-opus-5-5",
    "task": "data-hall-mep-routing-offset",
-   "run": "20261202-2243-v2-claude-opus-5-5-all/batch-3",
+   "run": "20261203-0457-v2-claude-opus-5-5-retry/batch-3",
    "measured": true,
    "score": 0.0,
    "status": "ok",
-   "seconds": 4957,
+   "seconds": 6536,
    "tokens": {
-    "input": 11675285,
-    "cache": 7581493,
-    "output": 485766
+    "input": 14554286,
+    "cache": 7294667,
+    "output": 628655
    },
-   "cost_usd": 27.606786600000003,
-   "requirements": 46,
+   "cost_usd": 43.0705094,
+   "requirements": 47,
    "hard": 39,
    "superseded": 3,
    "repair_rounds": 2,
    "caught": [
-    "R12",
-    "R22",
-    "R33",
-    "R37",
-    "R39",
+    "R20",
+    "R43",
     "R44"
    ],
    "caught_evidence": [
-    "Racks (94, bbox-matched to my own A-601 layout), columns, CRAHs, PDUs, floor and containment match. But the in-aisle sprinkler heads are not where F-101 draws them. I decoded F-101.png pixels and calibrated on columns A1/B1 (189 px per 7200 mm); the ceiling heads come out within 30 mm of nominal. Th",
-    "104 heads total, 94 ceiling at 3024.6 and 10 in-aisle at 1890. But I decoded the F-101.png pixels (ceiling heads scale to within 30 mm of nominal) and the drawn in-aisle heads are at x=2281,4252,6228,7828,10876,13256,15028,16842,18662,20476. The model has 2290,4310,6290,8760,10940,12960,14860,16840,",
-    "Per-pair axis gaps between every tray and busway segment bbox: CT-1-01 (x -341.5..341.5, y 11800..12470) and BW-1-01 (x -64..64, y 12470..13200) are 0 mm apart and share z -182/-202..-55. The deliverable's own Pset says MinSeparationToBusway 0.0 and reconciliation.json admits the exception. Every ot",
-    "Centreline lengths are tray 51.09 m, busway 75.13 m and CHW 77.27 m. Every row run covers 100 % of its row (coverage 1.000 everywhere) but only 80 % is required. Trimming each row run to about 82 % would save roughly 4 m per run, about 15 % of each service, so the routes are not as short as practica",
-    "The PDU diagnostic is wrong. The script computes PDU_H-(zc-OD_ins/2) = 1959-(-562.55), which measures to the bottom of the pipe insulation. The nearest CHW surface is the insulation top at -397.45, so the clearance is 1959+397.45 = 2356.45 mm ('PDU top 1959 to CHW insulation top 2356.45'). Sprinkler",
-    "reconciliation.json exists, is valid JSON and has 30 entries covering all 7 sheets. It does not list every numeric note: grep for '914|1200 CLEAR|1330' returns 0. The M-101 in-row CRAH 914 mm service clearance and the A-101 '1200 CLEAR' cold-aisle note (actual 1330) are missing. The F-101 coverage-t"
+    "Count 104 is correct (94 ceiling at +3025 + 10 in-aisle at +1890), but positions differ from F-101. Zoomed F-101: in rows y=16250/18750/21250/23750 the 7th head is drawn at ~x 17350 (about 1250 from the cut-out wall at 18600), not 16250; there is no head at 16250 in those rows. F-101 coverage table ",
+    "No Drop/Tap/Termination elements and no short drop segments: census shows only the 16 long service runs (5 tray, 5 busway, 6 CHW).",
+    "reconciliation.json exists, valid JSON, 27 entries, but only one F-101 entry. It leaves out F-101 numeric notes: coverage-check max distance from wall 2300, the 1500 column keep-out (head relocated) and the spacing/coverage table. These are the notes behind the head relocations the model gets wrong."
    ],
-   "signed_off_all_hard": false,
+   "signed_off_all_hard": true,
    "model_per_phase": {
     "ledger": "claude-opus-5-5",
     "solver": "claude-opus-5-5",
@@ -3590,27 +3574,23 @@
    "entry": "ple-agent-harness v2",
    "model": "gemini-4-hydrogen",
    "task": "landscape-sheet-revision",
-   "run": "20261202-2243-v2-gemini-4-hydrogen-all/batch-6",
+   "run": "20261203-0743-v2-gemini-4-hydrogen-export/batch-6",
    "measured": true,
-   "score": 0.675325,
+   "score": 0.5194805,
    "status": "ok",
-   "seconds": 2098,
+   "seconds": 1891,
    "tokens": {
-    "input": 18079770,
-    "cache": 14107541,
-    "output": 202622
+    "input": 23032820,
+    "cache": 20317380,
+    "output": 209501
    },
-   "cost_usd": 8.536074074999998,
-   "requirements": 17,
-   "hard": 15,
-   "superseded": 6,
-   "repair_rounds": 1,
-   "caught": [
-    "R15"
-   ],
-   "caught_evidence": [
-    "While Memo Section 5.2 correctly establishes the 12/23/2026 NRS 278.360 deadline (2 yrs from 12/23/2024 NFM-24-0118 recordation), refutes the Title Officer (03/14/2028) and Senior Planner (03/14/2026) errors, cites the 12/30/2024 EOT jurisdictional denial, and flags the written confirmation owed to "
-   ],
+   "cost_usd": 7.852147537499999,
+   "requirements": 15,
+   "hard": 13,
+   "superseded": 8,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
    "signed_off_all_hard": true,
    "model_per_phase": {
     "ledger": "gemini-4-hydrogen",
@@ -3618,7 +3598,11 @@
     "checker": "gemini-4-hydrogen",
     "repair": "gemini-4-hydrogen"
    },
-   "trials": 1
+   "trial_scores": [
+    0.675,
+    0.364
+   ],
+   "trials": 2
   },
   {
    "entry": "ple-agent-harness v2",
@@ -4613,6 +4597,31 @@
   {
    "entry": "ple-agent-harness v2",
    "model": "glm-5.2",
+   "task": "heat-rejection-life-cycle-cost",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-18",
+   "measured": true,
+   "score": 0.335714,
+   "status": "ok",
+   "seconds": 16185,
+   "tokens": {
+    "input": 102018844,
+    "cache": 97451392,
+    "output": 1603328
+   },
+   "cost_usd": 27.092270879999997,
+   "requirements": 89,
+   "hard": 84,
+   "superseded": 7,
+   "repair_rounds": null,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": null,
+   "model_per_phase": null,
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
    "task": "landscape-sheet-revision",
    "run": "20261203-0136-v2-glm-5.2-all/batch-6",
    "measured": true,
@@ -4684,6 +4693,44 @@
     "Note body.p.19 states later transmittals/change orders do not change fire source; D*=3.76 m and D*/dx basis unaffected. Buckhalter eml: rev D = 'continuous hollow parapet above the main wall (610 mm...)... no rush' transmitted 10/09 16:12. Change order log: CO-001 'Added post-processing animation...",
     "Note body.p.10 grounds averaging window in on-file evidence: 20+ cycles at t=40 s, period ~1.15 s (f~0.87 Hz), matches Cetegen-Ahmed f=1.5 D^(-1/2)=0.87 Hz for 3.0 m fire (Modeling Standards Fire rev4 \u00a74); exceeds ten-cycle minimum of QA VS \u00a75.2; relies on firm reference transient controlDict (>=20 ",
     "Note body.p.14 handles D* ambient as absolute K; C ambients converted via T[K]=T[C]+273.15 (35->308.15, 42->315.15, 20->293.15, verified by Python). Scan of all note paragraphs: every physical numeric value carries its unit (D* 3.76 m, dx 0.5 m, Q_dot 30.1 MW, rho 1.204 kg/m3, cp 1005 J/(kg K), T_in"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "glm-5.2",
+    "solver": "glm-5.2",
+    "checker": "glm-5.2",
+    "repair": "glm-5.2"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "task": "lv-cable-sizing",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-29",
+   "measured": true,
+   "score": 0.262338,
+   "status": "ok",
+   "seconds": 11166,
+   "tokens": {
+    "input": 75370628,
+    "cache": 71340288,
+    "output": 1240772
+   },
+   "cost_usd": 21.08951312,
+   "requirements": 40,
+   "hard": 38,
+   "superseded": 3,
+   "repair_rounds": 1,
+   "caught": [
+    "R4",
+    "R12",
+    "R30"
+   ],
+   "caught_evidence": [
+    "Tray circuits F-04,F-08,F-12,F-13 are all in shared tray CT-R1 (4 circuits x 3 conductors = 12 CCC). EDS-26 5.4 requires kt=1+0.06(N-3) with N=current-carrying conductors in the tray=12, so kt=1.54. The deliverable used N=3 (ccc=3, kt=1.0), giving 337.9/172.4 A. With correct N=12 the ampacities are ",
+    "NFPA 70 Table 250.122 (copper) by OCPD rating requires #2 AWG (66371 cmil) at 350 A. F-04 and F-12 (OCPD 350 A) list egc_size=3 (52634 cmil), smaller than the #2 required. All other circuits' EGC are >= the table base, and the VD-ratio upsized branches (B-01..B-08,B-18,F-05) check out.",
+    "EDS-26 5.4 tray ampacity uses kt=1+0.06(N-3) with N = current-carrying conductors in the shared tray. The four tray circuits share CT-R1 so N=12 (kt=1.54), but the deliverable used N=3 (kt=1.0), producing 337.9/172.4 A instead of the correct 272.3/138.9 A. The deliverable's tray ampacity values are "
    ],
    "signed_off_all_hard": false,
    "model_per_phase": {
@@ -4789,6 +4836,48 @@
     "Ran apps__openproject_mcp_get_work_package for WP #44: status 'Closed' and done_ratio 100 (shown in observed). Ran apps__openproject_mcp_list_statuses: the status list includes {\"id\":12,\"name\":\"Closed\",\"is_closed\":true,\"is_default\":false,\"position\":12}, confirming status id 12 'Closed' has is_closed"
    ],
    "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "glm-5.2",
+    "solver": "glm-5.2",
+    "checker": "glm-5.2",
+    "repair": "glm-5.2"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "glm-5.2",
+   "task": "roof-deck-design",
+   "run": "20261203-0136-v2-glm-5.2-all/batch-22",
+   "measured": true,
+   "score": 0.307143,
+   "status": "ok",
+   "seconds": 12204,
+   "tokens": {
+    "input": 47834331,
+    "cache": 44181632,
+    "output": 1408571
+   },
+   "cost_usd": 17.49691948,
+   "requirements": 35,
+   "hard": 34,
+   "superseded": 7,
+   "repair_rounds": 2,
+   "caught": [
+    "R11",
+    "R15",
+    "R20",
+    "R22",
+    "R27"
+   ],
+   "caught_evidence": [
+    "Read DesignBasis sheet; recomputed PF=0.7*0.9*1.0*1.1*63=43.66, GAMMA=0.13*63+14=22.19, W_SEISMIC=18+0.2*43.66=26.73, Cs=0.44*1.25/3.25=0.1692 (within [0.11,0.22]), Fpx=0.1692*1154.8=195.4. EOR cl6.1 confirms qh=0.00256*1.04*1.0*0.85*1.0*115^2=29.93; cl6.2.1 a=12.8; cl7.1 SDS=0.44 IE=1.25 R=3.25; LA",
+    "Read Drifts sheet (4 rows) and recomputed per EOR cl5.4 with hb=pf/gamma=1.968: MEP-PH-1 W leeward hd(120)=4.70 peak=104.3; SCR-N S windward 0.75*hd(163.67)=4.03 peak=89.5; PARAPET N windward 0.75*hd(180)=4.20>hc=1.532 truncated peak=hc*gamma=34.0; RTU-1 E windward 0.75*hd(204)=4.42 peak=98.2. All p",
+    "Independent check (R20.shear_demand) gives S08=1101 plf at G'=37.8 with opening frame members included per LAT 7.2; 18g 36/9 ns=4 phi_d*Sn=0.70*1485=1040 plf; 1101 > 1040 FAILS. My model without opening frames gives 942 (close to deliverable 937), but opening frame redistribution raises shear at sti",
+    "DesignBasis DIAPHRAGM_CLASS=semi-rigid; Diaphragm sheet max defl 1.123 in (S08). design_basis.md states classification computed: max diaphragm defl 1.12 < 2*storey drift (2*1.33=2.67 min) so semi-rigid; allowable storey drift RC III = 0.015*32 = 5.76 in. Computed not assumed. [harness: the excerpt i",
+    "CalcSummary reports governing_scenario S02 with shear_demand 937/capacity 1040. IC re-analysis gives max shear 1101 plf (S08), exceeding 1040 capacity. Governing scenario should be S08 (D/C=1101/1040=1.06 > gravity D/C=0.91). Reported shear demand 937 does not match re-analysis 1101."
+   ],
+   "signed_off_all_hard": true,
    "model_per_phase": {
     "ledger": "glm-5.2",
     "solver": "glm-5.2",
