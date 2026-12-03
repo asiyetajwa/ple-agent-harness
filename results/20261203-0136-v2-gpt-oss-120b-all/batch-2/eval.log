@@ -1,0 +1,46 @@
+rubric and checks-judge tasks are judged by claude-opus-5-5 at http://localhost:4743/v1 (JUDGE_* to change)
+building ple-agent-harness ...
+attempt 1: 1 task(s), 1 at a time; Harbor writes /mnt/ple-out/47002442346-2/attempt1/harbor.log (tail -f it to follow)
+
+task                       score  status
+fire-test-validation-memo  0.000  ok (48 s)
+
+ple-agent-harness (google-cloud/gpt-oss-120b): 0.000 over 1 task(s)
+results: /mnt/ple-out/47002442346-2/results.json
+
+artifacts: 1 task(s) in /mnt/ple-out/47002442346-2/artifacts
+artifacts/: 0 of 29 dev tasks usable, 1 empty, 28 missing
+  REFUSED  no dev task in artifacts/ has usable artifacts (see each task's reasons)
+  warning  28 of 29 dev tasks have no folder and count 0: data-hall-mep-routing, data-hall-mep-routing-offset, eor-review-corrections, foundation-strategy, landscape-sheet-revision and 23 more
+  missing  data-hall-mep-routing
+  empty    fire-test-validation-memo  (0 file(s), 0.0 MiB)
+           refused: nothing to grade: no file under files/ and no final_message.md
+  missing  data-hall-mep-routing-offset
+  missing  eor-review-corrections
+  missing  foundation-strategy
+  missing  landscape-sheet-revision
+  missing  data-center-site-model
+  missing  engineers-estimate-check
+  missing  footing-settlement-verification
+  missing  solar-supplemental-review
+  missing  solar-witness-test-package
+  missing  frame-extension-method
+  missing  fire-solve-convergence
+  missing  les-mesh-resolution
+  missing  mv-conveyance-study
+  missing  data-hall-device-takeoff
+  missing  division-26-specifications
+  missing  heat-rejection-life-cycle-cost
+  missing  cooling-water-flush-plan
+  missing  wind-diaphragm-shear
+  missing  seismic-diaphragm-shear
+  missing  roof-deck-design
+  missing  fill-compaction-acceptance
+  missing  shoring-design-verification
+  missing  emergency-spillway-check
+  missing  pre-application-capacity-response
+  missing  permission-to-operate-memo
+  missing  backfeed-energization-reply
+  missing  lv-cable-sizing
+the server would refuse these artifacts (the REFUSED lines above)
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /mnt/ple-out/47002442346-2`
