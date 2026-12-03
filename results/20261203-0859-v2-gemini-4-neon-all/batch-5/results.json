@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-4-neon",
+  "score": 0.50625,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T11:01:39Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "foundation-strategy",
+      "score": 0.50625,
+      "reward": 0.50625,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 6828,
+      "trial": "attempt1/jobs/dev/foundation-strategy__CG9G6dT",
+      "tokens": {
+        "input": 19897816,
+        "cache": 16458946,
+        "output": 422494
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
