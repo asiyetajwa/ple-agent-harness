@@ -53,6 +53,14 @@ jobs:
       batches: ${{ steps.b.outputs.batches }}
       stamp: ${{ steps.b.outputs.stamp }}
     steps:
+      - uses: actions/checkout@v5
+      - name: Refuse models outside the GCP credits
+        run: |
+          # Brian's order (2026-12-03): only Google's own Gemini models, which the GCP credits cover. Partner models on
+          # Vertex (Claude, GLM, gpt-oss, Llama) are Marketplace purchases billed to a card; no run may call one.
+          M="${{ inputs.model }}"; M="${M#google-cloud/}"
+          if [ -z "$M" ]; then M=$(sed -n 's#^model_api: google-cloud/##p' "${{ inputs.entry }}/submission.yaml"); fi
+          case "$M" in gemini-*) echo "model $M: covered by the credits" ;; *) echo "::error::$M is not a Gemini model; runs are limited to credit-covered models"; exit 1 ;; esac
       - id: b
         run: |
           set -euo pipefail

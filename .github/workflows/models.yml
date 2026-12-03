@@ -44,6 +44,10 @@ jobs:
           ids = [m["id"] for m in json.load(urllib.request.urlopen(urllib.request.Request("http://localhost:4000/v1/models", headers={"Authorization": f"Bearer {key}"})))["data"]]
           out = {}
           for m in ids:
+              # only Google's Gemini models: partner models on Vertex are Marketplace purchases billed to a card
+              if not m.startswith("gemini-"):
+                  out[m] = {"ok": None, "skipped": "not credit-covered"}
+                  continue
               body = json.dumps({"model": m, "max_tokens": 64, "messages": [{"role": "user", "content": "Reply with the single word: ready"}]}).encode()
               t0 = time.time()
               try:

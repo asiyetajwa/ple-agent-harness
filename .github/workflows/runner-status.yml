@@ -1,0 +1,26 @@
+name: Runner status
+
+# What is executing on the self-hosted machines: containers, and any eval or model-proxy process left by a cancelled
+# run. Reads only; calls no model and stops nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ple-dev, ple-dev-2]
+    runs-on: [self-hosted, "${{ matrix.runner }}"]
+    timeout-minutes: 10
+    steps:
+      - name: Containers and leftover processes
+        run: |
+          echo "host $(hostname), $(date -u +%FT%TZ)"; uptime
+          echo "== docker ps"; docker ps --format 'table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Names}}'
+          n=$(docker ps -q | wc -l); echo "running containers: $n"
+          echo "== eval and model-proxy processes"
+          pgrep -af 'eval/run.py|litellm|model_proxy|harbor' | grep -v pgrep || echo "none"
