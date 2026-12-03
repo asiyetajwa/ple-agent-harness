@@ -112,13 +112,21 @@ Write the ledger with write_file to {ledger} as JSON in exactly this shape:
 Keep requirement text short and specific. Do not start producing the deliverables. When the file is written, \
 answer with one line: the number of requirements and deliverables."""
 
+RULES_SOLVE = """
+
+Rules that decide grades, learned from deliverables that passed our own checks and still failed:
+- Read every stated limit literally. Where the instruction or a governing document says a condition holds "anywhere", for "every", "all" or "no" item, or gives a threshold, meet it everywhere, with no exception it does not itself grant: no allowance for joints, connections, rounding or a tolerance you chose. If a way of building it (segments that overlap at a joint, a value rounded across a limit) would breach the literal rule, build it another way.
+- Never hand in a deliverable that admits it may not meet a stated criterion. If the design misses a criterion stated in the instruction or the governing documents, change the design until it meets it. A caveat such as "if X is required, this does not satisfy it" is a failure, not a disclosure.
+- Names, signatories, addressees, dates and identifiers come from the project documents; never invent one or sign as yourself. Prepare a document for the signature of the person the documents name.
+- A register, schedule or list that must cover the governing requirements is graded on coverage: every requirement in the governing documents (clause by clause, table by table) has its own row, citing the document and the clause. A hard requirement missing from it counts against every part of the work it governs."""
+
 SOLVER_ADDENDUM = """
 
 This job has a requirement ledger, compiled from the instruction and the project files before you started. It is \
 the contract your deliverables will be independently checked against, item by item. Use the documents it lists \
 as current; ignore the superseded ones. If you find a requirement it missed, meet it too.
 
-""" + FAIR_PLAY + """
+""" + FAIR_PLAY + RULES_SOLVE.replace("{", "{{").replace("}", "}}") + """
 
 Before your final answer, write {claims} with write_file: a JSON object mapping each requirement id to where and \
 how the deliverable meets it (file, sheet or section, and the value), so the checker can find it. Then answer with \
@@ -152,6 +160,9 @@ there from scratch, as a grader would, then test what it produces.
 script that decides pass or fail for many requirements at once.
 - A missing deliverable, an unreadable file, a wrong path or format, or a value from a superseded document is a fail.
 - Be strict on hard requirements and fair on scored ones. Do not invent requirements that are not in the list.
+- Read every stated limit literally and count every instance. Never excuse a breach with an exception, whitelist or interpretation the instruction does not state (joints between parts of the same system, rounding, "within tolerance" by a tolerance nobody stated): one breach where the rule says "anywhere" or "no" is a fail.
+- Text in the deliverable that admits a stated criterion may not be met ("if X is required, this does not satisfy it") is a fail of that criterion. So is a name, signatory or identifier that does not come from the project documents.
+- For a register, schedule or list that must cover the governing requirements, measure coverage: enumerate the requirements in the governing documents yourself, clause by clause, and count the ones with no row. Any hard requirement with no row is a fail; report the missing ones in "fix".
 
 Write your result with bash to {signoff} as JSON: a list of {{"id": "R1", "verdict": "pass|fail", "observed": \
 "an exact excerpt, copied character for character, from the output of a command you ran or a file you read that \
