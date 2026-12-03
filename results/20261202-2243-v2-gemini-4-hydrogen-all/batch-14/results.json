@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-4-hydrogen",
+  "score": 0.317073,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T00:00:43Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "les-mesh-resolution",
+      "score": 0.317073,
+      "reward": 0.317073,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 1553,
+      "trial": "attempt1/jobs/dev/les-mesh-resolution__vornsVL",
+      "tokens": {
+        "input": 8516495,
+        "cache": 7505765,
+        "output": 198579
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
