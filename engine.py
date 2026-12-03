@@ -215,7 +215,9 @@ TOOLS = [
         timeout_sec={
             "type": "integer",
             "description": (
-                "Stop the command after this many seconds (default 120)."
+                "Stop the command after this many seconds (default 300, at most"
+                " 600). Give long solvers, optimisers and searches the time they"
+                " need, or make them faster; a timed-out command shows nothing."
             ),
         },
     ),
@@ -1617,7 +1619,12 @@ class Agent:
           return f"error: no tool named {name!r}; use mcp_find"
       if name in self.mcp:
         server, t = self.mcp[name]
-        return clip(await server.call(t["name"], args))
+        out = clip(await server.call(t["name"], args))
+        # a session may keep what tools showed (serve.Boxed), so an app's answer can count as evidence
+        seen = getattr(self.session, "saw", None)
+        if seen is not None:
+          seen(f"{name} {json.dumps(args)[:400]}", out)
+        return out
       if name == "mcp_find":
         return self.find_mcp(str(args.get("query", "")))
       handler = {
@@ -1658,7 +1665,7 @@ class Agent:
         else posixpath.join(self.session.workdir, path)
     )
 
-  async def bash(self, command: str, timeout_sec: int = 120) -> str:
+  async def bash(self, command: str, timeout_sec: int = 300) -> str:
     """Executes `command` with bash in the task container.
 
     Args:
@@ -1674,7 +1681,7 @@ class Agent:
     if left is not None:
       cap = min(cap, max(1, int(left - self.finish_margin)))
     result = await self.session.exec(
-        command, taskbridge.positive_int(timeout_sec, 120, cap)
+        command, taskbridge.positive_int(timeout_sec, 300, cap)
     )
     note = " (timed out)" if result.get("timed_out") else ""
     return (

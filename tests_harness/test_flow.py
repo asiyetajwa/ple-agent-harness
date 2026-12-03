@@ -130,9 +130,10 @@ def test_governor_stops_when_repair_does_not_help():
 
 
 def test_unreached_items_are_not_signed_off():
-  # R1 is never reached: it is not signed off, and nothing is rewritten for it
-  s, out, calls = run_case([[{"id": "R2", "verdict": "pass", "observed": "Units: kNm, m"}]])
-  assert [c[0] for c in calls] == ["ledger", "solver", "derive", "checker"]
+  # R1 is never reached: the checker gets one more pass at it, and if that does not reach it either, it is not
+  # signed off and nothing is rewritten for it
+  s, out, calls = run_case([[{"id": "R2", "verdict": "pass", "observed": "Units: kNm, m"}], []])
+  assert [c[0] for c in calls] == ["ledger", "solver", "derive", "checker", "checker-evidence"]
   assert json.loads(s.files["/tmp/.harness/record.json"])["record"]["signoff"]["open_hard"] == ["R1"]
 
 
@@ -196,8 +197,12 @@ def test_sweep_adds_what_unread_files_impose():
 
 
 def test_unaccounted_ignores_known_outputs_and_data():
-  ledger = {"documents": {"current": ["specs/spec_rev_B.pdf"]}, "requirements": [{"source": "memo_02.eml p1"}]}
-  files = ["./specs/spec_rev_B.pdf", "./mail/memo_02.eml", "./output/x.xlsx", "./raw/run.bin", "./dwg/A-101.png"]
+  # listing a current document is not reading it: only a requirement that cites it, or a superseded entry, counts
+  ledger = {"documents": {"current": ["specs/spec_rev_B.pdf", "dwg/A-101.png"],
+                          "superseded": [{"file": "spec_rev_A.pdf"}]},
+            "requirements": [{"source": "memo_02.eml p1"}, {"source": "spec_rev_B.pdf 3.2"}]}
+  files = ["./specs/spec_rev_B.pdf", "./specs/spec_rev_A.pdf", "./mail/memo_02.eml", "./output/x.xlsx",
+           "./raw/run.bin", "./dwg/A-101.png"]
   assert serve.unaccounted(files, ledger) == ["dwg/A-101.png"]
 
 
@@ -213,3 +218,10 @@ def test_derivation_cannot_open_the_deliverables():
   except serve.taskbridge.TaskError:
     pass
   assert asyncio.run(box.exec("ls /app/inputs"))["exit_code"] == 0
+
+
+def test_app_tool_output_counts_as_evidence():
+  capture = []
+  b = serve.Boxed(FakeSession(), 0, False, capture)
+  b.saw('openproject_get_work_package {"id": 44}', "status: On hold, assignee: Lena")
+  assert capture == [('openproject_get_work_package {"id": 44}', "status: On hold, assignee: Lena")]

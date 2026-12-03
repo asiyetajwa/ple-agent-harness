@@ -68,8 +68,8 @@ def spent_usd() -> float:
 LEDGER_UNTIL = 0.10
 SWEEP_SHARE = 0.04
 SOLVER_UNTIL = 0.55
-DERIVE_SHARE = 0.10
-CHECK_SHARE = 0.10  # each check pass
+DERIVE_SHARE = 0.15
+CHECK_SHARE = 0.15  # each check pass
 FINAL_MARGIN_SEC = 240
 
 FAIR_PLAY = (
@@ -101,7 +101,8 @@ geometry, a test passes), else "review".
 5. If the instruction asks questions or asks for a determination (approve or not, what governs, what must be settled, which items are wrong), each question is a hard requirement of its own: "the deliverable answers <question> correctly, from the governing documents". Never write an answer into the ledger: not "the memo concludes X can \
 proceed", but "the memo decides whether X can proceed and states every condition that stands in the way". The ledger \
 is written before the work, and a requirement that already holds the answer turns the check into a formality.
-6. List every deliverable with its exact path and format.
+6. List every deliverable with its exact path and format. Copy word for word the instruction's sentences naming who the deliverable is from, for whose signature, to whom, and its date: these are hard requirements too.
+7. Be complete rather than brief: one requirement per governing statement (a limit, value, method, condition or choice a current document imposes on the work), document by document. A job with many documents has many requirements; a short ledger means unread documents.
 
 Write the ledger with write_file to {ledger} as JSON in exactly this shape:
 {{"deliverables": [{{"path": "...", "format": "...", "what": "..."}}],
@@ -118,7 +119,11 @@ Rules that decide grades, learned from deliverables that passed our own checks a
 - Read every stated limit literally. Where the instruction or a governing document says a condition holds "anywhere", for "every", "all" or "no" item, or gives a threshold, meet it everywhere, with no exception it does not itself grant: no allowance for joints, connections, rounding or a tolerance you chose. If a way of building it (segments that overlap at a joint, a value rounded across a limit) would breach the literal rule, build it another way.
 - Never hand in a deliverable that admits it may not meet a stated criterion. If the design misses a criterion stated in the instruction or the governing documents, change the design until it meets it. A caveat such as "if X is required, this does not satisfy it" is a failure, not a disclosure.
 - Names, signatories, addressees, dates and identifiers come from the project documents; never invent one or sign as yourself. Prepare a document for the signature of the person the documents name.
-- A register, schedule or list that must cover the governing requirements is graded on coverage: every requirement in the governing documents (clause by clause, table by table) has its own row, citing the document and the clause. A hard requirement missing from it counts against every part of the work it governs."""
+- Never accept the record's own status. Before any determination, list every status the decision relies on (complete, passed, approved, accepted, confirmed, issued, compliant, signed off) and trace each to its primary source: the drawing, schedule, calculation, test record or field record. Recompute it from that source. A status the primary data contradicts, or that you cannot confirm from it, stands in the way and is named as such. Projects are built with defects the paperwork hides; finding them is the job.
+- Where a criterion's governing input is missing, out of date, or not for the thing tested (another material, another location, another revision), the answer is "not shown", with the route the governing procedure gives for that case. Never pass a criterion on a proxy, an assumption or a similar case.
+- For every computed quantity, use the input the governing standard or document names (which cell size, which test, which load case, which revision), say why it is that one, and compute the plausible alternative too. If the alternative changes the answer, the stricter governing reading wins unless a document says otherwise.
+- A register, schedule or list that must cover the governing requirements is graded on coverage: every requirement in the governing documents (clause by clause, table by table) has its own row, citing the document and the clause. A hard requirement missing from it counts against every part of the work it governs. Build it from the documents, not from memory or the ledger: walk every current governing document clause by clause and give a row to every clause that states a limit, value, method or choice the work relies on, and to every constant your calculations take from a document. Fill toward the row limit the instruction sets, hard limits first. In each row name exactly one document, as the identifier and revision printed on it (not a file path or a description), and the clause label exactly as the document prints it; every number in the row must appear in that clause. Superseded, rejected or for-information documents never get a row; record them where the instruction says.
+- A template is filled exactly as given: the same sheets, columns and headers, in the same order. Extra material goes in the narrative deliverable, not in added sheets."""
 
 SOLVER_ADDENDUM = """
 
@@ -162,9 +167,10 @@ script that decides pass or fail for many requirements at once.
 - Be strict on hard requirements and fair on scored ones. Do not invent requirements that are not in the list.
 - Read every stated limit literally and count every instance. Never excuse a breach with an exception, whitelist or interpretation the instruction does not state (joints between parts of the same system, rounding, "within tolerance" by a tolerance nobody stated): one breach where the rule says "anywhere" or "no" is a fail.
 - Text in the deliverable that admits a stated criterion may not be met ("if X is required, this does not satisfy it") is a fail of that criterion. So is a name, signatory or identifier that does not come from the project documents.
-- For a register, schedule or list that must cover the governing requirements, measure coverage: enumerate the requirements in the governing documents yourself, clause by clause, and count the ones with no row. Any hard requirement with no row is a fail; report the missing ones in "fix".
+- For a determination (approve or not, can proceed or not, compliant or not), search for the record that would flip it: every status it relies on, traced to its primary source and recomputed. A status taken from the record without that trace is a fail. So is a criterion passed on a proxy or an input that is not the governing one.
+- For a register, schedule or list that must cover the governing requirements, measure coverage: enumerate the requirements in the governing documents yourself, clause by clause, and count the ones with no row. Any hard requirement with no row is a fail; report the missing ones in "fix". Check its precision with a script too: each row names one document by its own identifier, each cited clause exists in that document, and each number in the row appears in the clause's text; rows citing superseded documents are a fail.
 
-Write your result with bash to {signoff} as JSON: a list of {{"id": "R1", "verdict": "pass|fail", "observed": \
+Write your result with bash to {signoff} as JSON, and rewrite the file after every few requirements so the verdicts reached so far survive if your time runs out. The file holds a list of {{"id": "R1", "verdict": "pass|fail", "observed": \
 "an exact excerpt, copied character for character, from the output of a command you ran or a file you read that \
 shows the deciding value or text", "evidence": "what you ran or read and what it showed, with numbers", "fix": "for a \
 fail: exactly what must change"}} with one entry per requirement you were given. The harness checks every pass in \
@@ -273,9 +279,12 @@ DOC_EXT = (".pdf", ".docx", ".doc", ".xlsx", ".xlsm", ".xls", ".csv", ".md", ".t
 
 def unaccounted(files: list[str], ledger: dict[str, Any]) -> list[str]:
   """Document-like project files the ledger neither lists as current or superseded nor cites as a source."""
+  # A current document counts as read only when a requirement cites it: naming it in the document list or the
+  # notes is not reading it (the gemini-4-neon run skipped the sweep on 12 tasks that way).
   docs = ledger.get("documents") or {}
-  known = " ".join([json.dumps(docs), json.dumps(ledger.get("requirements") or []),
-                    json.dumps(ledger.get("deliverables") or []), str(ledger.get("notes") or "")])
+  known = " ".join([json.dumps(docs.get("superseded") or []),
+                    json.dumps([r.get("source", "") for r in ledger.get("requirements") or [] if isinstance(r, dict)]),
+                    json.dumps(ledger.get("deliverables") or [])])
   out = []
   for f in files:
     f = f.removeprefix("./")
@@ -360,6 +369,10 @@ class Boxed:
     if self._capture is not None:
       self._capture.append((f"read_file {path}", data[:2_000_000].decode("utf-8", "replace")))
     return data
+
+  def saw(self, what: str, output: str) -> None:
+    if self._capture is not None:
+      self._capture.append((what, output))
 
   def __getattr__(self, name: str) -> Any:
     if name == "final_message":
@@ -555,7 +568,8 @@ class Run:
       results.update(rows)
       for r in todo:  # an item the checker never reached is not signed off
         results.setdefault(r["id"], {"id": r["id"], "verdict": "unchecked", "evidence": "", "fix": ""})
-      unverified = [r for r in todo if results[r["id"]].get("verdict") == "unverified"]
+      # an item the checker did not evidence, or did not reach before its time ran out, gets one more pass
+      unverified = [r for r in todo if results[r["id"]].get("verdict") in ("unverified", "unchecked")]
       await self.note("evidence", label=label, attempt=attempt, checked=len(rows), unverified=len(unverified),
                       excerpts=len(capture))
       attempt += 1
