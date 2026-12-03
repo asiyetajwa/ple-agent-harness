@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/glm-5.2",
+  "score": 0.394231,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T03:36:15Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "fire-test-validation-memo",
+      "score": 0.394231,
+      "reward": 0.394231,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2219,
+      "trial": "attempt1/jobs/dev/fire-test-validation-memo__7qEyHUW",
+      "tokens": {
+        "input": 8373257,
+        "cache": 7926848,
+        "output": 233856
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
