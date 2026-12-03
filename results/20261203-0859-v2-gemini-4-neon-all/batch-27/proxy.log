@@ -1,0 +1,310 @@
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+Downloading soundfile (1.3MiB)
+Downloading uvloop (3.8MiB)
+Downloading google-cloud-aiplatform (9.0MiB)
+Downloading openai (1.6MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading google-genai (1.2MiB)
+Downloading cryptography (4.3MiB)
+Downloading pynacl (1.3MiB)
+Downloading aiohttp (1.8MiB)
+Downloading litellm (15.8MiB)
+Downloading grpcio (7.1MiB)
+Downloading pyroscope-io (3.3MiB)
+Downloading numpy (16.1MiB)
+Downloading polars-runtime-32 (47.6MiB)
+Downloading granian (5.0MiB)
+ Downloaded soundfile
+ Downloaded google-genai
+ Downloaded pynacl
+ Downloaded aiohttp
+ Downloaded pydantic-core
+ Downloaded openai
+ Downloaded pyroscope-io
+ Downloaded uvloop
+ Downloaded cryptography
+ Downloaded granian
+ Downloaded grpcio
+ Downloaded google-cloud-aiplatform
+ Downloaded numpy
+ Downloaded litellm
+ Downloaded polars-runtime-32
+Installed 125 packages in 112ms
+INFO:     Started server process [3636]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:4626 (Press CTRL+C to quit)
+
+[1;37m#------------------------------------------------------------#[0m
+[1;37m#                                                            #[0m
+[1;37m#            'This product would be better if...'             #[0m
+[1;37m#        https://github.com/BerriAI/litellm/issues/new        #[0m
+[1;37m#                                                            #[0m
+[1;37m#------------------------------------------------------------#[0m
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+
+
+[32mLiteLLM: Proxy initialized with Config, Set models:[0m
+[32m    gemini-4-argon[0m
+[32m    gemini-4-carbon[0m
+[32m    gemini-4-neon[0m
+[32m    gemini-4-hydrogen[0m
+[32m    gemini-3.8-flash[0m
+[32m    gemini-3.1-pro-preview[0m
+[32m    claude-opus-5-5[0m
+[32m    gpt-oss-120b[0m
+[32m    glm-5.2[0m
+[32m    gemma-4-26b[0m
+[32m    llama-4-maverick[0m
+INFO:     127.0.0.1:42932 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42948 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     172.19.0.2:54490 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:54882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:55730 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:42366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:37488 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:44948 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:53504 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:41128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:43714 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:40716 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:37366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:57700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:45452 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:54920 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:49932 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:58238 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:48470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:59616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:36948 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:39412 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:44762 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:40224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:60658 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:60670 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:59144 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:42244 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:60270 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:48134 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:36014 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:36020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:48454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:43514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:33880 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:52334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:47318 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:59262 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:57086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:57096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:32944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:42590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:51320 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:39106 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:40004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:35424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:49326 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:49342 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:51236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:54946 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:51404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:40096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:60846 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m11:55:16 - LiteLLM Proxy:ERROR[0m: proxy_server.py:7405 - litellm.proxy.proxy_server.async_data_generator(): Exception occured - litellm.Timeout: Connection timed out. Timeout passed=1800, time taken=1800.002 seconds
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/llms/custom_httpx/aiohttp_transport.py", line 61, in map_aiohttp_exceptions
+    yield
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/llms/custom_httpx/aiohttp_transport.py", line 320, in handle_async_request
+    response = await self._make_aiohttp_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/llms/custom_httpx/aiohttp_transport.py", line 298, in _make_aiohttp_request
+    response = await client_session.request(**request_kwargs).__aenter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.SocketTimeoutError: Timeout on reading data from socket
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/llms/custom_httpx/http_handler.py", line 646, in post
+    response = await self.client.send(req, stream=stream)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/httpx/_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/httpx/_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/httpx/_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/httpx/_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/llms/custom_httpx/aiohttp_transport.py", line 319, in handle_async_request
+    with map_aiohttp_exceptions():
+  File "/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/llms/custom_httpx/aiohttp_transport.py", line 75, in map_aiohttp_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: Timeout on reading data from socket
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/proxy/proxy_server.py", line 7310, in async_data_generator
+    async for chunk in stream_iterator:
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/proxy/utils.py", line 2679, in async_post_call_streaming_iterator_hook
+    async for chunk in current_response:
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/proxy/utils.py", line 1653, in _wrap_streaming_iterator_with_enrichment
+    async for chunk in gen:
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/proxy/hooks/responses_id_security.py", line 286, in async_post_call_streaming_iterator_hook
+    async for chunk in response:
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/router.py", line 2199, in __anext__
+    return await self._async_generator.__anext__()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/router.py", line 2204, in stream_with_fallbacks
+    async for item in model_response:
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/litellm_core_utils/streaming_handler.py", line 2317, in __anext__
+    self._handle_stream_fallback_error(e)
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/litellm_core_utils/streaming_handler.py", line 2404, in _handle_stream_fallback_error
+    raise mapped_exception
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/litellm_core_utils/streaming_handler.py", line 2090, in __anext__
+    await self.fetch_stream()
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/litellm_core_utils/streaming_handler.py", line 2073, in fetch_stream
+    self.completion_stream = await self.make_call(
+                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py", line 2824, in make_call
+    response = await client.post(
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/litellm_core_utils/logging_utils.py", line 297, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/setup-uv-cache/archive-v0/nl7Np1v-F3sgNTzT/lib/python3.11/site-packages/litellm/llms/custom_httpx/http_handler.py", line 675, in post
+    raise litellm.Timeout(
+litellm.exceptions.Timeout: litellm.Timeout: Connection timed out. Timeout passed=1800, time taken=1800.002 seconds
+INFO:     172.19.0.2:55798 - "POST /v1/chat/completions HTTP/1.1" 408 Request Timeout
+INFO:     172.19.0.2:55428 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:37456 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:56232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:48486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:55316 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:40464 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:57688 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:52372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:33428 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:55830 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:52984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:52990 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:55918 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:58428 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:52910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:56750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:44292 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:44296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:51608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:51622 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:56614 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:33670 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:37062 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:42362 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:54670 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:45708 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:45716 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:59326 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:59334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:52852 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:45688 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:38994 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:39000 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:45212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:45228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:60098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:49746 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:56786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:35998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:36014 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:46670 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:49930 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:49938 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:49950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:59634 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:59644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:58688 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:34848 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:38866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:38008 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:60280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:52638 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:35314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:36878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:48712 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:41434 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:56044 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:37008 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:38494 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:38510 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:46266 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:46278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:42792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:41584 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:41590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:44868 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:50056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:42760 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:42774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:52796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:55054 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:55056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:57822 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:39600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:35082 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:58700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:53058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:44500 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:44506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:50422 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:33122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:46894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:38698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:56676 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:56682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:45892 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:43838 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:54536 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:44526 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:58588 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:37082 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:37092 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:37104 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:50120 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:33942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:51112 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.19.0.2:57016 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.18.0.2:49700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.18.0.2:34900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
