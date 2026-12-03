@@ -1,9 +1,13 @@
 name: Runner status
 
 # What is executing on the self-hosted machines: containers, and any eval or model-proxy process left by a cancelled
-# run. Reads only; calls no model and stops nothing.
+# run. Calls no model. With stop_proxy, ends model proxies left by earlier jobs (only the kit's litellm on its config).
 on:
   workflow_dispatch:
+    inputs:
+      stop_proxy:
+        description: "Stop model proxies left by earlier jobs"
+        default: "false"
 
 permissions:
   contents: read
@@ -24,3 +28,8 @@ jobs:
           n=$(docker ps -q | wc -l); echo "running containers: $n"
           echo "== eval and model-proxy processes"
           pgrep -af 'eval/run.py|litellm|model_proxy|harbor' | grep -v pgrep || echo "none"
+      - name: Stop leftover model proxies
+        if: inputs.stop_proxy == 'true'
+        run: |
+          for p in $(pgrep -f 'litellm --config .*/kit/model_proxy/config.yaml' || true); do echo "stopping $p: $(ps -o args= -p "$p" | cut -c1-120)"; kill "$p" 2>/dev/null || true; done
+          sleep 3; pgrep -af 'litellm --config .*/kit/model_proxy/config.yaml' || echo "no model proxy running"
