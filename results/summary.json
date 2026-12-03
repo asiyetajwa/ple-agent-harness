@@ -46,6 +46,17 @@
   },
   {
    "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "measured": 23,
+   "of": 29,
+   "mean_measured": 0.49057321739130433,
+   "mean_all": 0.3890753103448276,
+   "mean_cost": 18.067864141304348,
+   "signed_off": "20/23",
+   "caught": "10/23"
+  },
+  {
+   "entry": "ple-agent-harness v2",
    "model": "glm-5.2",
    "measured": 28,
    "of": 29,
@@ -3989,6 +4000,866 @@
     "solver": "gemini-4-hydrogen",
     "checker": "gemini-4-hydrogen",
     "repair": "gemini-4-hydrogen"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "cooling-water-flush-plan",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-19",
+   "measured": true,
+   "score": 0.313889,
+   "status": "ok",
+   "seconds": 7409,
+   "tokens": {
+    "input": 26335254,
+    "cache": 19793962,
+    "output": 738793
+   },
+   "cost_usd": 33.6748653,
+   "requirements": 41,
+   "hard": 39,
+   "superseded": 7,
+   "repair_rounds": 1,
+   "caught": [
+    "R10",
+    "R12"
+   ],
+   "caught_evidence": [
+    "Although constraint_register.csv has exact required columns and 0 rows citing superseded/cancelled/non-adopted documents, direct comparison with raw Rev C DXF modelspace text shows 5 rows misattribute circuits to the wrong drawing sheets: CR-068a (M-PID-101 Rev C) omits C7; CR-068d (M-PID-104 Rev C)",
+    "While flush_plan.csv, chemistry_plan.csv, schedule.csv, and resources.json are internally consistent with independent recomputation to <0.00004% (0.2 gal) and $0.00, MOP.md line 14 reports total savings from the 6 rinse cascades as 32,066.5 gal, whereas the actual sum of the 6 declared cascades in f"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "data-center-site-model",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-7",
+   "measured": true,
+   "score": 1.0,
+   "status": "ok",
+   "seconds": 2279,
+   "tokens": {
+    "input": 4121158,
+    "cache": 3733682,
+    "output": 224388
+   },
+   "cost_usd": 5.0883003,
+   "requirements": 29,
+   "hard": 28,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "data-hall-device-takeoff",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-16",
+   "measured": true,
+   "score": 0.347826,
+   "status": "ok",
+   "seconds": 8341,
+   "tokens": {
+    "input": 24910034,
+    "cache": 19191317,
+    "output": 469149
+   },
+   "cost_usd": 27.072083550000002,
+   "requirements": 30,
+   "hard": 23,
+   "superseded": 2,
+   "repair_rounds": 0,
+   "caught": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30"
+   ],
+   "caught_evidence": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "data-hall-mep-routing",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-1",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 4460,
+   "tokens": {
+    "input": 8600667,
+    "cache": 6142440,
+    "output": 345224
+   },
+   "cost_usd": 13.474407,
+   "requirements": 22,
+   "hard": 19,
+   "superseded": 0,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "data-hall-mep-routing-offset",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-3",
+   "measured": true,
+   "score": 0.0,
+   "status": "ok",
+   "seconds": 7722,
+   "tokens": {
+    "input": 19512912,
+    "cache": 14880192,
+    "output": 554553
+   },
+   "cost_usd": 24.4484838,
+   "requirements": 35,
+   "hard": 28,
+   "superseded": 1,
+   "repair_rounds": 2,
+   "caught": [
+    "R13",
+    "R15",
+    "R35"
+   ],
+   "caught_evidence": [
+    "All 16 CRAHs (4 perimeter 1200x900x2000 + 12 in-row) match A-601, but all 4 PDUs (PDU-01..04) are modelled as 900 x 900 x 2000 mm instead of the A-601 POWER DISTRIBUTION UNIT SCHEDULE dimensions of 762 x 813 mm footprint and 1959 mm height (off by 138 mm W, 87 mm D, 41 mm H; this also shifts PDU-02 ",
+    "Although 104 heads (94 ceiling + 10 under-CAC) are present, (1) all 10 under-containment heads are placed at deflector Z=+1974.6 mm instead of +1890.0 mm (110 mm below the +2000 mm roof underside) explicitly dimensioned on A-301 Detail 3 ('IN-AISLE HEAD +1890'); and (2) ceiling head SPR-C064 is plac",
+    "Reviewed output/reconciliation.json against all seven source PNG sheets and found multiple factual errors: (1) fabricated A-301 datum conflict (+3800/+3774.6 mm does not appear on A-301, which shows +3050 mm soffit); (2) wrong PDU size (900x900x2000 mm vs A-601's 762x813x1959 mm); (3) wrong under-CA"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "division-26-specifications",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-17",
+   "measured": true,
+   "score": 0.325596,
+   "status": "ok",
+   "seconds": 6840,
+   "tokens": {
+    "input": 40050427,
+    "cache": 35019811,
+    "output": 543817
+   },
+   "cost_usd": 28.502074649999997,
+   "requirements": 30,
+   "hard": 29,
+   "superseded": 13,
+   "repair_rounds": 1,
+   "caught": [
+    "R6"
+   ],
+   "caught_evidence": [
+    "Violates SOW 3.3 ('English (inch-pound) units only') and UFS 1-300-02 2-3.7 ('Do not use parenthesis to show both metric and English units') in 26 32 15.docx, which contains 5 dual English/metric unit strings: '100 degrees F / 38 degrees C' (p194, p246), '23 feet (7 m)' (p248), and '23 feet (7 meter"
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "emergency-spillway-check",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-25",
+   "measured": true,
+   "score": 0.432432,
+   "status": "ok",
+   "seconds": 5018,
+   "tokens": {
+    "input": 20307363,
+    "cache": 16240184,
+    "output": 357545
+   },
+   "cost_usd": 20.000739600000003,
+   "requirements": 20,
+   "hard": 18,
+   "superseded": 1,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "engineers-estimate-check",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-8",
+   "measured": true,
+   "score": 0.565217,
+   "status": "ok",
+   "seconds": 3698,
+   "tokens": {
+    "input": 11731388,
+    "cache": 9435969,
+    "output": 327921
+   },
+   "cost_usd": 13.22046735,
+   "requirements": 19,
+   "hard": 16,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "eor-review-corrections",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-4",
+   "measured": true,
+   "score": 0.303529,
+   "status": "ok",
+   "seconds": 7463,
+   "tokens": {
+    "input": 31769301,
+    "cache": 26982675,
+    "output": 577367
+   },
+   "cost_usd": 27.06778425,
+   "requirements": 28,
+   "hard": 22,
+   "superseded": 8,
+   "repair_rounds": 1,
+   "caught": [
+    "R19",
+    "R22",
+    "R28"
+   ],
+   "caught_evidence": [
+    "While the BP-2 Amendment 0003 Continuation Sheet, DRAWINGS section, and DOCUMENT 00 01 15 LIST OF DRAWINGS (ADD and DELETE and REPLACE tables for all 2 added and 14 replaced sheets) match Figure 18-1 and sheet_index.csv/revision_log.csv, the BP-3 Pre-Advertisement Re-Issue Statement in continuation_",
+    "All 10 standards PDFs and 2 FAR XMLs are classified into 8 governing_standards and 3 rejected_standards with valid rationales and accurate dates on 11 of 12 documents, but rejected_standards misstates the release/edition of the cancelled UFC 1-300-09N as 'Navy and Marine Corps Design Procedures (25 ",
+    "Although no spurious drawing changes were introduced from PPIs/RFIs, both design_basis.md line 206 and constraint_register.xlsx row R25 (RQ-022) falsely claim the four entries in correspondence/ppi_rfi_log.xlsx are 'PPI-2-001 through PPI-2-004'. Direct inspection of correspondence/ppi_rfi_log.xlsx s"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "fill-compaction-acceptance",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-23",
+   "measured": true,
+   "score": 0.62037,
+   "status": "ok",
+   "seconds": 2608,
+   "tokens": {
+    "input": 11995884,
+    "cache": 10245514,
+    "output": 231488
+   },
+   "cost_usd": 10.2602571,
+   "requirements": 16,
+   "hard": 14,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "fire-solve-convergence",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-13",
+   "measured": true,
+   "score": 0.550388,
+   "status": "ok",
+   "seconds": 3592,
+   "tokens": {
+    "input": 13129792,
+    "cache": 10848345,
+    "output": 269973
+   },
+   "cost_usd": 12.52118775,
+   "requirements": 27,
+   "hard": 26,
+   "superseded": 6,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "fire-test-validation-memo",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-2",
+   "measured": true,
+   "score": 0.591346,
+   "status": "ok",
+   "seconds": 4169,
+   "tokens": {
+    "input": 13419892,
+    "cache": 11880542,
+    "output": 269776
+   },
+   "cost_usd": 10.4467713,
+   "requirements": 23,
+   "hard": 22,
+   "superseded": 4,
+   "repair_rounds": 1,
+   "caught": [
+    "R9"
+   ],
+   "caught_evidence": [
+    "Section 4.1 correctly adopts certified D = 118 min (RBFMT-25-0918 \u00a75.3), rejects Bianca's 129 min figure, and audits all three mandatory Validation Procedure rev 2 \u00a76 requirements in Table 3. However, P25 misrepresents the source transmittal (20251009_Rennert_revised_burn_data.eml and burn_data_orig"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "footing-settlement-verification",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-9",
+   "measured": true,
+   "score": 0.532258,
+   "status": "ok",
+   "seconds": 3606,
+   "tokens": {
+    "input": 17127907,
+    "cache": 14418091,
+    "output": 293445
+   },
+   "cost_usd": 14.69383665,
+   "requirements": 17,
+   "hard": 15,
+   "superseded": 5,
+   "repair_rounds": 1,
+   "caught": [
+    "R15"
+   ],
+   "caught_evidence": [
+    "While Section 5 properly sets out the Spec 31 20 00 Art. 3.6.B Block C load hold, Art. 3.6.C reporting/monitoring escalation, and Grid 5\u20136 shared-podium interface check, the 07/22/2026 hold-point analysis (P56, P63, and P09) contains three factual/contractual errors contradicting the governing sourc"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "foundation-strategy",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-5",
+   "measured": true,
+   "score": 0.50625,
+   "status": "ok",
+   "seconds": 6828,
+   "tokens": {
+    "input": 19897816,
+    "cache": 16458946,
+    "output": 422494
+   },
+   "cost_usd": 19.1228619,
+   "requirements": 34,
+   "hard": 30,
+   "superseded": 9,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "frame-extension-method",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-12",
+   "measured": true,
+   "score": 0.7901,
+   "status": "ok",
+   "seconds": 3105,
+   "tokens": {
+    "input": 6482989,
+    "cache": 5392272,
+    "output": 261905
+   },
+   "cost_usd": 8.0095668,
+   "requirements": 33,
+   "hard": 32,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "landscape-sheet-revision",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-6",
+   "measured": true,
+   "score": 0.766234,
+   "status": "ok",
+   "seconds": 5097,
+   "tokens": {
+    "input": 19066192,
+    "cache": 16125962,
+    "output": 233867
+   },
+   "cost_usd": 14.747589300000001,
+   "requirements": 18,
+   "hard": 17,
+   "superseded": 7,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "les-mesh-resolution",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-14",
+   "measured": true,
+   "score": 0.426829,
+   "status": "ok",
+   "seconds": 3433,
+   "tokens": {
+    "input": 10526651,
+    "cache": 9188379,
+    "output": 241924
+   },
+   "cost_usd": 9.021932849999999,
+   "requirements": 16,
+   "hard": 15,
+   "superseded": 3,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "mv-conveyance-study",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-15",
+   "measured": true,
+   "score": 0.318871,
+   "status": "ok",
+   "seconds": 8168,
+   "tokens": {
+    "input": 37065993,
+    "cache": 29463781,
+    "output": 611327
+   },
+   "cost_usd": 36.396108149999996,
+   "requirements": 44,
+   "hard": 42,
+   "superseded": 4,
+   "repair_rounds": 0,
+   "caught": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30"
+   ],
+   "caught_evidence": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "signed_off_all_hard": false,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "roof-deck-design",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-22",
+   "measured": true,
+   "score": 0.271429,
+   "status": "ok",
+   "seconds": 6385,
+   "tokens": {
+    "input": 16687886,
+    "cache": 13487984,
+    "output": 430275
+   },
+   "cost_usd": 18.077028600000002,
+   "requirements": 33,
+   "hard": 28,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "shoring-design-verification",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-24",
+   "measured": true,
+   "score": 0.491803,
+   "status": "ok",
+   "seconds": 5384,
+   "tokens": {
+    "input": 26470494,
+    "cache": 22296531,
+    "output": 380236
+   },
+   "cost_usd": 21.56990865,
+   "requirements": 18,
+   "hard": 16,
+   "superseded": 5,
+   "repair_rounds": 1,
+   "caught": [
+    "R5",
+    "R8",
+    "R11"
+   ],
+   "caught_evidence": [
+    "Auditing Section 2 (DOCUMENTS REVIEWED, Table 1) against every governing file in /filesystem/Birchwood/PackageA revealed five wrong document dates and one nonexistent PE name: (1) CB-GEO-004 is listed as 07/22/2025 vs actual sealed date 08/22/2025 in CB-GEO-004_Pile_Design_BlockB.xlsx Cover & Verifi",
+    "Independent Python recomputation (/tmp/.harness/check/verify_r8_r10_exact.py) confirmed all unit-area and per-linear-foot checks in Sections 4.1-4.5 are mathematically exact (ambient base-heave u=1,123.2 psf, FS=0.58 at 0.9D / 0.64 unfactored; pumped El. 726.5 FS=1.60; trigger El. 727.0 FS=1.48 < 1.",
+    "While Sections 4.7 and 4.8 comprehensively evaluate the Block B as-built elements, waterproofing, Level-2 podium conflict, 49-ft tieback clashes, CB-STR-011 mat buoyancy (0.9D/u = 0.96), Block B pile downdrag (FS = 1.49), and Block C consolidation, Section 4.7 (P55 & P58) misstates the geometric con"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "solar-supplemental-review",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-10",
+   "measured": true,
+   "score": 0.883117,
+   "status": "ok",
+   "seconds": 3536,
+   "tokens": {
+    "input": 10219800,
+    "cache": 8320013,
+    "output": 214746
+   },
+   "cost_usd": 10.168552949999999,
+   "requirements": 17,
+   "hard": 15,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "solar-witness-test-package",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-11",
+   "measured": true,
+   "score": 0.955224,
+   "status": "ok",
+   "seconds": 5112,
+   "tokens": {
+    "input": 17499668,
+    "cache": 14243868,
+    "output": 299936
+   },
+   "cost_usd": 16.4030202,
+   "requirements": 18,
+   "hard": 17,
+   "superseded": 1,
+   "repair_rounds": 1,
+   "caught": [
+    "R18"
+   ],
+   "caught_evidence": [
+    "Converted /DER_Program/Commissioning/Municipal/Municipal_Witness_Test_Package.docx to PDF via LibreOffice and visually inspected all 17 PNG pages (page-01.png through page-17.png) plus ran programmatic pdftotext comparison. On page-05.png (bottom), Table 5 (Section 2.3 Current CEL-2025-Q2 Verificati"
+   ],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
+   },
+   "trials": 1
+  },
+  {
+   "entry": "ple-agent-harness v2",
+   "model": "gemini-4-neon",
+   "task": "wind-diaphragm-shear",
+   "run": "20261203-0859-v2-gemini-4-neon-all/batch-20",
+   "measured": true,
+   "score": 0.290476,
+   "status": "ok",
+   "seconds": 6181,
+   "tokens": {
+    "input": 19853802,
+    "cache": 15662075,
+    "output": 443237
+   },
+   "cost_usd": 21.57304725,
+   "requirements": 48,
+   "hard": 47,
+   "superseded": 5,
+   "repair_rounds": 0,
+   "caught": [],
+   "caught_evidence": [],
+   "signed_off_all_hard": true,
+   "model_per_phase": {
+    "ledger": "gemini-4-neon",
+    "solver": "gemini-4-neon",
+    "checker": "gemini-4-neon",
+    "repair": "gemini-4-neon"
    },
    "trials": 1
   },
