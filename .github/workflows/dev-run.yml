@@ -204,7 +204,20 @@ jobs:
       - name: Prepare the entry
         run: |
           set -euo pipefail
-          E="$RUNNER_TEMP/entry"; rm -rf "$E"; mkdir -p "$E"
+          E="$RUNNER_TEMP/entry"; rm -rf "$E"
+          if [ "${{ inputs.export }}" = "true" ]; then
+            # An export run's artifacts must name the harness exactly as it is submitted: the manifest records a digest of
+            # every committed file outside artifacts/, so the entry is a clone of this very commit, nothing removed, and
+            # its model must already be in submission.yaml (no edit here).
+            [ "${{ inputs.entry }}" = "." ] || { echo "::error::export runs only for the harness itself"; exit 1; }
+            git clone -q "$GITHUB_WORKSPACE" "$E" && git -C "$E" checkout -q "$GITHUB_SHA"
+            M="${{ inputs.model }}"; M="${M#google-cloud/}"
+            if [ -n "$M" ] && ! grep -qx "model_api: google-cloud/$M" "$E/submission.yaml"; then
+              echo "::error::submission.yaml does not name $M: commit the model first, then dispatch the export"; exit 1
+            fi
+            grep -E '^(name|model_api):' "$E/submission.yaml"; echo "ENTRY=$E" >> "$GITHUB_ENV"; exit 0
+          fi
+          mkdir -p "$E"
           cp -r "${{ inputs.entry }}"/. "$E"/
           rm -rf "$E/.git" "$E/.github" "$E/results" "$E/baselines" 2>/dev/null || true
           if [ "${{ inputs.entry }}" != "." ]; then rm -rf "$E/artifacts"; fi
@@ -251,7 +264,9 @@ jobs:
           OUT="$HOME/ple-out/${{ github.run_id }}-${{ matrix.batch.n }}"; rm -rf "$OUT"; mkdir -p "$HOME/ple-out"
           echo "OUT=$OUT" >> "$GITHUB_ENV"
           T="--tasks ${{ matrix.batch.tasks }}"
-          X="--no-export"; [ "${{ inputs.export }}" = "true" ] && X=""
+          # the entry's own artifacts/ is never written by a batch: each run keeps its export in $OUT/artifacts, and
+          # the export job merges every batch's into the submission branch
+          X="--no-export"
           uv run python eval/run.py "$ENTRY" $T --trials "${{ inputs.trials }}" --out "$OUT" $X 2>&1 | tee "$RUNNER_TEMP/eval.log" || true
           # The kit exits 1 when the artifacts folder lacks the other dev tasks, which a batch never has.
           # A batch succeeded when every one of its tasks has a measured result.
@@ -279,13 +294,75 @@ jobs:
           # harness-side run logs (ledger, sign-off, repair rounds) and final messages, small enough to keep
           # per trial: the harness's own log (agent/), only the reward summary from verifier/ (no grader files, which may hold expected answers), small files only
           find "$OUT"/attempt*/jobs -type f -size -3M \( -path '*/agent/*' -o -path '*/verifier/reward*' \) \( -name '*.log' -o -name '*.txt' -o -name '*.json' -o -name '*.md' \) ! -name 'trajectory.json' 2>/dev/null | while read -r f; do rel="${f#$OUT/}"; mkdir -p "$D/$(dirname "$rel")"; cp "$f" "$D/$rel"; done || true
-          if [ "${{ inputs.export }}" = "true" ] && [ -d "$ENTRY/artifacts" ]; then rm -rf artifacts && cp -r "$ENTRY/artifacts" artifacts; fi
+          # an export run's results reach main through the export job, in one commit after the submission branch
+          if [ "${{ inputs.export }}" = "true" ]; then
+            # tarred: upload-artifact refuses some characters that deliverable file names may hold
+            mkdir -p "$RUNNER_TEMP/keep" && tar -cf "$RUNNER_TEMP/keep/results.tar" "$D"
+            if [ -d "$OUT/artifacts" ]; then tar -C "$OUT" -cf "$RUNNER_TEMP/keep/artifacts.tar" artifacts; fi
+            exit 0
+          fi
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results; if [ -d artifacts ]; then git add artifacts; fi; git commit -qm "Dev run ${{ inputs.label }} batch ${{ matrix.batch.n }}: ${{ inputs.entry }} on ${{ matrix.batch.tasks }}" || exit 0
+          git add results; git commit -qm "Dev run ${{ inputs.label }} batch ${{ matrix.batch.n }}: ${{ inputs.entry }} on ${{ matrix.batch.tasks }}" || exit 0
           for i in $(seq 1 10); do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((5 + RANDOM % 20)); done
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.export == 'true'
+        with:
+          name: export-batch-${{ matrix.batch.n }}
+          path: ${{ runner.temp }}/keep/
+          include-hidden-files: true
+          retention-days: 30
       - name: Stop the model proxy
         if: always()
         run: |
           # the proxy was started with setsid, so its process group is its own pid
           p=$(cat "$RUNNER_TEMP/proxy.pid" 2>/dev/null) || exit 0
           [ "$(ps -o pgid= -p "$p" | tr -d ' ')" = "$p" ] && kill -- "-$p" 2>/dev/null; true
+
+  # An export run: every batch's artifacts merged with the kit's own `kit artifacts --from`, committed alone on the branch
+  # `submission` on top of the dispatched commit (so the manifest's harness digest equals the submitted tree), then the
+  # run's results committed to main.
+  export:
+    needs: [plan, run]
+    if: always() && inputs.export == 'true' && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: export-batch-*
+          path: ${{ runner.temp }}/batches
+      - name: Merge the batches into artifacts/ on the submission branch
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/google-research/ple "$RUNNER_TEMP/ple" && git -C "$RUNNER_TEMP/ple" checkout -q "$KIT_REV"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B submission "$GITHUB_SHA"
+          n=0
+          for b in "$RUNNER_TEMP"/batches/export-batch-*; do
+            [ -f "$b/artifacts.tar" ] || { echo "::warning::$(basename "$b") has no artifacts"; continue; }
+            tar -C "$b" -xf "$b/artifacts.tar"; d="$b/artifacts"
+            [ -f "$d/manifest.json" ] || { echo "::warning::$(basename "$b") has no manifest.json"; continue; }
+            (cd "$RUNNER_TEMP/ple" && uv run python -m kit artifacts "$GITHUB_WORKSPACE" --from "$d" > "$RUNNER_TEMP/merge.txt" 2>&1) \
+              || { cat "$RUNNER_TEMP/merge.txt"; exit 1; }
+            n=$((n + 1))
+          done
+          echo "merged $n batches"; ls artifacts | head -40
+          git add artifacts && git commit -qm "Dev-set artifacts: ${{ inputs.label }} (${{ inputs.model }}), from run ${{ github.run_id }}"
+          (cd "$RUNNER_TEMP/ple" && uv run python -m kit artifacts "$GITHUB_WORKSPACE") 2>&1 | tail -25 || echo "::warning::kit artifacts did not pass; see above"
+          git push -q -f origin submission
+          echo "submission commit: $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the run's results to main
+        run: |
+          set -euo pipefail
+          git checkout -q main && git pull -q origin main
+          for t in "$RUNNER_TEMP"/batches/export-batch-*/results.tar; do tar -xf "$t"; done
+          git add results && git commit -qm "Dev run ${{ inputs.label }}: results of the export run ${{ github.run_id }}" || exit 0
+          for i in $(seq 1 10); do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((5 + RANDOM % 20)); done
