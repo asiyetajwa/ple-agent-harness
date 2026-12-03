@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-4-neon",
+  "score": 0.290476,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T10:51:34Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "wind-diaphragm-shear",
+      "score": 0.290476,
+      "reward": 0.290476,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 6181,
+      "trial": "attempt1/jobs/dev/wind-diaphragm-shear__Y2dL9pr",
+      "tokens": {
+        "input": 19853802,
+        "cache": 15662075,
+        "output": 443237
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
