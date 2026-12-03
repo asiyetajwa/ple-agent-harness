@@ -38,7 +38,7 @@ Found later, on claude-opus-5-5 with version 2:
 
 | Code | Failure | Tasks | Evidence |
 |---|---|---|---|
-| J | Replies that ran to the output limit with no complete tool call (most likely one large file written in a single call) came back empty, and three empty turns in a row read as done: the solver stopped with the deliverable still the starter file | 3 of the first 9 measured | Strong for the effect: solver phases of 15 to 31 minutes with no command after the inputs were read; data-center-site-model scored 0 (1.0 on gemini-3.8-flash). The cause is inferred: the engine now logs the finish reason of every such turn |
+| J | Replies that ran to the output limit with no complete tool call (most likely one large file written in a single call) came back empty, and three empty turns in a row read as done: the solver stopped with the deliverable still the starter file | 3 of the first 9 measured | Strong for the effect: solver phases of 15 to 31 minutes with no command after the inputs were read; data-center-site-model scored 0 (1.0 on gemini-3.8-flash). Cause confirmed by the finish-reason log added in 6041ea8: on claude-opus-5-5 the cut-off turns carry 32,000 output tokens with no text and no reasoning, so the whole output went into one tool call the endpoint dropped unfinished, and the model repeats it after being told (data-hall-mep-routing-offset retry: 6 in a row). On glm-5.2 the same symptom is 32,000 tokens of reasoning |
 
 ## Catch stories
 
