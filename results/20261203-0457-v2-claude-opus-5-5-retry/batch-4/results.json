@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/claude-opus-5-5",
+  "score": 0.883117,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "claude-opus-5-5",
+  "date": "2026-12-03T06:51:18Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "solar-supplemental-review",
+      "score": 0.883117,
+      "reward": 0.883117,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2210,
+      "trial": "attempt1/jobs/dev/solar-supplemental-review__b7LwtXv",
+      "tokens": {
+        "input": 13838783,
+        "cache": 10724936,
+        "output": 211601
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
