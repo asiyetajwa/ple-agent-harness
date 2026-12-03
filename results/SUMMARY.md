@@ -9,13 +9,34 @@ One trial per task. Cost is token usage at list prices, cached reads included, f
 | Entry | Model | Measured | Mean score (measured) | Mean score (all 29, unmeasured = 0) | Mean cost per task | Checker signed off all hard | Runs with a catch |
 |---|---|---|---|---|---|---|---|
 | ple-agent-harness | gemini-3.8-flash | 26/29 | 0.278 | 0.249 | $5.12 | 26/26 | 5/26 |
+| ple-agent-harness v2 | claude-opus-5-5 | 10/29 | 0.402 | 0.139 | $24.91 | 5/9 | 5/9 |
 | ple-agent-harness v2 | gemini-3.8-flash | 29/29 | 0.263 | 0.263 | $5.84 | 28/29 | 3/29 |
+| ple-agent-harness v2 | gemini-4-hydrogen | 1/29 | 0.317 | 0.011 | $3.57 | 1/1 | 0/1 |
 | reference | gemini-3.8-flash | 25/29 | 0.237 | 0.205 | $3.57 | - | - |
 
 ## Head to head on tasks both entries measured
 
 - **ple-agent-harness on gemini-3.8-flash**: 24 tasks. Ours 0.273, reference 0.241 (+0.032); ours higher on 13, equal on 6, lower on 5. Mean cost per task: ours $5.26, reference $3.67.
 - **ple-agent-harness v2 on gemini-3.8-flash**: 25 tasks. Ours 0.255, reference 0.237 (+0.018); ours higher on 8, equal on 6, lower on 11. Mean cost per task: ours $6.12, reference $3.57.
+
+## Across models
+
+ple-agent-harness v2 and the kit's reference entry on each model, all 29 dev tasks, one trial. The score counts an unmeasured task as 0, as the leaderboard would; cost is the mean over measured tasks. Pareto: no other row scores at least as high for less. The target in SPEC.md is 0.506 at a fraction of $17.18 per task.
+
+| Entry | Model | Measured | Mean score (all, unmeasured = 0) | Mean score (measured) | Mean cost per task | Cost for all tasks | Pareto |
+|---|---|---|---|---|---|---|---|
+| ple-agent-harness v2 | gemini-3.8-flash | 29/29 | 0.263 | 0.263 | $5.84 | $169 | yes |
+| ple-agent-harness v2 | claude-opus-5-5 | 10/29 | 0.139 | 0.402 | $24.91 | $722 |  |
+| ple-agent-harness v2 | gemini-4-hydrogen | 1/29 | 0.011 | 0.317 | $3.57 | $103 | yes |
+| reference | gemini-3.8-flash | 25/29 | 0.205 | 0.237 | $3.57 | $104 | yes |
+
+Paired with ple-agent-harness v2 on gemini-3.8-flash, on the tasks both measured:
+
+- ple-agent-harness v2 on claude-opus-5-5: 10 tasks, 0.402 against 0.344 (+0.058, standard error 0.128).
+- reference on gemini-3.8-flash: 25 tasks, 0.237 against 0.255 (-0.018, standard error 0.026).
+
+![Mean score against mean cost per task, one point per entry and model](score-vs-cost.svg)
+
 
 ## Per task
 
@@ -53,6 +74,40 @@ One trial per task. Cost is token usage at list prices, cached reads included, f
 | backfeed-energization-reply | 0.164 | $2.12 | 32 | 20 / 14 / 2 | 0 | - | yes | ok |
 | lv-cable-sizing | 0.284 | $4.82 | 51 | 60 / 58 / 3 | 0 | - | yes | ok |
 
+### ple-agent-harness v2 on claude-opus-5-5
+
+| Task | Score | Cost | Minutes | Ledger (req / hard / superseded) | Repair rounds | Checker caught | Signed off all hard | Status |
+|---|---|---|---|---|---|---|---|---|
+| data-hall-mep-routing | 0.000 | $42.14 | 65 | 53 / 45 / 3 | 0 | R4, R7 | no | ok |
+| fire-test-validation-memo | 0.673 | $21.03 | 36 | 37 / 33 / 6 | 0 | R27 | no | ok |
+| data-hall-mep-routing-offset | 0.000 | $27.61 | 83 | 46 / 39 / 3 | 2 | R12, R22, R33, R37, R39, R44 | no | ok |
+| eor-review-corrections | - | - | - | - | - | - | - | not run |
+| foundation-strategy | - | - | - | - | - | - | - | not run |
+| landscape-sheet-revision | 0.961 | $24.70 | 37 | 27 / 18 / 7 | 0 | - | yes | ok |
+| data-center-site-model | 0.000 | $6.07 | 40 | 43 / 39 / 5 | - | - | - | ok |
+| engineers-estimate-check | - | - | - | - | - | - | - | not run |
+| footing-settlement-verification | 0.532 | $32.72 | 39 | 34 / 25 / 6 | 0 | - | yes | ok |
+| solar-supplemental-review | - | - | - | - | - | - | - | its image did not build: TOKEN" ] |
+| solar-witness-test-package | - | - | - | - | - | - | - | its image did not build: TOKEN" ] |
+| frame-extension-method | 0.369 | $11.06 | 60 | 81 / 74 / 3 | 2 | R3, R81 | no | ok |
+| fire-solve-convergence | - | - | - | - | - | - | - | not run |
+| les-mesh-resolution | 0.439 | $19.40 | 38 | 24 / 17 / 6 | 0 | - | yes | ok |
+| mv-conveyance-study | - | - | - | - | - | - | - | not run |
+| data-hall-device-takeoff | - | - | - | - | - | - | - | not run |
+| division-26-specifications | - | - | - | - | - | - | - | not run |
+| heat-rejection-life-cycle-cost | 0.692 | $38.99 | 84 | 109 / 101 / 15 | 0 | - | yes | ok |
+| cooling-water-flush-plan | 0.350 | $25.37 | 62 | 95 / 90 / 10 | 2 | R8, R56, R71, R85 | yes | ok |
+| wind-diaphragm-shear | - | - | - | - | - | - | - | not run |
+| seismic-diaphragm-shear | - | - | - | - | - | - | - | not run |
+| roof-deck-design | - | - | - | - | - | - | - | not run |
+| fill-compaction-acceptance | - | - | - | - | - | - | - | not run |
+| shoring-design-verification | - | - | - | - | - | - | - | not run |
+| emergency-spillway-check | - | - | - | - | - | - | - | not run |
+| pre-application-capacity-response | - | - | - | - | - | - | - | not run |
+| permission-to-operate-memo | - | - | - | - | - | - | - | not run |
+| backfeed-energization-reply | - | - | - | - | - | - | - | not run |
+| lv-cable-sizing | - | - | - | - | - | - | - | not run |
+
 ### ple-agent-harness v2 on gemini-3.8-flash
 
 | Task | Score | Cost | Minutes | Ledger (req / hard / superseded) | Repair rounds | Checker caught | Signed off all hard | Status |
@@ -86,6 +141,40 @@ One trial per task. Cost is token usage at list prices, cached reads included, f
 | permission-to-operate-memo | 0.068 | $3.25 | 34 | 19 / 14 / 2 | 0 | - | yes | ok |
 | backfeed-energization-reply | 0.131 | $2.43 | 32 | 12 / 8 / 2 | 0 | - | yes | ok |
 | lv-cable-sizing | 0.258 | $5.10 | 65 | 79 / 78 / 3 | 0 | - | yes | ok |
+
+### ple-agent-harness v2 on gemini-4-hydrogen
+
+| Task | Score | Cost | Minutes | Ledger (req / hard / superseded) | Repair rounds | Checker caught | Signed off all hard | Status |
+|---|---|---|---|---|---|---|---|---|
+| data-hall-mep-routing | - | - | - | - | - | - | - | not run |
+| fire-test-validation-memo | - | - | - | - | - | - | - | not run |
+| data-hall-mep-routing-offset | - | - | - | - | - | - | - | not run |
+| eor-review-corrections | - | - | - | - | - | - | - | not run |
+| foundation-strategy | - | - | - | - | - | - | - | not run |
+| landscape-sheet-revision | - | - | - | - | - | - | - | not run |
+| data-center-site-model | - | - | - | - | - | - | - | not run |
+| engineers-estimate-check | - | - | - | - | - | - | - | not run |
+| footing-settlement-verification | - | - | - | - | - | - | - | not run |
+| solar-supplemental-review | - | - | - | - | - | - | - | not run |
+| solar-witness-test-package | - | - | - | - | - | - | - | not run |
+| frame-extension-method | - | - | - | - | - | - | - | not run |
+| fire-solve-convergence | - | - | - | - | - | - | - | not run |
+| les-mesh-resolution | 0.317 | $3.57 | 26 | 13 / 12 / 2 | 0 | - | yes | ok |
+| mv-conveyance-study | - | - | - | - | - | - | - | not run |
+| data-hall-device-takeoff | - | - | - | - | - | - | - | not run |
+| division-26-specifications | - | - | - | - | - | - | - | not run |
+| heat-rejection-life-cycle-cost | - | - | - | - | - | - | - | not run |
+| cooling-water-flush-plan | - | - | - | - | - | - | - | not run |
+| wind-diaphragm-shear | - | - | - | - | - | - | - | not run |
+| seismic-diaphragm-shear | - | - | - | - | - | - | - | not run |
+| roof-deck-design | - | - | - | - | - | - | - | not run |
+| fill-compaction-acceptance | - | - | - | - | - | - | - | not run |
+| shoring-design-verification | - | - | - | - | - | - | - | not run |
+| emergency-spillway-check | - | - | - | - | - | - | - | not run |
+| pre-application-capacity-response | - | - | - | - | - | - | - | not run |
+| permission-to-operate-memo | - | - | - | - | - | - | - | not run |
+| backfeed-energization-reply | - | - | - | - | - | - | - | not run |
+| lv-cable-sizing | - | - | - | - | - | - | - | not run |
 
 ### reference on gemini-3.8-flash
 

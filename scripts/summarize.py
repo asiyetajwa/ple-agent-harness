@@ -22,6 +22,7 @@ import statistics
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 DEV_SET_IDS_FILE = RESULTS / "dev_set_ids.txt"
+TARGET = {"score": 0.506, "cost": 17.18}  # SPEC.md: beat 50.6% on the dev set at a fraction of $17.18 per task
 
 
 def prices() -> dict[str, dict]:
@@ -104,6 +105,111 @@ def collect(since: str) -> dict:
   return {"rows": sorted(best.values(), key=lambda r: (r["entry"], r["model"], r["task"])), "prices": table}
 
 
+def newest_version(names: list[str]) -> str:
+  """The highest harness version among entry names like 'ple-agent-harness v2' (no suffix is version 1)."""
+  return max(names, key=lambda n: int(n.rsplit(" v", 1)[1]) if " v" in n else 1)
+
+
+def pareto(points: list[dict]) -> set[int]:
+  """Indexes of the points no other point beats on both score (higher) and cost (lower)."""
+  keep = set()
+  for i, a in enumerate(points):
+    if not any(b is not a and b["score"] >= a["score"] and b["cost"] <= a["cost"] and (b["score"], b["cost"]) != (a["score"], a["cost"])
+               for b in points):
+      keep.add(i)
+  return keep
+
+
+def cross_model(summary: list[dict], by: dict, ids: list[str]) -> list[str]:
+  """The cross-model table and the score-against-cost chart (results/score-vs-cost.svg)."""
+  ours = newest_version([s["entry"] for s in summary if s["entry"].startswith("ple-agent-harness")] or ["-"])
+  rows = [s for s in summary if s["entry"] in (ours, "reference") and s["mean_cost"] is not None]
+  if not rows:
+    return []
+  rows.sort(key=lambda s: (s["entry"] != ours, -(s["mean_all"] or 0)))
+  pts = [{"label": s["model"], "entry": s["entry"], "score": s["mean_all"], "cost": s["mean_cost"]} for s in rows]
+  front = pareto(pts)
+  out = ["", "## Across models", "",
+         f"{ours} and the kit's reference entry on each model, all {len(ids)} dev tasks, one trial. The score counts an unmeasured task as 0, "
+         "as the leaderboard would; cost is the mean over measured tasks. Pareto: no other row scores at least as high for less. "
+         f"The target in SPEC.md is {TARGET['score']} at a fraction of ${TARGET['cost']} per task.", "",
+         "| Entry | Model | Measured | Mean score (all, unmeasured = 0) | Mean score (measured) | Mean cost per task | Cost for all tasks | Pareto |",
+         "|---|---|---|---|---|---|---|---|"]
+  for i, s in enumerate(rows):
+    out.append(f"| {s['entry']} | {s['model']} | {s['measured']}/{s['of']} | {fmt(s['mean_all'])} | {fmt(s['mean_measured'])} | ${s['mean_cost']:.2f} | "
+               f"${s['mean_cost'] * s['of']:.0f} | {'yes' if i in front else ''} |")
+  # paired against the first model on the tasks both measured, so a model is not credited for easier tasks
+  base = next((s for s in rows if s["entry"] == ours), None)
+  if base:
+    out += ["", f"Paired with {ours} on {base['model']}, on the tasks both measured:", ""]
+    for s in rows:
+      if s is base:
+        continue
+      a, b = by[(s["entry"], s["model"])], by[(base["entry"], base["model"])]
+      common = [t for t in ids if t in a and t in b and a[t]["measured"] and b[t]["measured"]]
+      if len(common) < 2:
+        continue
+      d = [a[t]["score"] - b[t]["score"] for t in common]
+      se = statistics.stdev(d) / len(d) ** 0.5
+      out.append(f"- {s['entry']} on {s['model']}: {len(common)} tasks, {statistics.mean(a[t]['score'] for t in common):.3f} against "
+                 f"{statistics.mean(b[t]['score'] for t in common):.3f} ({statistics.mean(d):+.3f}, standard error {se:.3f}).")
+  (RESULTS / "score-vs-cost.svg").write_text(scatter(pts, front, ours))
+  out += ["", "![Mean score against mean cost per task, one point per entry and model](score-vs-cost.svg)", ""]
+  return out
+
+
+def scatter(pts: list[dict], front: set[int], ours: str) -> str:
+  """A static SVG scatter: cost per task on a log axis, mean score, the Pareto points ringed, light and dark themes."""
+  import math
+  W, H, L, R, T, B = 760, 440, 64, 170, 40, 56
+  costs = [p["cost"] for p in pts] + [TARGET["cost"]]
+  lo, hi = 10 ** math.floor(math.log10(min(costs))), 10 ** math.ceil(math.log10(max(costs)))
+  top = max(0.6, math.ceil(max(p["score"] for p in pts) * 10) / 10)
+  x = lambda c: L + (math.log10(c) - math.log10(lo)) / (math.log10(hi) - math.log10(lo)) * (W - L - R)
+  y = lambda v: T + (1 - v / top) * (H - T - B)
+  e = []
+  for k in range(int(round(top * 10)) + 1):
+    v = k / 10
+    e.append(f'<line class="grid" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text class="tick" x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:.1f}</text>')
+  c = lo
+  while c <= hi * 1.0001:
+    e.append(f'<line class="grid" y1="{T}" y2="{H - B}" x1="{x(c):.1f}" x2="{x(c):.1f}"/><text class="tick" y="{H - B + 18}" x="{x(c):.1f}" text-anchor="middle">${c:g}</text>')
+    c *= 10
+  e.append(f'<text class="axis" x="{(L + W - R) / 2}" y="{H - 14}" text-anchor="middle">Mean cost per task at list prices (log scale)</text>')
+  e.append(f'<text class="axis" x="16" y="{(T + H - B) / 2}" text-anchor="middle" transform="rotate(-90 16 {(T + H - B) / 2})">Mean score, all tasks</text>')
+  for i, p in enumerate(pts):
+    px, py = x(p["cost"]), y(p["score"])
+    cls = "ours" if p["entry"] == ours else "ref"
+    mark = (f'<circle class="{cls}" cx="{px:.1f}" cy="{py:.1f}" r="6"/>' if cls == "ours"
+            else f'<rect class="{cls}" x="{px - 5.5:.1f}" y="{py - 5.5:.1f}" width="11" height="11" rx="2"/>')
+    ring = f'<circle class="ring" cx="{px:.1f}" cy="{py:.1f}" r="11"/>' if i in front else ""
+    name = p["label"] + ("" if cls == "ours" else " (reference)")
+    e.append(f'<g><title>{name}: score {p["score"]:.3f}, ${p["cost"]:.2f} per task</title>{ring}{mark}'
+             f'<text class="label" x="{px + 14:.1f}" y="{py + 4:.1f}">{name}</text></g>')
+  # the bar SPEC.md sets: 0.506 on the dev set at $17.18 per task
+  tx, ty = x(TARGET["cost"]), y(TARGET["score"])
+  e.append(f'<g><title>Target in SPEC.md: score {TARGET["score"]}, ${TARGET["cost"]} per task</title>'
+           f'<path class="target" d="M{tx:.1f} {ty - 8:.1f} L{tx + 8:.1f} {ty:.1f} L{tx:.1f} {ty + 8:.1f} L{tx - 8:.1f} {ty:.1f} Z"/>'
+           f'<text class="label" x="{tx + 14:.1f}" y="{ty + 4:.1f}">target to beat</text></g>')
+  lx = W - R + 20
+  e.append(f'<circle class="ours" cx="{lx}" cy="{T + 6}" r="6"/><text class="label" x="{lx + 12}" y="{T + 10}">{ours}</text>'
+           f'<rect class="ref" x="{lx - 5.5}" y="{T + 24.5}" width="11" height="11" rx="2"/><text class="label" x="{lx + 12}" y="{T + 34}">reference</text>'
+           f'<circle class="ring" cx="{lx}" cy="{T + 54}" r="8"/><text class="label" x="{lx + 12}" y="{T + 58}">Pareto</text>'
+           f'<path class="target" d="M{lx} {T + 70} L{lx + 7} {T + 77} L{lx} {T + 84} L{lx - 7} {T + 77} Z"/><text class="label" x="{lx + 12}" y="{T + 81}">target</text>')
+  style = """
+  svg { --surface:#ffffff; --text:#191919; --muted:#666666; --grid:#e6e6e6; --ours:#257de0; --ref:#f47230; }
+  @media (prefers-color-scheme: dark) { svg { --surface:#191919; --text:#efefef; --muted:#9c9c9c; --grid:#333333; --ours:#338ced; --ref:#e76624; } }
+  .bg { fill: var(--surface); } .grid { stroke: var(--grid); stroke-width: 1; }
+  .tick { fill: var(--muted); font: 12px sans-serif; } .axis { fill: var(--muted); font: 13px sans-serif; }
+  .label { fill: var(--text); font: 12px sans-serif; } .title { fill: var(--text); font: 600 15px sans-serif; }
+  .ours { fill: var(--ours); stroke: var(--surface); stroke-width: 2; } .ref { fill: var(--ref); stroke: var(--surface); stroke-width: 2; }
+  .ring { fill: none; stroke: var(--text); stroke-width: 1.5; }
+  .target { fill: none; stroke: var(--text); stroke-width: 2; }"""
+  return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Mean score against mean cost per task">'
+          f'<style>{style}</style><rect class="bg" width="{W}" height="{H}" rx="8"/>'
+          f'<text class="title" x="{L}" y="24">Dev set: score against cost, one trial</text>' + "".join(e) + "</svg>")
+
+
 def fmt(x, nd=3):
   return "-" if x is None else f"{x:.{nd}f}"
 
@@ -162,6 +268,9 @@ def main() -> None:
       cb = [ref[t]["cost_usd"] for t in common if ref[t]["cost_usd"] is not None]
       md.append(f"- **{name} on {model}**: {len(common)} tasks. Ours {a:.3f}, reference {b:.3f} ({a - b:+.3f}); ours higher on {wins}, equal on {ties}, lower on {len(common) - wins - ties}."
                 + (f" Mean cost per task: ours ${statistics.mean(ca):.2f}, reference ${statistics.mean(cb):.2f}." if ca and cb else ""))
+
+  # cross-model: the newest harness version on each model, beside the reference entry
+  md += cross_model(summary, by, ids)
 
   # per task
   md += ["", "## Per task", ""]
