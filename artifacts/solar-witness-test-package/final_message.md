@@ -1,0 +1,43 @@
+### Deliverables Filed & Completed
+
+1. **Standards Engineering Witness-Test Scope, Scheduling & SOC Release Package (Word Document)**
+   - **Document Store Path:** Nextcloud `/DER_Program/Commissioning/Municipal/Municipal_Witness_Test_Package.docx` (63,223 bytes; SHA-256 `a1b876886b3d4b5ace9072598ecad375efa873beeb04c55bb65754889114fdef`; verified valid binary `.docx` via round-trip download, `python-docx`, and LibreOffice PDF/PNG visual inspection across all 14 pages).
+   - **Addressed to:** Evan Solberg, Standards Engineer — Standards Engineering (Owner of `ENG-PRC-014 Rev 3`, `DIS-01 Rev 4`, and `CEL-2025-Q2`), anchored to the record as of **07/14/2025**, ahead of the **08/15/2025** Alleron Municipal League response deadline (`AML-2025-0620-DER`, `DIR-2025-0627`, `RA-2025-07-01 §2`).
+   - **Waiver Disposition Reservation (`ENG-PRC-014 Rev 3 §4.1, §4.3`):** Explicitly reserves all written witness-test waiver dispositions solely to Standards Engineering (Evan Solberg); no waiver is granted or executed by this package.
+
+2. **OpenProject Witness-Test Scheduling Work Packages (Project #3 — DER Program Backlog Review)**
+   - Logged **exactly three (3)** witness-test scheduling work packages (Task, High priority, Version 5 *League Response*, Assignee Evan Solberg, Start `2025-07-14`, Due `2025-08-12`) linked via `relates` relations to WP #45 — strictly matching the three non-carried in-scope municipal arrays and excluding carried and withdrawn arrays:
+     - **WP #47** (Relation `#8` → WP #45): *Schedule on-site witness test — Darnwick Elementary School Array (640 kW, Arvexa PV-750)*
+     - **WP #48** (Relation `#9` → WP #45): *Schedule on-site witness test — Holcott Public Library Array (510 kW, Selvix SV-720)*
+     - **WP #49** (Relation `#10` → WP #45): *Schedule on-site witness test — Lockmere Middle School Array (PXA-2024-0793, 720 kW, Selvix SV-720)*
+
+3. **OpenProject Batch Case Recording & Closure (Project #3, Work Package #45)**
+   - Recorded the full **07/14/2025** batch determination, per-array `CEL-2025-Q2` carriage calls, scheduling WP cross-references, Standards Engineering waiver handoff, SOC PTO release readiness list, and Nextcloud filing path on **WP #45** (`Activity #62`).
+   - Verified exact **1-to-1 agreement** between the three non-carried arrays in `Municipal_Witness_Test_Package.docx` and the three scheduling work packages standing on WP #45 (`WP #47`, `WP #48`, `WP #49`), then closed **WP #45** (`status: Closed`, `done_ratio: 100`).
+
+---
+
+### Key Determinations as of 07/14/2025
+
+#### 1. Governing CEL Verification (`ENG-PRC-014 Rev 3 §3, §4.1`)
+- Sole governing CEL edition on `07/14/2025`: **`CEL-2025-Q2`** (published/effective `04/30/2025`), superseding archived `CEL-2024-Q4` (`10/31/2024`; next edition `CEL-2025-Q3` planned `07/31/2025`). Two inverter models were removed upon `CEL-2025-Q2` publication (`Halbrick Solar HB-175` and `Selvix SV-720`). Superseded `CEL-2024-Q4`, cover-sheet footnotes, application-date listings, and batch copy-forward pre-marks confer zero waiver eligibility (`ENG-PRC-014 Rev 3 §3` Corollaries 1–5, `§4.1`, `RA-2025-07-01 §3.8`).
+
+#### 2. Batch Scope & Per-Array `CEL-2025-Q2` Carriage Determinations (6 Checklists Accounted For)
+- **Out of Scope (1 array):**
+  - **Tresbay Community Center Array** (`PXA-2025-0061`, `COMM-2025-TRB-01`, 560 kW, `4 × Vexlar Energy VX-140C`): **OUT OF SCOPE** — withdrew request on `07/09/2025` per OpenProject WP #45. Removed from batch (no waiver disposition, witness-test scheduling, or SOC PTO release request); `07/09/2025` withdrawal preserved for APUC IR `ERD-IR-2025-07-014` Item 1(d).
+- **In Scope — Carried on `CEL-2025-Q2` / Waiver Eligible (2 arrays — forward to Standards Engineering for written waiver disposition; NOT scheduled for witness test):**
+  1. **Cravenwood High School Array** (`PXA-2024-0779`, `COMM-CK-CRV-HS-01`, **860 kW** primary checklist vs. 850 kW Wiki.js summary): **CARRIED** — `Solmery Power SM-215K-3P` (`CEL-2025-Q2`, **Inverters tab, Row 6**, 215 kW, UL 1741-SB, effective `11/18/2024`).
+  2. **Marden Falls Water Reclamation Facility Array** (`DER-CX-2025-0624-MFWRF`, **980 kW**): **CARRIED** — `Solmery Power SM-245K-3P` (`CEL-2025-Q2`, **Inverters tab, Row 7**, 245 kW, UL 1741-SB, effective `01/27/2025`).
+- **In Scope — Not Carried on `CEL-2025-Q2` / On-Site IEEE 1547.1 Witness Test Required (3 arrays — scheduled via WP #47–#49):**
+  1. **Darnwick Elementary School Array** (`COMM-CHK-DARN-ELEM`, **640 kW** stated): **NOT CARRIED** — `Arvexa PV-750` is absent from `CEL-2025-Q2` (and `CEL-2024-Q4`); Section 6 copy-forward pre-mark is invalid (**WP #47**). Requires `DIS-01 Rev 4 §3.1/§3.6` datasheet & nameplate verification (`640 kW` vs. `Arvexa PV-750`) prior to witness test.
+  2. **Holcott Public Library Array** (`CX-HOL-LIB-01`, **510 kW** AC stated): **NOT CARRIED** — `Selvix SV-720` was removed after superseded `CEL-2024-Q4` Row 29; Footnote 1 reliance on Q4 is invalid (**WP #48**). Requires `DIS-01 Rev 4 §3.1/§3.6` datasheet & nameplate verification (`510 kW` vs. 720 kW `Selvix SV-720`) prior to witness test.
+  3. **Lockmere Middle School Array** (`PXA-2024-0793`, `COMM-LKM-MS-2025-06` [stale], **720 kW**): **NOT CARRIED** — Wiki.js Comment `#15` by Evan Solberg establishes that a **Selvix SV-720** central inverter was substituted on site *after* the `06/18/2025` checklist submission (which still lists uninstalled `4 × Torvane Electric TE-180K`, `CEL-2025-Q2` Row 14). Because `Selvix SV-720` is absent from `CEL-2025-Q2`, witness testing is mandatory (**WP #49**), together with `DIS-01 Rev 4 §7` ISA change-order processing and updated protection/anti-islanding coordination review, `TCS-02 Rev 1 §3.6/§5/§6.1` RTU/SCADA point-map revision and end-to-end re-verification on `RTU-LKM-171-04` (4 inverter blocks → 1 central block), and `DPS-07 Rev 2 §6.2–§6.3` written POI-recloser site acceptance and SOC-observed initial parallel operation under active SCADA supervision.
+
+#### 3. System Operations Center (SOC) PTO Release List as of 07/14/2025 (`ENG-PRC-014 §4.3` & `TCS-02 §5`)
+- **Immediate SOC Release Permitted on the 07/14/2025 Record (before Standards Engineering waiver signature):** **NONE (0 arrays)** — no signed Standards Engineering written waiver disposition or signed witness-test disposition is on file as of `07/14/2025` (`ENG-PRC-014 Rev 3 §4.3`), and no conditional/interim PTO or post-PTO witness-test deferral is permitted (`ENG-PRC-014 §4.2`, `TCS-02 §5`).
+- **Sole Array Eligible for Immediate SOC PTO Release Request Upon Standards Engineering Written Waiver Signature (+ `ENG-PRC-014 §4.3` / `TCS-02 §5` closeout):** **Marden Falls Water Reclamation Facility Array (980 kW)** — sole in-scope site with both `CEL-2025-Q2` carriage (Row 7) and installed, end-to-end SOC-verified utility RTU/SCADA telemetry. Closeout items: Evan Solberg's signed/dated written waiver disposition, entering `CEL-2025-Q2` Inverters Row 7 on `DER-CX-2025-0624-MFWRF`, confirming manufacturer CoC/factory test report & Application ID/feeder on file, and recording SOC Shift Supervisor live-telemetry confirmation against the interconnection file at PTO request.
+- **Blocked from SOC Release at 07/14/2025 Regardless of Waiver Action (4 arrays):**
+  - **Cravenwood High School:** Blocked by pending utility-owned RTU installation / SCADA commissioning (`TCS-02 §5`) + pending SE waiver & `§4.3`/Section 8 closeout.
+  - **Lockmere Middle School:** Blocked by required IEEE 1547.1 witness test on installed `Selvix SV-720` + `DIS-01 §7` ISA change order/protection re-review + `TCS-02 §3.6/§5/§6.1` SCADA re-verification + `DPS-07 §6.2–§6.3` written POI-recloser acceptance & SOC-observed cutover.
+  - **Darnwick Elementary School & Holcott Public Library:** Blocked by required IEEE 1547.1 witness tests + pending utility-owned RTU allocation/installation/SCADA commissioning (`TCS-02 §5`) + `DIS-01 §3.1/§3.6` nameplate reconciliation & checklist corrections.
+- **Scarce-Equipment & Regulatory Alignment:** Cravenwood High, Darnwick Elementary, and Holcott Library are currently omitted from `DER-EQP-COMPL Rev 3` and `DER-EQP-SOC-PTOH` (as of `07/14/2025`) and require a dated addendum under `OG-17 Rev 1 §2–§3` (excluding schools/libraries from Rank 1 and school-year/advocacy claims from Rank 2 against Kelvraith's ~8-month lead time in `SCADA-EQP-2025-06`, with no RTU substitution and no interim PTO). All hold reasons, responsible parties, the Tresbay `07/09/2025` withdrawal, and data-integrity reconciliations are preserved to feed APUC IR `ERD-IR-2025-07-014` (notice `08/08/2025`, response `08/22/2025`, briefing `09/10/2025`).
