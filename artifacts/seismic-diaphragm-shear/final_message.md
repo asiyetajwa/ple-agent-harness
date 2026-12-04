@@ -1,0 +1,30 @@
+The delegated lateral load path design package for **Building B** at the **Continental Divide Data Center** (Project No. CDDC-2026-004, Lewis and Clark County, Montana) has been completed and packaged to:
+
+`/filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip`
+
+### Files Delivered (at archive root, no enclosing folder)
+1. **`design_record.json`** — Complete machine-readable lateral design matching `templates/design_record.json` (seismic basis, scan-registered as-built wall piers/spandrels, deck zone assignments `Z1–Z12`, all 20 chord/collector/drag lines, wall line hardware & subdiaphragms, erection bracing, all 8 resolved document conflicts, and reported DAP-2 envelope results for all 12 design cases `S01–S12`).
+2. **`diaphragm_plan.dxf`** — CAD plan drawings in **feet** (`$INSUNITS = 2`) with both **E-W (X-direction)** and **N-S (Y-direction)** roof diaphragm plans across all 7 required layers (`DIAPHRAGM_SHEAR`, `WALL_FORCE`, `CHORD`, `COLLECTOR`, `DECK_ZONE`, `GRID`, `TITLE`) plus `OPENING` and `NOTE`, showing distributed diaphragm force $w_{px}$ (plf), zone design unit shears & patterns (`Z1–Z12`), exterior wall forces $F_x$ (kips), all 20 chord/collector/drag-strut runs with design axial forces, Revision 0 block, and explicit **LRFD** declaration.
+3. **`seismic_calculations.xlsx`** — Six-sheet calculation package (`WEIGHTS`, `BASE_SHEAR`, `DIAPHRAGM_FORCES`, `WALL_FORCES`, `PARAPET_ANCHORAGE`, `CHORD_FORCES`) matching template headers with 124 live Excel formulas and pre-populated cached values covering all 12 listed cases (`S01–S12`) and verified against 12 additional held-out permutations (`H01–H12`).
+4. **`constraint_register.xlsx`** — Sheet `CONSTRAINT REGISTER` containing **80 verified governing requirement rows** from current project documents and applicable codes (2024 IBC, ASCE/SEI 7-22, ACI 318-19, AISI S310, ANSI/AISC 360-22, ASCE/SEI 37-14, 29 CFR 1926.704(a), UFC 3-301-01, FEMA P-2192-V1, 2020 NEHRP Ch. 12), with zero citations to superseded archive documents, Building A, or non-governing wind loads.
+5. **`design_basis.md`** — Full nine-section design basis narrative documenting the seismic basis, SFRS selection and cost rationale, as-built point-cloud geometry and all 8 resolved conflicts, DAP-2 analysis (including VP-1 benchmark verification), diaphragm/wall forces, parapet lever-action anchorage, governing constraint on each wall line, PROC-114 installed cost vs. budget, and rejected alternatives.
+
+### Key Design Results (LRFD)
+* **Seismic Basis:** Risk Category **III** ($I_e = 1.25$, county 911 tenant), Site Class **D** ($V_{s,100} = 905\text{ ft/s}$), $S_{DS} = 0.44$, $S_{D1} = 0.24$, **SDC D** (governed by $S_{D1}$), $T_a = 0.2435\text{ s}$, $C_s = 0.1375$, $\rho = 1.0$. Base effective seismic weight $W = 2,270.50\text{ kips}$ ($V = 312.19\text{ kips}$); Phase 2 future $W = 2,286.50\text{ kips}$ ($V = 314.39\text{ kips}$).
+* **Selected SFRS:** **Intermediate precast concrete shear walls** (`intermediate_precast`, ASCE/SEI 7-22 Table 12.2-1 Item A.6 / UFC 3-301-01 Table 3-1; $R = 4.0$, $C_d = 4.0$, $\Omega_0 = 2.5 \to 2.0$ for flexible-diaphragm collectors per Footnote b & Sec. 12.3.1.1), permitted in SDC D up to $h_n = 40\text{ ft}$ ($h_n = 28\text{ ft} \le 40\text{ ft}$).
+* **As-Built Geometry (`ScanB_2026-08-07_interior.ply`, RMSE = `0.0040 ft`):** Verified against RFI-041, ERL-2026-08, and PCS-014 Rev B (`D-3 = 15.5 ft`, `D-4` shifted 1.5 ft east closing `S-P5` to `14.5 ft`; `L-2 = 16.0 ft` at `154–170 ft`; `EY-1 = 44.0 ft` at `66–110 ft`), yielding **79 erected panels** and 58 internal joints.
+* **Diaphragm & Hardware Selections (DAP-2 Flexible/Rigid/Semi-Rigid Envelope):**
+  * **Diaphragm Forces (ASCE/SEI 7-22 Secs. 12.10.1 & 12.10.2):** Base E-W $F_{px} = 198.93\text{ kips}$ ($w_{px} = 1,105.18\text{ plf}$); Base N-S $F_{px} = 227.25\text{ kips}$ ($w_{px} = 946.87\text{ plf}$).
+  * **Deck Attachment Zones (LRFD $\phi = 0.60$):** `Z1 = P5` (DCR `0.888`), `Z3 = P3` (`0.714`), `Z7 = P3` (`0.634`), `Z2, Z4–Z6, Z8–Z12 = P4` (max DCR `0.954` at `Z4`).
+  * **Chords, Collectors & Drag Struts (all 20 scheduled lines active):** `DR-S2 = C2` (`L6x4x1/2`); all other 19 lines `C1` (`L4x4x3/8`).
+  * **Wall Panel Hardware:** Isolated piers (`JC0`, 0 connectors/joint), `BA2` base tie-downs on all four walls ($\phi T_n = 66.0\text{ k}$; max DCR `0.805` on S, `0.493` on N, `0.738` on W, `0.641` on E).
+  * **Parapet Cantilever & Wall Anchorage:** Lever-action $h_{\text{trib}} = 17.1607\text{ ft}$ ($1,716.07\text{ plf}$), above-deck parapet transfer $= 316.07\text{ plf}$, $k_a = 2.00$, $F_p = 858.04\text{ plf}$; `WA1` @ 6'-0" o.c. on all four walls ($5.15\text{ k} \le 7.05\text{ k}$, DCR `0.730`); $30\text{ ft} \times 30\text{ ft}$ perimeter subdiaphragms ($L/d = 1.00 \le 2.50$).
+  * **Drift, Deflection & Erection Bracing:** Max semi-rigid storey drift $= 0.201\text{ in} \le 5.04\text{ in}$; max amplified panel-top/diaphragm deflection $= 3.454\text{ in}$ (`S01–S12`) and $3.934\text{ in} \le 4.00\text{ in}$ across all 24 cases including held-out erection permutations; temporary bracing $\ge 12.0\text{ kips}$ @ $\le 20.0\text{ ft}$ o.c. (29 CFR 1926.704(a) & ERC-07).
+* **Installed Lateral Cost (PROC-114 Rev 2):** **$330,657.92** against the **$395,000.00** hard capital cap (**$64,342.08 / 16.29% under budget**).
+
+Corrections made after the independent check:
+- Fixed the four failed requirements (`R6`, `R8`, `S1`, `S2`) in `/filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip` and updated `/tmp/.harness/claims.json`, leaving the three unaffected deliverables (`design_record.json`, `diaphragm_plan.dxf`, `constraint_register.xlsx`) byte-for-byte unchanged.
+
+### Summary of changes
+
+1. **`output/submission.zip::seis

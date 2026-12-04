@@ -1,0 +1,45 @@
+The DER Program Office's formal written response to Northline Renewables LLC's `07/02/2025` pre-application request for *Elderpine Solar I* (3.0 MW-AC pure-generation PV on Feeder `ALN-108`) has been completed, verified against all DER Program records as of `07/14/2025`, filed in the Program Office's correspondence folder in the document store, and recorded in OpenProject case tracking with all required follow-up logged and the case closed.
+
+---
+
+### Deliverables Completed
+
+1. **Written Response & Internal Determination Record (Word Document):**
+   - **Local Path:** `/filesystem/ALN-108_PreApplication_Response.docx` (`24,642 bytes`, SHA-256 `307179145a3961907a8fcbe77e8bbf1eb6979e21146565388b3061c05dbf7abd`, 7 pages)
+   - **Document Store (Nextcloud):** `/DER_Program/Correspondence/ALN-108_PreApplication_Response.docx` (`24,642 bytes`, verified byte-for-byte identical to the local file)
+   - **Structure:**
+     - **Part I (Pages 1–4):** Formal external written response dated `07/14/2025` from Alleniom Utilities — DER Program Office (signed by June Halloway, Distribution Planning Engineer, on behalf of the DER Program Office) addressed to Peter Ashford, Director of Project Development, Northline Renewables LLC, directly answering Requested Response Items 1, 2, and 3.
+     - **Part II (Pages 5–7):** Clearly demarcated Internal DER Program Office Determination, Compliance Basis & Case-Tracking Record (Master Determination Register `D-01`–`D-09`, `DIR-2025-0627` / `RA-2025-07-01 §5` compliance attestation, full primary-source Active Queue and 9-register companion audit, sibling Elderpine feeders analysis, Hosting Capacity Map priority-refresh evaluation & `APUC-2025-ER-014` Item 2 alignment, and OpenProject case-tracking/filing record).
+
+2. **Case Tracking & Follow-Up Logged (OpenProject Project 3 — `DER Program Backlog Review`):**
+   - **Work Package `#44`** (*Respond to the Feeder ALN-108 pre-application request*): Recorded complete disposition comment (`Activity #61`) detailing the call made, verified `07/14/2025` capacity figure and arithmetic, active-queue and companion-register audit, governing basis, correspondence filing paths, and linked follow-ups; updated status to **`Closed`** (`status_id=12`, `done_ratio=100%`).
+   - **Work Package `#47`** (linked to WP `#44` via Relation `#8`): *Priority Hosting Capacity Map refresh, Feeder ALN-108 planning re-study, and PLN-ALN-108-2024-10 reissuance* — Assigned to June Halloway (Distribution Planning), High priority, due `2025-08-08` (ahead of the `08/15/2025` Alleron Municipal League response).
+   - **Work Package `#48`** (linked to WP `#44` via Relation `#9`): *Schedule and conduct pre-application dialogue meeting with Northline Renewables LLC (Feeder ALN-108 / Elderpine Solar I)* — Assigned to June Halloway (Distribution Planning), Normal priority, due `2025-07-31`.
+
+---
+
+### Key Determinations & Basis (As of 07/14/2025)
+
+- **Call Made (Requested Response Item 1):** **CANNOT CONFIRM 3.0 MW** of available pure-generation capacity on Feeder `ALN-108`. The verified **working interim netted available capacity as of `07/14/2025` is `0.8 MW` (`800 kW`)**, leaving a **`−2.2 MW` (`−2,200 kW`) shortfall** against Northline Renewables' 3.0 MW-AC proposal.
+- **Step-by-Step Capacity Reconciliation (`HCM-2024-Q2` Title Block R16 & `PLN-ALN-108-2024-10 §4`):**
+  - Published `HCM-2024-Q2` baseline (`05/15/2024`, Feeder Capacity R15, last study `04/2024`): **`3.0 MW`** (not communicable unadjusted per `HCM-2024-Q2` R16 and `RA-2025-07-01 §3.7`).
+  - Pre-publication active queue entries (`≤05/15/2024`, `0.0 MW` netted): `PXA-2023-0894` (Ravenford Data Services, `1.1 MW`, `11/20/2023`, `ISA executed`) and `PXA-2024-0091` (Fenwyn Industries Corp, `690 kW`, `04/03/2024`, `construction`; baseline inclusion confirmed per `PLN-ALN-108-2024-10 §3`, with conservative `0.11 MW` sensitivity floor flagged for verification in WP `#47` full re-study).
+  - Post-publication entry #1: `PXA-2024-0231` (Grantwyck Solar LLC, **`1.2 MW`**, `09/18/2024`, `system impact study`) → **`1.8 MW`** (the `10/15/2024` `PLN-ALN-108-2024-10` interim figure, now superseded as a current statement per `§4–§5`).
+  - Post-publication entry #2: `PXA-2025-0044` (Cindermere Renewables LLC, **`1.0 MW`**, `02/06/2025`, `technical screening`) → **`3.0 MW − 1.2 MW − 1.0 MW = 0.8 MW (800 kW)`**.
+  - **Companion-Register Verification:** Zero hits for all four `ALN-108` project IDs across all 9 companion `07/14/2025` hold, withdrawal, payment, abnormality, standards-conflict, SIS-backlog, equipment-awaiting, SOC PTO-hold, and existing-DER registers (explicitly disambiguating lookalikes `PXA-2025-0231` on `ALN-171` and `PXA-2024-0290` on `ALN-184`). Both post-publication entries remain active and must stay netted under `POL-QM-05 Rev 3 §2–§3`.
+- **Non-Binding Working Figure & Queue Rules:** The `0.8 MW` figure is a non-binding working straight-line netting as of `07/14/2025`, does not substitute for a formal feeder re-study or System Impact Study, and does not establish a queue position or reserve capacity (`Tariff §12.3`, `§12.7`; `POL-QM-05 Rev 3 §2.4–§2.5`; `HCM-2024-Q2` R12/R16; `PLN-ALN-108-2024-10 §1/§4`).
+- **Applicable Technical, Protection, Telemetry, Commissioning & Schedule Conditions (Item 2):**
+  - **Study Path:** `3.0 MW` = Medium-Scale DER (`1–5 MW`, Category 3) requiring Initial Screening + full System Impact Study (`Tariff §12.2`; `DIS-01 Rev 4 §3 Table 3-1`). Downsizing to `500 kW–1 MW` (e.g., `≤0.8 MW`) = Commercial Small-Scale DER (Category 2) eligible for Initial Screening + Supplemental Review (`SRP-3 Rev 3`).
+  - **Protection & Telemetry:** Category 3 requires a utility-owned POI recloser, dedicated protection relay (and transfer trip where required), and utility-owned RTU/SCADA telemetry with strict *"no PTO without live telemetry"* verified by SOC Shift Supervisor (`DIS-01 Rev 4 §5 Table 5-1, §6`; `DPS-07 Rev 2 §4.2`; `TCS-02 Rev 1 §3–§5`). Category 2 export recloser determinations route per-site via `ERP-9 Rev 2 §3` (`Form ER-11`).
+  - **Controlled Capacity & Post-ISA Finality:** Operating below nameplate requires both UL 1741 / UL 3141 PCS certification (`CEL-2025-Q2`) and an approved Control Narrative enforced via SCADA and POI recloser ANSI 32 (`DIS-01 Rev 4 §3.6`). Post-ISA capacity or POI modifications require formal withdrawal and reapplication with no queue-date inheritance (`Tariff §12.6`; `DIS-01 Rev 4 §7`; `POL-QM-05 Rev 3 §2.4–§2.5`).
+  - **Witness Testing (`ENG-PRC-014 Rev 3 §2–§4` & `CEL-2025-Q2`):** On-site IEEE 1547.1 witness test mandatory pre-PTO (no conditional/deferred PTO) unless all installed equipment appears on the CEL edition in force on the waiver disposition date (`CEL-2025-Q2`; superseded `CEL-2024-Q4` confers no eligibility) and Standards Engineering issues a signed waiver.
+  - **Supply Chain, Prioritization & SIS Backlog Context:** ~8-month lead time for utility-owned RTUs and POI reclosers (`SCADA-EQP-2025-06`); deployment sequencing governed by `OG-17 Rev 1 §1–§2, §5` (queue order default; developer internal commercial targets like Q4 2026 do not qualify for advancement; 7 completed sites currently awaiting equipment under SOC PTO hold); current SIS backlog stands at 44 tracked studies with 19 in progress and 12 past the 90-day target (`DPG-SIS-BL-2025-07 Rev 1`).
+- **Scoping Options & Pre-Application Dialogue (Items 2 & 3):** Advised three paths — (a) downsize to `≤0.8 MW` AC on `ALN-108`, (b) pursue `3.0 MW` on `ALN-108` under full SIS with applicant-funded upgrades, or (c) evaluate sibling Elderpine 13.2 kV pure-generation feeders `ALN-097` (`6.1 MW` published, 0 active/on-hold queue entries) and `ALN-103` (`5.5 MW` published, 0 active/on-hold queue entries) subject to Distribution Planning confirmation — and provided scheduling instructions, contacts (`June Halloway`, `june.halloway@alleniom.com`, `(612) 555-0105`; DER Program Office `der.program@alleniom.com`, `(612) 555-0100`), and pre-meeting technical package checklist.
+- **Map Maintenance & Priority Refresh Flagged:** Flagged `HCM-2024-Q2` overdue quarterly refresh (~14 months / four cycles elapsed), evaluated `ALN-108` against all three `HCM-2024-Q2` Title Block R11 refresh-prioritization criteria, flagged reissuance of `PLN-ALN-108-2024-10 §5` and full feeder re-study, and aligned WP `#47` with `RA-2025-07-01 §3.7` and `APUC-2025-ER-014` Item 2.
+
+Corrections made after the independent check:
+- Fixed **R20** by updating **OpenProject Project 3, Work Package #44** (`Respond to the Feeder ALN-108 pre-application request`) so the complete case disposition is directly recorded in the work package's retrievable `description` field alongside the existing comment (Activity #61).
+
+### Summary of Changes
+1. **OpenProject Work Package #44 (`openproject_mcp_update_work_package`):**
+   - Preserved t
