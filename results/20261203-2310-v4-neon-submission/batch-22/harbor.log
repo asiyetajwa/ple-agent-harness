@@ -1,0 +1,25 @@
+Tip: There are many benchmarks available in Harbor's registry.
+Run `harbor datasets list` to see all available datasets.
+
+  1/1 Mean: 0.343 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3:31:02 0:00:00
+adhoc • plebench-serve • gemini-4-neon
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.343 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━━━┳━━━━━━━┓
+┃ Reward   ┃ Count ┃
+┡━━━━━━━━━━╇━━━━━━━┩
+│ 0.342857 │     1 │
+└──────────┴───────┘
+
+Job Info
+Total runtime: 3h 31m 2s
+Results written to /mnt/ple-out/47224840037-22/attempt1/jobs/dev/result.json
+Inspect results by running `harbor view 
+/mnt/ple-out/47224840037-22/attempt1/jobs`
+Share results by running `harbor upload 
+/mnt/ple-out/47224840037-22/attempt1/jobs/dev`
+
