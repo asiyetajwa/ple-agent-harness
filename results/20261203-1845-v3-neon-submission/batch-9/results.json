@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-4-neon",
+  "score": 0.532258,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "gemini-3.1-pro-preview",
+  "date": "2026-12-03T21:07:18Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "footing-settlement-verification",
+      "score": 0.532258,
+      "reward": 0.532258,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 5210,
+      "trial": "attempt1/jobs/dev/footing-settlement-verification__sPoomyB",
+      "tokens": {
+        "input": 21450306,
+        "cache": 17046314,
+        "output": 377562
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}

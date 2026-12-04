@@ -1,0 +1,12 @@
+rubric and checks-judge tasks are judged by gemini-3.1-pro-preview at http://localhost:4110/v1 (JUDGE_* to change)
+building ple-agent-harness ...
+attempt 1: 1 task(s), 1 at a time; Harbor writes /mnt/ple-out/47177289383-9/attempt1/harbor.log (tail -f it to follow)
+
+task                             score  status
+footing-settlement-verification  0.532  ok (5210 s)
+
+ple-agent-harness (google-cloud/gemini-4-neon): 0.532 over 1 task(s)
+results: /mnt/ple-out/47177289383-9/results.json
+
+artifacts: 1 task(s) in /mnt/ple-out/47177289383-9/artifacts
+  copy them into your entry with `uv run python -m kit artifacts <entry> --from /mnt/ple-out/47177289383-9`

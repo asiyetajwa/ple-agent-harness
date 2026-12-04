@@ -1,0 +1,34 @@
+{
+  "submission": "ple-agent-harness",
+  "model": "google-cloud/gemini-4-neon",
+  "score": 0.814445,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "gemini-3.1-pro-preview",
+  "date": "2026-12-03T23:08:05Z",
+  "submission_dir": "/home/runner/work/_temp/entry",
+  "model_base_url": null,
+  "no_export": true,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b",
+  "tasks": [
+    {
+      "id": "lv-cable-sizing",
+      "score": 0.814445,
+      "reward": 0.814445,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 7311,
+      "trial": "attempt1/jobs/dev/lv-cable-sizing__H656Aah",
+      "tokens": {
+        "input": 37256807,
+        "cache": 31363847,
+        "output": 637182
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
